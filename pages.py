@@ -95,15 +95,16 @@ def vitals():
                     for key, label in primary)
     attr = ''.join(f'<span>{label} <b>{c[key]}</b></span>' for key, label in secondary)
     bars = ''
-    cap = c['cap']
     for (key, label), raw in zip(RESISTS, c['uncapped'], strict=True):
+        cap = c['chaosCap'] if key == 'chaos' else c['cap']
         value = min(raw, cap)
         width = max(0, value / cap * 100)
         bars += f'''<div class="res {key}"><span>{icon(key)}{label}</span>
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
-        <div class="res-title"><h3>저항</h3><small>{e(c['source'])} 기준 · 상한 {cap}%</small></div>
-        {bars}'''
+        <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
+        {bars}<p>냉기 저항은 게임에서 상한 충족 · 닌자 {c["ninjaCold"]}%</p>
+        {more('trade.html#estimate','냉기 계산 근거와 교체 계산기')}'''
     return panel('chart', '캐릭터 능력치', body, more('history.html#delta', '이전 수치 비교'))
 
 
@@ -117,36 +118,35 @@ def shopping():
           <p>{e(detail)}</p></div><span class="go">{icon("out")}</span></a>'''
     body = f'''<div class="focus">{icon("fire")}{e(c['focus'])}</div>{lines}
     <a class="cta" href="trade.html#estimate">교체 후 저항 계산 {icon("arrow")}</a>'''
-    return panel('gem', '장비 교체 순서', body, more('trade.html', '전체 검색'), style='shopping')
+    return panel('gem', '다음 장비 비교', body, more('trade.html', '전체 검색'), style='shopping')
 
 
 def next_points():
     body = '''<div class="pathway">
     <article><small>05 — 06　생존</small><h3>카오스 저항 → 차율라의 선물</h3>
-    <p>시작점에서 카오스 저항 +7%를 먼저 찍습니다. 현재 5% 기준 두 배 적용 후 약 24%입니다. 최대치는 85%로 오르고 물리 피해의 20%를 카오스로 받습니다. 장비에 카오스 저항을 26%p 더하면 약 76%가 됩니다.</p></article>
-    <article><small>07 — 08　보스전</small><h3>카오스 피해 → 아콘 오브 차율라</h3>
-    <p>선물에서 이어지는 카오스 피해 11% 증가를 거쳐 아콘을 엽니다. 활 세트 R에 두고 영광 100일 때 사용하세요. 변신 중 물리·카오스 피해 20% 증폭과 명중 시 25% 위축을 얻습니다.</p></article>
+    <p>장화 34% + 일반 패시브 5% + 전직 소형 7% = 46%. 두 배 적용 후 92%로 상한 85%를 채웠습니다. 물리 피해의 20%를 카오스로 받습니다.</p></article>
+    <article><small>07 — 08　회복</small><h3>흡수 → 악몽의 진액</h3>
+    <p>현재 활의 생명력·마나 흡수에 카오스 명중 피해도 활용합니다. 중독 지속 피해 자체는 흡수하지 않습니다. 활 교체 전 흡수 옵션을 확인하세요.</p></article>
     </div>'''
-    body += note('현재 백일몽 → 자각몽 → 힘의 선택은 유지합니다. 전직 8점 중 4점만 배정된 상태입니다. 다음 일반 1점은 탈출 속도로 이동 속도 3%와 회피 30% 증가를 챙기세요.')
-    return panel('star', '남은 전직 4점', body, more('builds.html#next', '성장 순서'), 'ascendancy')
+    body += note('백일몽과 자각몽의 힘의 선택 유지. 아콘 오브 차율라는 균열 아틀라스 퀘스트를 끝내고 해금한 뒤 비교합니다. 그때까지 진액을 유지합니다.')
+    return panel('star', '전직 8점 · 배정 완료', body, more('builds.html#next', '성장 순서'), 'ascendancy')
 
 
 def progression():
     steps = [
         ['시점', '할 일', '판단 기준'],
-        ['현재 · 73레벨', '기존 절망 14 → 17', 'Ⅱ에서 지능 126과 마나를 확인하고 17레벨 미가공 스킬 젬으로 기존 젬을 올립니다. 지팡이 +3이면 20레벨입니다. 유효 17의 대상 상한은 78이며 18부터 제한이 사라집니다.'],
+        ['현재 · 74레벨', '장비 유지 · 지도 5장', '장화와 탈출 속도, 절망 20레벨 적용 완료. 보스전 마나와 사망 횟수를 먼저 기록하세요.'],
         ['젬 퀄리티', '맹독성 종양 → 독 폭발 화살', '닌자 PoB상 둘 다 0%입니다. 게임에서 확인한 뒤 프리즘을 4개씩 써서 20%를 목표로 합니다. 일반 몹이 한 번에 안 죽으면 독 폭발 화살부터 올립니다.'],
-        ['일반 97점', '탈출 속도', '이미 연결된 소형 노드에서 한 점입니다. 공용으로 찍어 무기 교체 중에도 유지합니다.'],
         ['일반 98~103점', '작용이 빠른 독소까지 6점', '상태 이상 강도·지속시간 소형 2점 → 강도 1점 → 피해 가속 2점 → 주요 노드. 중독이 빨리 끝나므로 보스에서 동시 중첩을 유지하는지 확인합니다.'],
         ['76레벨부터', '부족장 활 · 민첩 163', '동시 중독 +1은 중첩이 차야 이득입니다. 물리 DPS 400 이상부터 살피고 한 발 평균 물리 피해와 공속을 함께 비교하세요. 흡수 없이도 보스전 마나가 유지되는지 확인합니다.'],
         ['장갑 재검토', '물리 활이면 기존 희귀 우선', '현재 화살통의 화염 추가 하나만 보고 역병손가락을 살 필요는 없습니다. 원소 피해가 큰 활을 선택할 때 생명력 159와 두 저항을 보완하는 총비용까지 비교하세요.'],
         ['78레벨부터', '주력 활 젬 18레벨', '민첩 137 필요. 두 주력 젬을 한 번에 올리기 전에 독 폭발 화살 한 발의 마나 소모부터 확인하세요.'],
     ]
-    body = note('73레벨 · 일반 96점 = 공용 72점 + 무기별 24점. Ⅰ은 중독과 화살통, Ⅱ는 통제 구역과 임박한 멸망을 쓰는 저주 세트입니다.') + table(steps)
-    body += '<h3>보스전과 마나 관리</h3><p>영광이 찼다면 Ⅰ 아콘을 사용합니다. Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
-    body += '<p>버튼을 줄이고 싶거나 보스전에서 마나가 계속 비면 아콘 쪽 두 점 대신 시작점에서 흡수 → 악몽의 진액을 시험하세요. 현재 활의 생명력·마나 흡수를 카오스 명중에도 활용하는 선택입니다. 중독 지속 피해 자체에서는 흡수하지 않습니다.</p>'
-    body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 아콘. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
-    sources = [('Acolyte_of_Chayula','전직'),('Archon_of_Chayula','아콘'),('Despair','절망'),('Escape_Velocity','탈출 속도'),('Fast_Acting_Toxins','작용이 빠른 독소'),('Chieftain_Bow','부족장 활')]
+    body = note('74레벨 · 일반 97점 = 공용 73점 + 무기별 24점. Ⅰ은 중독과 화살통, Ⅱ는 통제 구역과 임박한 멸망을 쓰는 저주 세트입니다.') + table(steps)
+    body += '<h3>보스전과 마나 관리</h3><p>Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
+    body += '<p>현재는 악몽의 진액을 사용합니다. 균열 아틀라스 퀘스트 완료 후 아콘이 열리면 마나 유지에 문제가 없을 때만 흡수 쪽 두 점을 바꿔 보스 시간을 비교하세요.</p>'
+    body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 예비. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
+    sources = [('Acolyte_of_Chayula','전직'),('Sap_of_Nightmares','악몽의 진액'),('Despair','절망'),('Escape_Velocity','탈출 속도'),('Fast_Acting_Toxins','작용이 빠른 독소'),('Chieftain_Bow','부족장 활')]
     body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+slug, title+' ↗') for slug,title in sources) + '</div>'
     return panel('target', '독활 성장 순서', body, more('index.html#ascendancy','전직 4점'), 'next')
 
@@ -176,17 +176,18 @@ def estimator():
     labels = ''.join(f'<span class="{key}">{name} <b></b></span>' for key, name in RESISTS[:3])
     calc = f'''<form id="calculator" data-base="{raw}" data-cap="{c["cap"]}" hidden>
     <p>각 원소에 교체로 얻는 저항에서 잃는 저항을 뺀 값을 입력하세요. 상한 적용 전 수치에 합산합니다.</p>
+    <label>게임 내 냉기 저항 (상한 전, %)<input id="cold-base" type="number" value="{c['uncapped'][1]}" step="1"></label>
     <div class="fields">{"".join(f'<label>{name} 변화 (%p)<input type="number" name="{key}" value="0" step="1"></label>' for key, name in RESISTS[:3])}</div>
     <div class="calc-bottom"><output aria-live="polite">{labels}</output><button type="reset">초기화</button></div>
     </form>'''
     before = ' / '.join(map(str, c['uncapped'][:3]))
     msg = f'상한 적용 전 화염 / 냉기 / 번개는 {before}%로 추정합니다. ' + c['resistNote']
-    return panel('compare', '교체 후 저항 계산', note(msg) + calc + f'''
-    <details open><summary>현재 한 부위씩 해제한 경우 · 화염 / 냉기 / 번개</summary>
+    return panel('compare', '교체 후 저항 계산', note(msg) + f"""<p>장갑 26 + 장화 14 + 반지 33 + 허리띠 29 + 갑옷 21 = 123%. 텅 빈 자의 첫 번째 원칙 +5%와 닌자 계산의 −60%를 적용하면 68%입니다. 닌자 PoB에서 1막 베이라 보상이 꺼져 있습니다. 게임에서 {external('https://poecaddy.com/game-info/quest-rewards','겨울 늑대의 머리')}를 사용했다면 10%p가 더해져 78%입니다. 정확한 초과분은 미확인입니다.</p>""" + calc + f'''
+    <details open><summary>기본 추정치에서 한 부위씩 해제 · 화염 / 냉기 / 번개</summary>
     {table([['부위', '교체 전 제거 시', '새 장비에 필요한 최소 저항'],
-            ['장화', '91 / 54 / 55', '냉기 21% · 번개 20%'],
-            ['루비 반지', '30 / 60 / 84', '화염 45% · 냉기 15%'],
-            ['장갑', '91 / 67 / 51', '냉기 8% · 번개 24%']])}</details>''', anchor='estimate')
+            ['장화', '91 / 64 / 55', '냉기 11% · 번개 20%'],
+            ['루비 반지', '30 / 45 / 80', '화염 45% · 냉기 30%'],
+            ['장갑', '91 / 52 / 47', '냉기 23% · 번개 28%']])}</details>''', anchor='estimate')
 
 
 def trade():
@@ -223,7 +224,7 @@ def history():
             <p>{e(change)}</p><p>{e(reason)}</p></div></li>'''
     body = panel('date', '시즌 변경 내역', f'<ol class="timeline">{timeline}</ol>')
     now = [f'{c[k]:,}' for k in ('life', 'es', 'evasion')]
-    now += [' / '.join(str(min(c['cap'], n)) for n in c['uncapped']) + '%',
+    now += [' / '.join(str(min(c['chaosCap'] if i == 3 else c['cap'], n)) for i, n in enumerate(c['uncapped'])) + '%',
             f"{c['str']} / {c['dex']} / {c['int']}", f"{c['mana']} / {c['spirit']}"]
     body += panel('compare', '덫에서 독활까지', table([['항목', 'Lv. 60', 'Lv. 61', f"Lv. {c['level']}"],
                   *[row + [value] for row, value in zip(s.stats[1:], now, strict=True)]]), anchor='delta')

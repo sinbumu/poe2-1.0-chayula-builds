@@ -42,7 +42,7 @@ def farm(runs):
     <button class="cta" type="submit">기록 복사</button></div>
     <textarea hidden aria-label="복사용 기록" readonly rows="6"></textarea>
     <p role="status"></p></form>'''
-    body = panel('target', '독활 · 첫 5장', note('무거운 활로 비슷한 지도 5장을 먼저 기록하세요. 비고에 아콘 사용 여부, 보스전 마나 고갈, 사망 원인을 남기고 장화 또는 활을 하나만 바꿔 다음 5장과 비교합니다.'))
+    body = panel('target', '독활 · 첫 5장', note('무거운 활로 비슷한 지도 5장을 먼저 기록하세요. 비고에 진액 사용 중 흡수 체감, 보스전 마나 고갈, 사망 원인을 남기고 부족장 활로 교체한 뒤 다음 5장과 비교합니다.'))
     body += panel('chart', '파밍 결과', records)
     body += panel('book', '파밍 기록 작성', note('별표는 필수 항목입니다. 입력값은 저장되지 않습니다. 기록을 복사해 프로젝트 대화에 붙여 넣으면 일지에 반영할 수 있습니다.') +
                   '<noscript>기록 계산에는 자바스크립트가 필요합니다.</noscript>' + form)
