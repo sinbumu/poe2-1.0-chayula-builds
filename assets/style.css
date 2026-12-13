@@ -250,3 +250,16 @@ output b {margin-left: 5px}
   .pick h3 {font-size: 15px}
   .head {flex-wrap: wrap}
 }
+/* Current character and weapon progression */
+.gear-mark {width:58px;aspect-ratio:1;flex:none;display:grid;place-items:center;border:1px solid #695581;border-radius:10px;background:linear-gradient(145deg,#392949,#171822);color:#e1c8ff}
+.gear-mark .i {width:31px;height:31px;stroke-width:1.35}
+.pathway {display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pathway article {padding:17px 20px;border-radius:12px;background:#22232e;border-left:3px solid #93dcc9}
+.pathway article+article {border-color:var(--accent)}
+.pathway small {font-weight:650;color:#93dcc9}
+.pathway article+article small {color:var(--accent)}
+.pathway h3 {font-size:18px;margin:5px 0 7px}
+.pathway p {font-size:14px;margin:0;color:#dedcea}
+.pathway+.note {margin-top:14px}
+.meta {flex-wrap:wrap}
+@media(max-width:700px){.pathway{grid-template-columns:1fr}.gear-mark{width:48px}.pathway article{padding:14px}}

@@ -47,6 +47,8 @@ for entry in journal['changes']:
 original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
 historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
 STAT_NAMES = {
+    'pseudo.pseudo_total_chaos_resistance': '총 카오스',
+    'explicit.stat_2250533757': '이동 속도',
     'pseudo.pseudo_total_life': '총 생명력',
     'pseudo.pseudo_total_strength': '총 힘',
     'pseudo.pseudo_total_dexterity': '총 민첩',
@@ -70,7 +72,7 @@ def decode(url, max_level):
     query = data['query']
     filters = query.get('filters', {})
     if (query['status']['option'] != 'securable' or data['sort'] != {'price': 'asc'}
-            or set(filters) - {'req_filters', 'type_filters'}):
+            or set(filters) - {'req_filters', 'type_filters', 'equipment_filters'}):
         raise ValueError('즉시 구입, 가격순, 통화·가격 제한 없음 조건을 확인하세요.')
     kind = query.get('type', '')
     if not kind.endswith('룬'):
@@ -90,8 +92,14 @@ def decode(url, max_level):
         if set(stat['value']) != {'min'} or stat.get('disabled'):
             raise ValueError('활성 최소값 조건만 지원합니다.')
         label = STAT_NAMES[stat['id']]
-        unit = '%' if label.endswith(('화염', '냉기', '번개', '증가')) else ''
+        unit = '%' if label.endswith(('화염', '냉기', '번개', '증가', '카오스', '속도')) else ''
         conditions.append(f"{label} {stat['value']['min']}{unit}")
+    if 'equipment_filters' in filters:
+        equipment = filters['equipment_filters']['filters']
+        pdps = equipment['pdps']['min']
+        if kind != '부족장 활' or equipment != {'pdps': {'min': pdps}} or pdps <= 0:
+            raise ValueError('부족장 활 물리 DPS 조건을 확인하세요.')
+        conditions.append(f'물리 DPS {pdps} 이상')
     if '플라스크' in kind:
         conditions.insert(0, kind)
     if kind.endswith('룬'):
@@ -102,19 +110,13 @@ def decode(url, max_level):
 def searches(group):
     for label, ref in group['searches']:
         url = original[ref - 1] if isinstance(ref, int) and ref > 0 else ref
-        _, detail = decode(url, character['level'])
-        yield label, url, detail
-
-
-def trade_level():
-    levels = set()
-    for group in trades:
-        for _, url, _ in searches(group):
+        limit = group.get('maxLevel', character['level'])
+        kind, detail = decode(url, limit)
+        if not kind.endswith('룬'):
             query = json.loads(parse_qs(urlsplit(url).query)['q'][0])['query']
-            if 'req_filters' in query.get('filters', {}):
-                levels.add(query['filters']['req_filters']['filters']['lvl']['max'])
-    level, = levels
-    return level
+            if query['filters']['req_filters']['filters']['lvl']['max'] != limit:
+                raise ValueError('그룹의 요구 레벨 상한이 일치하지 않습니다.')
+        yield label, url, detail
 
 
 def check_sources():

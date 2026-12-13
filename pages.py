@@ -38,6 +38,8 @@ def note(text):
 
 
 def loot(group):
+    if group['icon'] in ('boots', 'bow', 'gloves'):
+        return f'<span class="gear-mark" aria-hidden="true">{icon(group["icon"])}</span>'
     return f'<span aria-hidden="true" class="loot {e(group["icon"])}"></span>'
 
 
@@ -54,7 +56,7 @@ def layout(slug, content, subtitle=''):
           <h1>{name} <span class="level">Lv. {c["level"]}</span></h1>
           <div class="classline"><b>{e(c["build"])}</b><span>◆</span>{e(c["class"])}</div>
           <div class="meta"><span>{icon("map")}{e(c["act"])}</span>
-          <span>{icon("star")}전직 {c["ascendancy"]}포인트</span>
+          <span>{icon("star")}전직 {c["ascendancy"]}/{c["available"]}점 배정</span>
           <span>{icon("date")}{e(c["date"].replace("-", "."))} 기준</span></div>
         </div></div>'''
     else:
@@ -88,7 +90,7 @@ def layout(slug, content, subtitle=''):
 
 def vitals():
     primary = [('life', '생명력'), ('es', '에너지 보호막'), ('evasion', '회피')]
-    secondary = [('mana', '마나'), ('spirit', '정신력'), ('str', '힘'), ('dex', '민첩'), ('int', '지능')]
+    secondary = [('mana', '마나'), ('spirit', '정신력 표시'), ('str', '힘'), ('dex', '민첩'), ('int', '지능')]
     cards = ''.join(f'<div><span>{icon(key)}{label}</span><b>{c[key]:,}</b></div>'
                     for key, label in primary)
     attr = ''.join(f'<span>{label} <b>{c[key]}</b></span>' for key, label in secondary)
@@ -118,12 +120,45 @@ def shopping():
     return panel('gem', '장비 교체 순서', body, more('trade.html', '전체 검색'), style='shopping')
 
 
+def next_points():
+    body = '''<div class="pathway">
+    <article><small>05 — 06　생존</small><h3>카오스 저항 → 차율라의 선물</h3>
+    <p>시작점에서 카오스 저항 +7%를 먼저 찍습니다. 현재 5% 기준 두 배 적용 후 약 24%입니다. 최대치는 85%로 오르고 물리 피해의 20%를 카오스로 받습니다. 장비에 카오스 저항을 26%p 더하면 약 76%가 됩니다.</p></article>
+    <article><small>07 — 08　보스전</small><h3>카오스 피해 → 아콘 오브 차율라</h3>
+    <p>선물에서 이어지는 카오스 피해 11% 증가를 거쳐 아콘을 엽니다. 활 세트 R에 두고 영광 100일 때 사용하세요. 변신 중 물리·카오스 피해 20% 증폭과 명중 시 25% 위축을 얻습니다.</p></article>
+    </div>'''
+    body += note('현재 백일몽 → 자각몽 → 힘의 선택은 유지합니다. 전직 8점 중 4점만 배정된 상태입니다. 다음 일반 1점은 탈출 속도로 이동 속도 3%와 회피 30% 증가를 챙기세요.')
+    return panel('star', '남은 전직 4점', body, more('builds.html#next', '성장 순서'), 'ascendancy')
+
+
+def progression():
+    steps = [
+        ['시점', '할 일', '판단 기준'],
+        ['현재 · 73레벨', '기존 절망 14 → 17', 'Ⅱ에서 지능 126과 마나를 확인하고 17레벨 미가공 스킬 젬으로 기존 젬을 올립니다. 지팡이 +3이면 20레벨입니다. 유효 17의 대상 상한은 78이며 18부터 제한이 사라집니다.'],
+        ['젬 퀄리티', '맹독성 종양 → 독 폭발 화살', '닌자 PoB상 둘 다 0%입니다. 게임에서 확인한 뒤 프리즘을 4개씩 써서 20%를 목표로 합니다. 일반 몹이 한 번에 안 죽으면 독 폭발 화살부터 올립니다.'],
+        ['일반 97점', '탈출 속도', '이미 연결된 소형 노드에서 한 점입니다. 공용으로 찍어 무기 교체 중에도 유지합니다.'],
+        ['일반 98~103점', '작용이 빠른 독소까지 6점', '상태 이상 강도·지속시간 소형 2점 → 강도 1점 → 피해 가속 2점 → 주요 노드. 중독이 빨리 끝나므로 보스에서 동시 중첩을 유지하는지 확인합니다.'],
+        ['76레벨부터', '부족장 활 · 민첩 163', '동시 중독 +1은 중첩이 차야 이득입니다. 물리 DPS 400 이상부터 살피고 한 발 평균 물리 피해와 공속을 함께 비교하세요. 흡수 없이도 보스전 마나가 유지되는지 확인합니다.'],
+        ['장갑 재검토', '물리 활이면 기존 희귀 우선', '현재 화살통의 화염 추가 하나만 보고 역병손가락을 살 필요는 없습니다. 원소 피해가 큰 활을 선택할 때 생명력 159와 두 저항을 보완하는 총비용까지 비교하세요.'],
+        ['78레벨부터', '주력 활 젬 18레벨', '민첩 137 필요. 두 주력 젬을 한 번에 올리기 전에 독 폭발 화살 한 발의 마나 소모부터 확인하세요.'],
+    ]
+    body = note('73레벨 · 일반 96점 = 공용 72점 + 무기별 24점. Ⅰ은 중독과 화살통, Ⅱ는 통제 구역과 임박한 멸망을 쓰는 저주 세트입니다.') + table(steps)
+    body += '<h3>보스전과 마나 관리</h3><p>영광이 찼다면 Ⅰ 아콘을 사용합니다. Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
+    body += '<p>버튼을 줄이고 싶거나 보스전에서 마나가 계속 비면 아콘 쪽 두 점 대신 시작점에서 흡수 → 악몽의 진액을 시험하세요. 현재 활의 생명력·마나 흡수를 카오스 명중에도 활용하는 선택입니다. 중독 지속 피해 자체에서는 흡수하지 않습니다.</p>'
+    body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 아콘. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
+    sources = [('Acolyte_of_Chayula','전직'),('Archon_of_Chayula','아콘'),('Despair','절망'),('Escape_Velocity','탈출 속도'),('Fast_Acting_Toxins','작용이 빠른 독소'),('Chieftain_Bow','부족장 활')]
+    body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+slug, title+' ↗') for slug,title in sources) + '</div>'
+    return panel('target', '독활 성장 순서', body, more('index.html#ascendancy','전직 4점'), 'next')
+
+
 def home():
     dashboard = f'<div class="grid">{vitals()}{shopping()}</div>'
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
-    return layout('index', dashboard + panel('gear', '장착 장비', body,
-                  more('history.html#gear', 'Lv. 60 장비와 젬'), 'equipment'))
+    gems = panel('gem', '장착 젬과 운용', table([['스킬', '현재 연결', '사용법'], *c['gems']]),
+                 more('builds.html#next','보스 운용'), 'gems')
+    return layout('index', dashboard + next_points() + panel('gear', '장착 장비', body,
+                  more('trade.html','교체 검색'), 'equipment') + gems)
 
 
 def trade_panel(group):
@@ -147,16 +182,18 @@ def estimator():
     before = ' / '.join(map(str, c['uncapped'][:3]))
     msg = f'상한 적용 전 화염 / 냉기 / 번개는 {before}%로 추정합니다. ' + c['resistNote']
     return panel('compare', '교체 후 저항 계산', note(msg) + calc + f'''
-    <details open><summary>Lv. 61 조합별 예상치 · 화염 / 냉기 / 번개</summary>
-    <p>조합은 각각 독립적으로 계산했습니다. 룬과 반지 교체를 동시에 적용하지 마세요.</p>
-    {table(s.forecasts)}</details>''', anchor='estimate')
+    <details open><summary>현재 한 부위씩 해제한 경우 · 화염 / 냉기 / 번개</summary>
+    {table([['부위', '교체 전 제거 시', '새 장비에 필요한 최소 저항'],
+            ['장화', '91 / 54 / 55', '냉기 21% · 번개 20%'],
+            ['루비 반지', '30 / 60 / 84', '화염 45% · 냉기 15%'],
+            ['장갑', '91 / 67 / 51', '냉기 8% · 번개 24%']])}</details>''', anchor='estimate')
 
 
 def trade():
     jumps = ''.join(f'<a href="#{e(g["id"])}">{e(g["item"])}</a>' for g in s.trades)
     body = f'''<div class="jumps">{jumps}<a href="#estimate">저항 계산</a></div>
     <div class="guide"><b>{e(c["focus"])}</b> · {e(c["budget"])}
-    <p>장비와 플라스크는 요구 레벨 {s.trade_level()} 이하, 룬은 레벨 제한이 없습니다. 가격과 통화는 자유입니다.
+    <p>장화·반지·장갑은 요구 레벨 {c["level"]} 이하, 부족장 활은 {GROUPS["bow"]["maxLevel"]} 이하입니다. 가격과 통화는 자유입니다.
     실제 매물과 환율은 미확인입니다. 결과가 없으면 총합과 고정 옵션을 구분하고 한 조건씩 풀어 보세요.</p></div>'''
     body += ''.join(trade_panel(group) for group in s.trades)
     body += estimator()
@@ -172,11 +209,10 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = panel('target', '운영 방향', f'<p>{e(c["plan"])}</p>' + table(next(s.tables(s.plan))) +
-                 f'<p>{inline(s.plan.strip().splitlines()[-1])}</p>')
+    body = progression()
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
-    return layout('builds', body, '같은 예산에서 조작 부담, 맵핑, 희귀 몬스터와 보스 처리 시간을 비교합니다.')
+    return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
 
 
 def history():
@@ -186,7 +222,12 @@ def history():
         timeline += f'''<li><small>{e(when)} KST</small><div><h3>{e(stage)}</h3>
             <p>{e(change)}</p><p>{e(reason)}</p></div></li>'''
     body = panel('date', '시즌 변경 내역', f'<ol class="timeline">{timeline}</ol>')
-    body += panel('compare', '방어구 교체 전후', table([['항목', 'Lv. 60 교체 전', 'Lv. 61 교체 후'], *s.stats[1:]]), anchor='delta')
+    now = [f'{c[k]:,}' for k in ('life', 'es', 'evasion')]
+    now += [' / '.join(str(min(c['cap'], n)) for n in c['uncapped']) + '%',
+            f"{c['str']} / {c['dex']} / {c['int']}", f"{c['mana']} / {c['spirit']}"]
+    body += panel('compare', '덫에서 독활까지', table([['항목', 'Lv. 60', 'Lv. 61', f"Lv. {c['level']}"],
+                  *[row + [value] for row, value in zip(s.stats[1:], now, strict=True)]]), anchor='delta')
+    body += panel('book', 'Lv. 61 당시 교체 예상치', '<details><summary>과거 방어구 조합</summary>' + table(s.forecasts) + '</details>')
     body += panel('gear', 'Lv. 60 장비와 젬',
                   note('교체 전 최초 기록입니다. 당시 PoB에는 주 무기와 일부 젬이 누락되어 닌자 화면으로 보완했습니다.') +
                   f'<h3>젬 연결</h3>{table(s.old_gems)}<h3>장착 장비</h3>{table(s.old_items)}' +
