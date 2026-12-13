@@ -1,0 +1,66 @@
+"""Build and check the Pages site with the Python standard library."""
+from html.parser import HTMLParser
+from shutil import copyfile
+from urllib.parse import urlsplit
+
+import pages
+import season as s
+from farm import farm
+
+SITE = s.ROOT / '_site'
+ASSETS = {'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp'}
+
+
+class Page(HTMLParser):
+    def __init__(self, content):
+        super().__init__()
+        self.ids = set()
+        self.links = []
+        self.feed(content)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if 'id' in attrs:
+            if attrs['id'] in self.ids:
+                raise ValueError(f"중복 ID {attrs['id']}")
+            self.ids.add(attrs['id'])
+        for key in ('href', 'src'):
+            if key in attrs:
+                self.links.append(attrs[key])
+
+
+def check(documents):
+    parsed = {name: Page(content) for name, content in documents.items()}
+    for name, doc in parsed.items():
+        for link in doc.links:
+            url = urlsplit(link)
+            if url.scheme == 'https' and url.hostname:
+                continue
+            dest = url.path or name
+            if (url.netloc or url.scheme or dest not in ASSETS | parsed.keys() or
+                    (url.fragment and url.fragment not in parsed[dest].ids)):
+                raise ValueError(f'{name} 링크 오류 {link}')
+    for name, expected in [('trade.html', [url for g in s.trades for _, url, _ in s.searches(g)]),
+                           ('history.html', s.historical)]:
+        actual = [url for url in parsed[name].links if '/trade2/' in url]
+        if actual != expected:
+            raise ValueError(f'{name} 검색 링크 누락')
+
+
+def main():
+    s.check_sources()
+    docs = {'index.html': pages.home(), 'trade.html': pages.trade(),
+            'builds.html': pages.build_comparison(), 'farm.html': farm(s.journal['runs']),
+            'history.html': pages.history()}
+    check(docs)
+    SITE.mkdir(exist_ok=True)
+    for name in ASSETS:
+        copyfile(s.ROOT / 'assets' / name, SITE / name)
+    for name, html in docs.items():
+        (SITE / name).write_text(html, encoding='utf-8', newline='\n')
+    print(f'{len(docs)} pages, {len(ASSETS)} assets, 13 original and 16 historical searches checked.')
+
+
+if __name__ == '__main__':
+    main()

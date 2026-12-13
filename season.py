@@ -1,0 +1,157 @@
+"""The immutable handoff provides historical tables and the original search URLs."""
+import hashlib
+import json
+import re
+from html import escape
+from math import isfinite
+from pathlib import Path
+from urllib.parse import parse_qs, unquote, urlsplit
+
+ROOT = Path(__file__).resolve().parent
+NOTES = ROOT / 'notes'
+GITHUB = 'https://github.com/sinbumu/poe2-1.0-chayula-builds'
+LINK = re.compile(r'\[([^\]]+)\]\((https://[^)\s]+)\)')
+raw = (NOTES / 'season.md').read_bytes()
+if hashlib.sha256(raw).hexdigest() != '159c75673682cc8641ad28567c421e60ff9c0f326afbc26e065346d4bfed30a1':
+    raise ValueError('이관 원문이 변경되었습니다. 갱신은 notes/*.json에 기록하세요.')
+intro, plan, level61, old_trade, level60, builds, log = raw.decode().split('\n## ')
+references = dict(LINK.findall(raw.decode()))
+
+
+def read(name):
+    return json.loads((NOTES / f'{name}.json').read_text('utf-8'))
+
+
+character = read('current')
+journal = read('journal')
+trades = read('trades')
+
+
+def tables(section):
+    """Extract pipe tables from this fixed note, dropping the alignment row."""
+    for block in section.split('\n\n'):
+        if block.startswith('|'):
+            header, _, *rows = block.strip().splitlines()
+            yield [[cell.strip() for cell in row.strip('|').split('|')]
+                   for row in [header, *rows]]
+
+
+stats, _, forecasts, _ = tables(level61)
+old_rings, old_armour = tables(old_trade)
+old_stats, old_items, old_gems = tables(level60)
+comparisons, = tables(builds)
+changes, _ = tables(log)
+for entry in journal['changes']:
+    changes.append([entry[k] for k in ['date', 'stage', 'change', 'reason']])
+
+original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
+historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
+STAT_NAMES = {
+    'pseudo.pseudo_total_life': '총 생명력',
+    'pseudo.pseudo_total_strength': '총 힘',
+    'pseudo.pseudo_total_dexterity': '총 민첩',
+    'pseudo.pseudo_total_fire_resistance': '총 화염',
+    'pseudo.pseudo_total_cold_resistance': '총 냉기',
+    'pseudo.pseudo_total_lightning_resistance': '총 번개',
+    'implicit.stat_3372524247': '고정 화염',
+    'explicit.stat_3372524247': '추가 화염',
+    'explicit.stat_4220027924': '추가 냉기',
+    'explicit.stat_3032590688': '물리 평균',
+    'explicit.stat_700317374': '회복량 증가',
+}
+
+
+def decode(url, max_level):
+    uri = urlsplit(url)
+    if (uri.scheme != 'https' or uri.netloc != 'poe.kakaogames.com'
+            or unquote(uri.path) != '/trade2/search/poe2/Conquerors of Wraeclast'):
+        raise ValueError('카카오 정복자 리그 검색 주소를 확인하세요.')
+    data = json.loads(parse_qs(uri.query)['q'][0])
+    query = data['query']
+    filters = query.get('filters', {})
+    if (query['status']['option'] != 'securable' or data['sort'] != {'price': 'asc'}
+            or set(filters) - {'req_filters', 'type_filters'}):
+        raise ValueError('즉시 구입, 가격순, 통화·가격 제한 없음 조건을 확인하세요.')
+    kind = query.get('type', '')
+    if not kind.endswith('룬'):
+        level = filters['req_filters']['filters']['lvl']['max']
+        if filters['req_filters']['filters'] != {'lvl': {'max': level}} or not 1 <= level <= max_level:
+            raise ValueError('요구 레벨을 확인하세요.')
+    if not kind:
+        item = filters['type_filters']['filters']
+        if item['rarity']['option'] != 'rare':
+            raise ValueError('희귀 장비 필터가 필요합니다.')
+        kind = item['category']['option']
+    group, = query['stats']
+    if group['type'] != 'and':
+        raise ValueError('검색 조건을 모두 충족하는지 확인하세요.')
+    conditions = []
+    for stat in group['filters']:
+        if set(stat['value']) != {'min'} or stat.get('disabled'):
+            raise ValueError('활성 최소값 조건만 지원합니다.')
+        label = STAT_NAMES[stat['id']]
+        unit = '%' if label.endswith(('화염', '냉기', '번개', '증가')) else ''
+        conditions.append(f"{label} {stat['value']['min']}{unit}")
+    if '플라스크' in kind:
+        conditions.insert(0, kind)
+    if kind.endswith('룬'):
+        conditions.append({'사막 룬': '사막 룬 14%', '상위 사막 룬': '상위 사막 룬 18%'}[kind])
+    return kind, ' · '.join(conditions)
+
+
+def searches(group):
+    for label, ref in group['searches']:
+        url = original[ref - 1] if isinstance(ref, int) and ref > 0 else ref
+        _, detail = decode(url, character['level'])
+        yield label, url, detail
+
+
+def trade_level():
+    levels = set()
+    for group in trades:
+        for _, url, _ in searches(group):
+            query = json.loads(parse_qs(urlsplit(url).query)['q'][0])['query']
+            if 'req_filters' in query.get('filters', {}):
+                levels.add(query['filters']['req_filters']['filters']['lvl']['max'])
+    level, = levels
+    return level
+
+
+def check_sources():
+    kinds = [decode(url, 61)[0] for url in original]
+    expected = (['accessory.ring'] * 3 + ['accessory.amulet'] * 2 +
+                ['accessory.belt'] * 2 + ['accessory.ring'] * 2 +
+                ['극한의 마나 플라스크', '극한의 생명력 플라스크', '사막 룬', '상위 사막 룬'])
+    if kinds != expected or len(set(original)) != 13 or len(set(historical)) != 16:
+        raise ValueError('원본 검색 링크를 확인하세요.')
+    for url in historical:
+        query = json.loads(parse_qs(urlsplit(url).query)['q'][0])['query']
+        if query['filters']['req_filters']['filters']['lvl'] != {'max': 60}:
+            raise ValueError('과거 검색 레벨 오류')
+    if len(set(g['id'] for g in trades)) != len(trades):
+        raise ValueError('거래 그룹 ID 중복')
+    for group in trades:
+        if not list(searches(group)):
+            raise ValueError('빈 거래 그룹')
+    for run in journal['runs']:
+        values = [run[key] for key in ('minutes', 'maps', 'cost', 'revenue')]
+        if (not all(isfinite(v) for v in values) or run['minutes'] <= 0
+                or run['maps'] < 1 or min(run['cost'], run['revenue']) < 0):
+            raise ValueError('파밍 수량, 시간과 화폐를 확인하세요.')
+
+
+def external(url, label, css=''):
+    if urlsplit(url).scheme != 'https':
+        raise ValueError('HTTPS 링크만 지원합니다.')
+    return (f'<a href="{escape(url)}" class="{css}" target="_blank" '
+            f'rel="noopener noreferrer">{escape(label)}</a>')
+
+
+def inline(text):
+    """Small, escaped subset for the archived links and emphasis."""
+    chunks, start = [], 0
+    for link in LINK.finditer(text):
+        chunks.extend([escape(text[start:link.start()]), external(link[2], link[1])])
+        start = link.end()
+    chunks.append(escape(text[start:]))
+    return re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', ''.join(chunks))
