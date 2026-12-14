@@ -47,6 +47,9 @@ for entry in journal['changes']:
 original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
 historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
 STAT_NAMES = {
+    'explicit.stat_328541901': '자체 지능',
+    'explicit.stat_1671376347': '자체 번개',
+    'rune.stat_1381474422': '룬 강도',
     'explicit.stat_1202301673': '투사체 스킬 +',
     'implicit.stat_2487305362': '고정 중독 강도',
     'pseudo.pseudo_total_chaos_resistance': '총 카오스',
@@ -58,8 +61,8 @@ STAT_NAMES = {
     'pseudo.pseudo_total_cold_resistance': '총 냉기',
     'pseudo.pseudo_total_lightning_resistance': '총 번개',
     'implicit.stat_3372524247': '고정 화염',
-    'explicit.stat_3372524247': '추가 화염',
-    'explicit.stat_4220027924': '추가 냉기',
+    'explicit.stat_3372524247': '자체 화염 저항',
+    'explicit.stat_4220027924': '자체 냉기',
     'explicit.stat_3032590688': '물리 평균',
     'explicit.stat_707457662': '마나 흡수',
     'explicit.stat_2487305362': '중독 강도',
@@ -82,17 +85,22 @@ def decode(url, max_level):
     query = data['query']
     filters = query.get('filters', {})
     craft = query.get('type') == '부족장 활' and 'misc_filters' in filters
-    if craft:
+    glove = filters.get('type_filters', {}).get('filters', {}).get('category', {}).get('option') == 'armour.gloves' and not query.get('name')
+    helmet = filters.get('type_filters', {}).get('filters', {}).get('category', {}).get('option') == 'armour.helmet'
+    if craft or helmet or (glove and 'misc_filters' in filters):
         misc = filters.pop('misc_filters')
         if misc != {'filters': {k: {'option': 'false'} for k in ('corrupted', 'mirrored')}}:
-            raise ValueError('제작용 활 타락·복제 필터 오류')
+            raise ValueError('제작용 장비 타락·복제 필터 오류')
     if (query['status']['option'] != 'securable' or data['sort'] != {'price': 'asc'}
             or set(filters) - {'req_filters', 'type_filters', 'equipment_filters'}):
         raise ValueError('즉시 구입, 가격순, 통화·가격 제한 없음 조건을 확인하세요.')
     kind = query.get('type', '')
     if not kind.endswith('룬'):
         level = filters['req_filters']['filters']['lvl']['max']
-        if filters['req_filters']['filters'] != {'lvl': {'max': level}} or not 1 <= level <= max_level:
+        req = {'lvl': {'max': level}}
+        if helmet:
+            req['int'] = {'max': 87}
+        if filters['req_filters']['filters'] != req or not 1 <= level <= max_level:
             raise ValueError('요구 레벨을 확인하세요.')
     if not kind:
         item = filters['type_filters']['filters']
@@ -103,6 +111,11 @@ def decode(url, max_level):
     if group['type'] != 'and':
         raise ValueError('검색 조건을 모두 충족하는지 확인하세요.')
     conditions = []
+    if glove and max_level >= 84:
+        mods = {m['id']: m['value']['min'] for m in group['filters']}
+        needs = {'explicit.stat_707457662':5}
+        if any(mods.get(k, 0) < v for k,v in needs.items()):
+            raise ValueError('장갑 흡수·자체 저항 조건 누락')
     if kind in ('맹독성 화살통', 'armour.quiver'):
         item = filters['type_filters']['filters']
         if item != {'category': {'option':'armour.quiver'}, 'rarity': {'option':'rare'}}:
@@ -132,7 +145,10 @@ def decode(url, max_level):
             conditions.append(label + str(stat['value']['min']))
             continue
         conditions.append(f"{label} {stat['value']['min']}{unit}")
-    if 'equipment_filters' in filters:
+    if helmet:
+        shield = filters['equipment_filters']['filters']['es']['min']
+        conditions.insert(0, f'보호막 {shield}')
+    elif 'equipment_filters' in filters:
         equipment = filters['equipment_filters']['filters']
         pdps = equipment['pdps']['min']
         if kind != '부족장 활' or equipment != {'pdps': {'min': pdps}} or pdps <= 0:
@@ -141,7 +157,7 @@ def decode(url, max_level):
     if '플라스크' in kind:
         conditions.insert(0, kind)
     if kind.endswith('룬'):
-        conditions.append({'사막 룬': '사막 룬 14%', '상위 사막 룬': '상위 사막 룬 18%'}[kind])
+        conditions.append({'완벽한 폭풍 룬':'번개 저항 22%', '매춘부 마난의 잔혹의 룬':'피해 상태 이상 강도 20%', '사막 룬': '사막 룬 14%', '상위 사막 룬': '상위 사막 룬 18%'}[kind])
     return kind, ' · '.join(conditions)
 
 
