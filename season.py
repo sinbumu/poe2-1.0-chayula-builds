@@ -59,6 +59,9 @@ STAT_NAMES = {
     'explicit.stat_3372524247': '추가 화염',
     'explicit.stat_4220027924': '추가 냉기',
     'explicit.stat_3032590688': '물리 평균',
+    'explicit.stat_1509134228': '물리 증가',
+    'explicit.stat_1940865751': '추가 물리 평균',
+    'explicit.stat_681332047': '공격 속도',
     'explicit.stat_700317374': '회복량 증가',
 }
 
@@ -71,6 +74,11 @@ def decode(url, max_level):
     data = json.loads(parse_qs(uri.query)['q'][0])
     query = data['query']
     filters = query.get('filters', {})
+    craft = query.get('type') == '부족장 활' and 'misc_filters' in filters
+    if craft:
+        misc = filters.pop('misc_filters')
+        if misc != {'filters': {k: {'option': 'false'} for k in ('corrupted', 'mirrored')}}:
+            raise ValueError('제작용 활 타락·복제 필터 오류')
     if (query['status']['option'] != 'securable' or data['sort'] != {'price': 'asc'}
             or set(filters) - {'req_filters', 'type_filters', 'equipment_filters'}):
         raise ValueError('즉시 구입, 가격순, 통화·가격 제한 없음 조건을 확인하세요.')
@@ -88,6 +96,11 @@ def decode(url, max_level):
     if group['type'] != 'and':
         raise ValueError('검색 조건을 모두 충족하는지 확인하세요.')
     conditions = []
+    if craft:
+        item = filters['type_filters']['filters']
+        if item['category']['option'] != 'weapon.bow':
+            raise ValueError('제작용 활 분류 오류')
+        conditions.append({'rare':'희귀', 'magic':'마법', 'normal':'일반'}[item['rarity']['option']] + ' · 타락·복제 제외')
     for stat in group['filters']:
         if set(stat['value']) != {'min'} or stat.get('disabled'):
             raise ValueError('활성 최소값 조건만 지원합니다.')

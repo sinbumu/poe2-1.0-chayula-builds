@@ -5,19 +5,35 @@
     "item": "부족장 활",
     "icon": "bow",
     "tag": "착용 가능",
-    "why": "기본 민첩 163 · 동시 중독 +1. 물리 DPS는 매물을 좁히는 시작값입니다. 평균 물리 피해, 실제 중첩 유지, 흡수 손실까지 비교한 뒤 구매하세요.",
+    "why": "기본 민첩 163 · 동시 중독 +1. 340부터 평균 물리 피해, 상태 이상 강도와 흡수를 비교하세요. 제작용은 타락·복제·기존 훼손 여부와 빈 접미어를 확인하세요.",
     "searches": [
       [
-        "우선 비교",
+        "완성품 비교",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A340%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "고가 기준",
         "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A400%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
       ],
       [
-        "상위 매물",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A450%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+        "반제품 · 희귀",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22mirrored%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A150%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1940865751%22%2C%22value%22%3A%7B%22min%22%3A20%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "마법 · 공속 포함",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22magic%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22mirrored%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A135%7D%7D%2C%7B%22id%22%3A%22explicit.stat_681332047%22%2C%22value%22%3A%7B%22min%22%3A14%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "마법 · 물리",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22magic%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22mirrored%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1509134228%22%2C%22value%22%3A%7B%22min%22%3A135%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "일반 · 직접 제작",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22normal%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22misc_filters%22%3A%7B%22filters%22%3A%7B%22corrupted%22%3A%7B%22option%22%3A%22false%22%7D%2C%22mirrored%22%3A%7B%22option%22%3A%22false%22%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
       ],
       [
         "범위 확대",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A350%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22weapon.bow%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A80%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22pdps%22%3A%7B%22min%22%3A300%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22type%22%3A%22%EB%B6%80%EC%A1%B1%EC%9E%A5%20%ED%99%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
       ]
     ]
   },

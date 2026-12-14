@@ -118,6 +118,7 @@ def shopping():
           <p>{e(detail)}</p></div><span class="go">{icon("out")}</span></a>'''
     body = f'''<div class="focus">{icon("fire")}{e(c['focus'])}</div>{lines}
     <a class="cta" href="trade.html#estimate">교체 후 저항 계산 {icon("arrow")}</a>'''
+    body += more('trade.html#craft', '부족장 활 제작비와 실매물 비교')
     return panel('gem', '다음 장비 비교', body, more('trade.html', '전체 검색'), style='shopping')
 
 
@@ -142,7 +143,7 @@ def progression():
         ['88~89 · 111~112점', '중독 피해 가속 5% 두 번', '축적되는 독소 방향으로 공용 중독 강도 10% 소형에서 출발합니다. 독이 빨리 끝나니 보스전 중첩 유지 여부를 확인하세요.'],
         ['90 · 113점', '격렬한 투약 옆 소형 → 세 번째 홈', '상태 이상 확률·지속시간 소형에서 1점. 세 번째 주얼이 없으면 보류합니다.'],
         ['젬 퀄리티', '맹독성 종양 15% → 20%', '독 폭발 화살은 이미 20%입니다.'],
-        ['76레벨부터', '부족장 활 · 민첩 163', '동시 중독 +1은 중첩이 차야 이득입니다. 물리 DPS 400 이상부터 살피고 한 발 평균 물리 피해와 공속을 함께 비교하세요. 흡수 없이도 보스전 마나가 유지되는지 확인합니다.'],
+        ['76레벨부터', '부족장 활 · 민첩 163', '동시 중독 +1은 중첩이 차야 이득입니다. 물리 DPS 340 이상부터 살피고 한 발 평균 물리 피해와 공속을 함께 비교하세요. 흡수 없이도 보스전 마나가 유지되는지 확인합니다.'],
         ['장갑 재검토', '물리 활이면 기존 희귀 우선', '현재 화살통의 화염 추가 하나만 보고 역병손가락을 살 필요는 없습니다. 원소 피해가 큰 활을 선택할 때 생명력 159와 두 저항을 보완하는 총비용까지 비교하세요.'],
         ['78레벨부터', '주력 활 젬 18레벨', '민첩 137 필요. 두 주력 젬을 한 번에 올리기 전에 독 폭발 화살 한 발의 마나 소모부터 확인하세요.'],
     ]
@@ -199,13 +200,48 @@ def estimator():
             ['장갑', '91 / 52 / 47', '냉기 23% · 번개 28%']])}</details>''', anchor='estimate')
 
 
+def bow_craft():
+    rows = [
+        ['12월 14일 매물', '비용 · 물리 DPS', '확인할 옵션'],
+        ['Mind Barrage · 희귀', '4딥 + 마감 · 약 359', '물리 174%, 20~31 추가, 마나 흡수 8.39%. 접두어 3개, 접미어 2개. 아래 제작 예시입니다.'],
+        ['Bramble Stinger', '7딥 · 366.42', '피해 상태 이상 강도 33%, 화살 +1, 공속 16%. 활에서 생명력·마나 흡수가 모두 사라집니다.'],
+        ['Cruel … of Acclaim · 마법', '9딥 + 마감 · 약 368~418', '물리 147%, 공속 17%. 상위 마모의 에센스 중간값 기준 약 393입니다.'],
+        ['Damnation Twine', '14딥 · 361.67', '평균 물리 314.5, 화살통 보너스 35% 증가, 마나 흡수 6.54%. 생명력은 처치 시 회복입니다.'],
+        ['야수의 노래', '100딥 · 421.6', '평균 물리 310, 공속 18%, 생명력 흡수 9.53%. 마나 흡수 없음. 반려수 조건부 피해 제외.'],
+    ]
+    body = note('80레벨 무거운 활은 평균 물리 약 294, 초당 1.20회입니다. 현재 생명력 8.68%·마나 7.77% 흡수는 새 활에 이어지지 않습니다. 표는 정복자 리그 즉시 구입 호가입니다.') + table(rows)
+    body += '''<h3>① 희귀 반제품 마감 · 추천</h3>
+    <p>물리 증가와 물리 추가가 모두 붙은 활을 삽니다. Alt로 접두어 3개, 접미어 2개와 훼손 속성이 없는지 확인합니다. 물리 증가와 정확도가 함께 붙은 복합 옵션도 접두어 한 칸입니다.</p>
+    <p>대장장이의 숫돌로 퀄리티 20% → 숙련공의 오브로 빈 홈 총 2개 확보 → 상위 철 룬 2개. 이 단계에서 멈춰도 됩니다. Mind Barrage 기준 예상 물리 피해 216~409입니다.</p>
+    <p>접미어만 한 칸 비었다면 보존된 턱뼈로 훼손 후 심연의 샘에서 공개합니다. 공격 속도 12~18%와 반려수 공속이 함께 붙는 옵션을 노립니다. 플레이어 공속만 계산합니다. 4딥 예시에서 이 옵션이 뜨면 약 403~424 물리 DPS, 턱뼈까지 총 약 4.43딥입니다. 실패 시 비싼 재시도는 보류하세요.</p>
+    <h3>② 마법 활 · 물리 증가와 공격 속도 확보</h3>
+    <p>접두어가 순수 물리 증가이고 접미어가 공속인 마법 활에 상위 마모의 에센스 1개를 사용합니다. 희귀로 바뀌며 물리 16~24에서 28~42까지 추가됩니다. 수치가 낮아도 같은 에센스를 다시 쓸 수 없습니다. 위와 같이 마감합니다. 완벽한 마모는 효과가 다르고 기본 제작 속성 한도는 1개입니다.</p>
+    <h3>③ 일반 활 · 소액 시험</h3>
+    <p>일반 베이스 최저 1카오스. 아이템 레벨 75 이상에서 물리 증가 155~169%, 82 이상에서 170~179%가 가능합니다. 완벽한 진화의 오브로 마법으로 만든 뒤 물리 증가가 좋으면 완벽한 확장의 오브로 접미어를 시도합니다. 공속이 먼저 붙었다면 물리 증가를 노립니다. 원하는 옵션이 나오지 않은 활에 같은 오브를 반복 사용할 수 없습니다. 1카오스 베이스에 두 오브를 모두 쓰면 약 0.23딥입니다. 5개만 시험하고 결과가 나쁘면 중단을 권합니다.</p>
+    <h3>제작 비용과 물리 DPS 계산</h3>
+    <p>기본값은 4딥 반제품입니다. 룬을 제외한 물리 증가와 추가 피해를 입력하세요. 퀄리티 20%, 상위 철 룬 2개 적용을 가정합니다. 물리 DPS는 게임 반올림과 소폭 다를 수 있으며 중독 DPS는 별도입니다.</p>
+    <form id="bow-calc" hidden><div class="fields">'''
+    for key, label, val in [('price','베이스 가격 (딥)',4), ('finish','추가 비용 (딥)',0.3944), ('target','비교 매물 (딥)',100),
+                            ('phys','물리 증가 (%)',174), ('low','추가 물리 최솟값',20), ('high','추가 물리 최댓값',31), ('speed','공격 속도 증가 (%)',0)]:
+        body += f'<label>{label}<input type="number" name="{key}" value="{val}" min="0" step="any" required></label>'
+    body += '''</div><div class="calc-bottom"><output aria-live="polite"></output><button type="reset">초기화</button></div></form>
+    <p>숫돌 20개, 숙련공의 오브 2개, 상위 철 룬 2개로 마감비를 넉넉히 잡았습니다. 보존된 턱뼈는 약 0.032딥, 상위 마모는 약 0.029딥 별도입니다. 보유 재료와 기존 홈만큼 비용을 줄이세요.</p>'''
+    league = 'https://poe.ninja/poe2/economy/conquerorsofwraeclast/'
+    body += '<div class="jumps">' + ''.join(external(url, title) for url,title in [
+        ('https://pathofmuffins.com/items/chieftain-bow','부족장 활 등급'),
+        ('https://poe2db.tw/kr/Greater_Essence_of_Abrasion','상위 마모'),
+        ('https://poe2db.tw/kr/Preserved_Jawbone','보존된 턱뼈'),
+        (league+'currency','화폐'), (league+'essences','에센스'), (league+'runes','룬')]) + '</div>'
+    return panel('gear', '부족장 활 제작과 매물 비교', body, more('#bow','거래 검색'), 'craft')
+
+
 def trade():
     jumps = ''.join(f'<a href="#{e(g["id"])}">{e(g["item"])}</a>' for g in s.trades)
-    body = f'''<div class="jumps">{jumps}<a href="#estimate">저항 계산</a></div>
+    body = f'''<div class="jumps">{jumps}<a href="#craft">활 제작 계산</a><a href="#estimate">저항 계산</a></div>
     <div class="guide"><b>{e(c["focus"])}</b> · {e(c["budget"])}
     <p>장화·반지·장갑은 요구 레벨 {c["level"]} 이하, 부족장 활은 {GROUPS["bow"]["maxLevel"]} 이하입니다. 가격과 통화는 자유입니다.
-    실제 매물과 환율은 미확인입니다. 결과가 없으면 총합과 고정 옵션을 구분하고 한 조건씩 풀어 보세요.</p></div>'''
-    body += ''.join(trade_panel(group) for group in s.trades)
+    활 시세는 12월 14일 조회 당시 기준입니다. 결과가 없으면 총합과 고정 옵션을 구분하고 한 조건씩 풀어 보세요.</p></div>'''
+    body += ''.join(trade_panel(group) + (bow_craft() if group['id'] == 'bow' else '') for group in s.trades)
     body += estimator()
     body += f'<div class="guide">{more("history.html#old-trade","Lv. 60 과거 거래 검색")}</div>'
     return layout('trade', body, '카카오 거래소 · 정복자 일반 리그 · 즉시 구입 · 낮은 가격순')

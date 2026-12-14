@@ -56,3 +56,28 @@ if (farm) {
     }
   })
 }
+
+const bow = document.querySelector('#bow-calc')
+if (bow) {
+  const output = bow.querySelector('output')
+  function renderBow() {
+    const {price, finish, target, phys, low, high, speed} =
+      Object.fromEntries([...bow.querySelectorAll('input')].map(i => [i.name, i.valueAsNumber]))
+    if (!bow.checkValidity() || low > high) {
+      output.textContent = '입력값과 최소·최대 순서를 확인하세요.'
+      return
+    }
+    const average = (117 + low + high) / 2 * (1.36 + phys / 100) * 1.2
+    const dps = average * 1.15 * (1 + speed / 100)
+    const cost = price + finish
+    const delta = target - cost
+    output.textContent = '총 ' + cost.toFixed(2) + '딥 · 평균 물리 ' + average.toFixed(1)
+      + ' · 물리 DPS ' + dps.toFixed(1) + ' · 비교 매물보다 ' + Math.abs(delta).toFixed(2)
+      + (delta >= 0 ? '딥 저렴' : '딥 비쌈')
+  }
+  bow.hidden = false
+  bow.addEventListener('input', renderBow)
+  bow.addEventListener('submit', e => e.preventDefault())
+  bow.addEventListener('reset', () => requestAnimationFrame(renderBow))
+  renderBow()
+}
