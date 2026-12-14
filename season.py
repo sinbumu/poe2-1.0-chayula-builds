@@ -47,6 +47,8 @@ for entry in journal['changes']:
 original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
 historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
 STAT_NAMES = {
+    'explicit.stat_1202301673': '투사체 스킬 +',
+    'implicit.stat_2487305362': '고정 중독 강도',
     'pseudo.pseudo_total_chaos_resistance': '총 카오스',
     'explicit.stat_2250533757': '이동 속도',
     'pseudo.pseudo_total_life': '총 생명력',
@@ -101,6 +103,12 @@ def decode(url, max_level):
     if group['type'] != 'and':
         raise ValueError('검색 조건을 모두 충족하는지 확인하세요.')
     conditions = []
+    if kind in ('맹독성 화살통', 'armour.quiver'):
+        item = filters['type_filters']['filters']
+        if item != {'category': {'option':'armour.quiver'}, 'rarity': {'option':'rare'}}:
+            raise ValueError('희귀 화살통 필터 오류')
+        if not any(m['id'] == 'pseudo.pseudo_total_dexterity' and m['value']['min'] >= 32 for m in group['filters']):
+            raise ValueError('화살통 민첩 기준 확인')
     if kind == '거즈 싸개':
         if query.get('name') != '역병손가락' or filters['type_filters']['filters']['rarity']['option'] != 'unique':
             raise ValueError('고유 장갑 조건 오류')
@@ -120,6 +128,9 @@ def decode(url, max_level):
             raise ValueError('활성 최소값 조건만 지원합니다.')
         label = STAT_NAMES[stat['id']]
         unit = '%' if label.endswith(('화염', '냉기', '번개', '증가', '카오스', '속도', '강도', '피해', '가속', '흡수')) else ''
+        if label.endswith('+'):
+            conditions.append(label + str(stat['value']['min']))
+            continue
         conditions.append(f"{label} {stat['value']['min']}{unit}")
     if 'equipment_filters' in filters:
         equipment = filters['equipment_filters']['filters']

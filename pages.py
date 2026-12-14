@@ -38,7 +38,7 @@ def note(text):
 
 
 def loot(group):
-    if group['icon'] in ('boots', 'bow', 'gloves', 'gem'):
+    if group['icon'] in ('boots', 'bow', 'gloves', 'gem', 'quiver'):
         return f'<span class="gear-mark" aria-hidden="true">{icon(group["icon"])}</span>'
     return f'<span aria-hidden="true" class="loot {e(group["icon"])}"></span>'
 
@@ -103,32 +103,28 @@ def vitals():
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
-        {bars}<p>냉기는 닌자 {c["ninjaCold"]}%에 베이라 보상 10%p를 더한 추정치입니다. 최신 장갑 수치 기준으로 게임에서 확인하세요.</p>
+        {bars}<p>냉기 실측 75% · 닌자 {c["ninjaCold"]}% + 베이라 10%p + 4막 타투 5%p</p>
         {more('trade.html#estimate','냉기 계산 근거와 교체 계산기')}'''
     return panel('chart', '캐릭터 능력치', body, more('history.html#delta', '이전 수치 비교'))
 
 
 def shopping():
     body = ''
-    other = ''
     for key in c['priorities']:
         group = GROUPS[key]
         searches = list(s.searches(group))
-        if key not in ('jewel', 'bow'):
-            other += external(searches[0][1], group['item'] + ' ↗')
-            continue
         title = group['item']
-        hint = '2개 장착 완료 · 다음 홈과 3옵션 비교용' if key == 'jewel' else '3딥 장착 완료 · 약 361 물리 DPS, 공격 스킬 +2'
+        hint = ('현재 민첩 32 · 중독 강도 25% · 물리 평균 14.5' if key == 'quiver'
+                else '현재 생명력 159 · 물리 평균 8 · 냉기 18% · 번개 33%')
         links = ''
-        for label, url, detail in searches[:3 if key == 'jewel' else 4]:
+        for label, url, detail in searches[:3]:
             links += f'''<a href="{e(url)}" target="_blank" rel="noopener noreferrer">
                 <span><strong>{e(label)}</strong> {e(detail)}</span>{icon("out")}</a>'''
         body += f'''<div class="quick {key}">
             <div class="head"><h3>{icon(group['icon'])} {title}</h3>
             {more('trade.html#'+key, f'전체 {len(searches)}개')}</div>
             <p>{hint}</p>{links}</div>'''
-    body += f'''<div class="jumps">{other}<a href="trade.html#estimate">저항 계산</a></div>
-    <a class="cta" href="trade.html#craft">활 제작비 · 매물 비교 {icon("arrow")}</a>'''
+    body += '<div class="jumps"><a href="trade.html#estimate">저항 계산</a><a href="trade.html#archive">구매 완료 · 보류 항목</a></div>'
     return panel('gem', '거래소 바로가기', body, more('trade.html', '전체 검색'), anchor='shop', style='shopping')
 
 
@@ -147,24 +143,25 @@ def upgrades():
     sample = ('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula'
               '&weaponmode=Bow+%2F+Quiver&skills=Poisonburst+Arrow&items=Rare+Bow'
               '&itembasetypes-Weapon=Chieftain+Bow&min-level=85')
-    body = note('83레벨 · 3딥 부족장 활과 1카오스 에메랄드 2개 유지. 우선 냉기를 확인하고 보스전 마나가 부족할 때만 희귀 반지나 장갑 한 곳에 흡수를 추가합니다.')
+    body = note('다음 투자는 희귀 화살통 → 희귀 장갑 순서입니다. 냉기 75% 실측, 마나 플라스크 사용 중입니다. 반지와 고유 장비는 보류합니다.')
     body += '''<h3>교체 효과</h3>
     <p>Mind Thunder는 물리 약 188~364, 공속 약 1.31, 물리 DPS 약 361입니다. 퀄리티 20%와 상위 철 룬 2개가 이미 적용됐습니다. 공격 스킬 +2와 중독 한도 +1 덕분에 다음 활은 물리 DPS만 보고 고르기 어렵습니다.</p>
     <p>닌자 독 폭발 화살 표시 지속 피해는 6.5만에서 약 11만으로 올랐습니다. 레벨·주얼·장비가 함께 바뀐 결과이며 전체 보스 피해와는 다릅니다.</p>
     <h3>다음 투자 순서</h3>'''
     body += table([
         ['부위', '현재 판단', '교체 조건'],
-        ['루비 반지', '마나가 부족하면 1순위', '희귀 반지에 물리 공격 피해 마나 흡수 5% 이상, 생명력 70 이상, 화염 45%·냉기 38% 이상을 검색합니다. 토파즈 반지는 민첩 때문에 유지합니다.'],
-        ['희귀 장갑', '현재 장갑 유지', '냉기가 부족하거나 반지 매물이 비싸면 생명력 130 이상, 냉기 23%·번개 28% 이상과 마나 흡수를 함께 찾습니다. 생명력과 물리 추가 손실도 비교합니다.'],
+        ['희귀 화살통', '1순위 · 투사체 스킬 +1', '맹독성 베이스의 중독 강도 25%는 최대치입니다. 민첩 32와 평균 물리 14.5를 유지한 채 스킬 레벨을 올리는 매물부터 비교하세요. 다른 베이스는 잃는 중독 강도까지 PoB에서 확인합니다.'],
+        ['희귀 장갑', '2순위 · 공속과 물리 추가', '생명력 150 이상, 공속 11% 이상, 물리 평균 12 이상을 우선합니다. 냉기 18%·번개 28%가 최소입니다. 생명력을 유지하려면 159 이상을 고르세요.'],
+        ['반지', '유지', '마나는 플라스크로 관리합니다. 토파즈 반지의 민첩 10, 루비 반지의 냉기 33%를 보존합니다.'],
         ['역병손가락', '원소 추가 피해가 커질 때 재검토', '기본형은 모든 명중 피해가 중독 강도에 반영됩니다. 지금 활에는 원소 추가가 없고 화살통의 화염 11~22만 보입니다. 장갑에서 생명력 159, 물리 5~11, 냉기 18%, 번개 33%를 잃습니다.'],
         ['원죄', '현재 보류', '원소 전환의 이득이 제한적입니다. 접근한 적의 카오스 저항을 0으로 고정하는 효과와 절망을 함께 쓸 때 저항 감소를 중복 계산하지 마세요.'],
-        ['화살통·목걸이', '희귀 유지', '화살통의 민첩 32와 목걸이 민첩 26을 보존합니다. 현재 민첩 164, 활 요구치 163입니다. 다음 화살통은 물리 추가와 중독 강도, 투사체 스킬 레벨을 함께 비교합니다.'],
+        ['목걸이', '희귀 유지', '민첩 26과 힘·지능을 보존합니다. 현재 민첩 164, 활 요구치 163입니다.'],
         ['허리띠', '희귀 유지', '화염 35%·냉기 29%·생명력 97을 다른 곳에서 확보할 때까지 고유 교체를 보류합니다.'],
     ])
-    body += '''<p>역병손가락은 변형에 따라 카오스 스킬 +1이나 중독 강도 등 다른 옵션이 붙을 수 있습니다. 기본형과 분리해서 보고, 실제 매물의 옵션과 저항 보완 비용을 함께 비교하세요.</p><h3>마나와 저항을 먼저 확인하는 이유</h3>
-    <p>독 폭발 화살은 1회 46마나 × 초당 1.834회로 계속 쏘면 초당 약 84마나를 씁니다. 자연 재생은 초당 39입니다. 처치 시 마나 4는 단일 보스에서 기대하기 어렵습니다. 잔류물과 플라스크로 충분하면 구입을 미루세요.</p>
-    <p>닌자 냉기는 68% → 60%입니다. 이전에 집계했던 장갑 냉기 8%가 최신 내보내기에는 없고 룬 18%만 확인됩니다. 베이라 보상만 반영한 추정치는 70%입니다. 게임에서 이미 75% 이상이면 추가 구매 없이 진행하세요. 표의 최소 저항은 한 부위씩 바꿀 때의 추정치입니다.</p>
-    <div class="jumps"><a href="trade.html#ring">마나 흡수 반지</a><a href="trade.html#gloves">희귀 장갑</a><a href="trade.html#unique">역병손가락 비교</a><a href="trade.html#estimate">저항 계산</a></div>'''
+    body += '''<p>역병손가락은 변형에 따라 카오스 스킬 +1이나 중독 강도 등 다른 옵션이 붙을 수 있습니다. 기본형과 분리해서 보고, 실제 매물의 옵션과 저항 보완 비용을 함께 비교하세요.</p><h3>매물 비교 기준</h3>
+    <p>화살 장인과 소형 두 점으로 화살통 보너스가 32% 증가합니다. 새 화살통은 활 세트에서 민첩이 163 이상인지 확인하세요. 독 폭발 화살은 현재 1회 46마나이므로 투사체 스킬 +1을 붙인 뒤 플라스크 소모도 함께 비교합니다.</p>
+    <p>장갑을 빼면 냉기 57%, 번개 47%입니다. 룬 포함 최소 냉기 18%와 번개 28%를 지켜야 두 저항 모두 75%에 도달합니다.</p>
+    <div class="jumps"><a href="trade.html#quiver">화살통 검색</a><a href="trade.html#gloves">장갑 검색</a><a href="trade.html#estimate">저항 계산</a><a href="https://pathofmuffins.com/items/toxic-quiver">화살통 옵션표 ↗</a><a href="https://pathofmuffins.com/items/furtive-wraps">장갑 옵션표 ↗</a></div>'''
     body += '<h3>같은 활을 쓰는 빌더</h3><p>12월 14일 ' + external(sample, '85레벨 이상 차율라 독 폭발 화살 · 희귀 부족장 활 44명') + ' 중 역병손가락 24명(55%), 희귀 장갑 43%, 원죄 23%였습니다. 희귀 화살통과 희귀 목걸이는 각각 100%였습니다. ' + external(sample.replace('Rare+Bow', 'Rare+Bow%2CPlaguefinger'), '역병손가락 착용자 24명') + '의 무기 옵션에는 번개 피해 추가가 54%로 표시됐습니다. 사용률은 교체 시 피해 증가율을 뜻하지 않습니다.</p>'
     body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+slug,name+' ↗') for slug,name in [('Plaguefinger','역병손가락'),('Original_Sin','원죄'),('Sap_of_Nightmares','악몽의 진액')]) + '</div>'
     return panel('gear', '고유와 희귀 장비 비교', body, more('#next','다음 패시브'), 'upgrade')
@@ -185,7 +182,7 @@ def progression():
     body += '''<div class="jumps"><a href="Chayula-80-90.txt">PoB 코드 열기</a><a download href="Chayula-80-90.xml">PoB XML 다운로드</a></div>
     <p>패시브 전용 파일입니다. Tree에서 현재 상태와 단계별 경로를 선택하세요. No jewels는 주얼 없이 진행하는 경로입니다.</p>''' + table(steps)
     body += '<h3>에메랄드 2개 장착 완료</h3><p>연 날리기와 중첩되는 독소 옆에 각각 1카오스 주얼을 장착했습니다. 중독 강도 21%와 투사체 피해 23% 증가를 확보했습니다. 다음 홈은 90레벨에 피해 상태 이상 가속까지 붙은 주얼을 구한 뒤 엽니다.</p>'
-    body += '<div class="jumps"><a href="trade.html#jewel">희귀 에메랄드 검색</a><a href="trade.html#bow">부족장 활 검색</a><a href="trade.html#craft">제작비 계산</a></div>'
+    body += '<div class="jumps"><a href="trade.html#quiver">희귀 화살통 검색</a><a href="trade.html#gloves">희귀 장갑 검색</a></div>'
     body += '<h3>보스전과 마나 관리</h3><p>Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
     body += '<p>현재는 악몽의 진액을 사용합니다. 균열 아틀라스 퀘스트 완료 후 아콘이 열리면 마나 유지에 문제가 없을 때만 흡수 쪽 두 점을 바꿔 보스 시간을 비교하세요.</p>'
     body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 예비. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
@@ -200,7 +197,7 @@ def home():
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '현재 연결', '사용법'], *c['gems']]),
                  more('builds.html#next','보스 운용'), 'gems')
-    return layout('index', panel('target', '83레벨 · 희귀 장갑 유지', '<p>부족장 활 3딥 · 에메랄드 2개 총 2카오스. 독 폭발 화살 표시 지속 피해 6.5만 → 11만. 냉기 저항과 보스전 마나부터 확인하세요.</p><div class="jumps"><a href="builds.html#upgrade">고유 vs 희귀 비교</a><a href="trade.html#ring">마나 흡수 반지</a><a href="trade.html#gloves">희귀 장갑</a><a href="trade.html#unique">역병손가락</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~90레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '83레벨 · 희귀 화살통 → 희귀 장갑', '<p>냉기 저항 75% · 마나 플라스크 사용 중 · 부족장 활과 주얼 2개 장착 완료</p><div class="jumps"><a href="trade.html#quiver">화살통 5종</a><a href="trade.html#gloves">장갑 3종</a><a href="builds.html#upgrade">고유 vs 희귀 비교</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~90레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -225,12 +222,12 @@ def estimator():
     </form>'''
     before = ' / '.join(map(str, c['uncapped'][:3]))
     msg = f'상한 적용 전 화염 / 냉기 / 번개는 {before}%로 추정합니다. ' + c['resistNote']
-    return panel('compare', '교체 후 저항 계산', note(msg) + f"""<p>장갑 룬 18 + 장화 14 + 반지 33 + 허리띠 29 + 갑옷 21 = 115%. 텅 빈 자의 첫 번째 원칙 +5%와 닌자 계산의 −60%를 적용하면 60%입니다. 닌자 PoB에서 1막 베이라 보상이 꺼져 있습니다. 게임에서 {external('https://poecaddy.com/game-info/quest-rewards','겨울 늑대의 머리')}를 사용했다면 10%p가 더해져 70%입니다. 정확한 초과분은 미확인입니다.</p>""" + calc + f'''
-    <details open><summary>기본 추정치에서 한 부위씩 해제 · 화염 / 냉기 / 번개</summary>
+    return panel('compare', '교체 후 저항 계산', note(msg) + f"""<p>장갑 룬 18 + 장화 14 + 반지 33 + 허리띠 29 + 갑옷 21 = 115%. 텅 빈 자의 첫 번째 원칙 +5%와 닌자 계산의 −60%를 적용하면 60%입니다. 게임에서는 1막 베이라 +10%p, 4막 타투 +5%p가 추가되어 정확히 75%입니다.</p>""" + calc + f'''
+    <details open><summary>현재 기준으로 한 부위씩 해제 · 화염 / 냉기 / 번개</summary>
     {table([['부위', '교체 전 제거 시', '새 장비에 필요한 최소 저항'],
-            ['장화', '91 / 56 / 55', '냉기 19% · 번개 20%'],
-            ['루비 반지', '30 / 37 / 80', '화염 45% · 냉기 38%'],
-            ['장갑', '91 / 52 / 47', '냉기 23% · 번개 28%']])}</details>''', anchor='estimate')
+            ['장화', '91 / 61 / 55', '냉기 14% · 번개 20%'],
+            ['루비 반지', '30 / 42 / 80', '화염 45% · 냉기 33%'],
+            ['장갑', '91 / 57 / 47', '냉기 18% · 번개 28%']])}</details>''', anchor='estimate')
 
 
 def bow_craft():
@@ -269,13 +266,14 @@ def bow_craft():
 
 
 def trade():
-    jumps = ''.join(f'<a href="#{e(g["id"])}">{e(g["item"])}</a>' for g in s.trades)
-    body = f'''<div class="jumps">{jumps}<a href="#craft">활 제작 계산</a><a href="#estimate">저항 계산</a></div>
-    <div class="guide"><b>{e(c["focus"])}</b> · {e(c["budget"])}
-    <p>장화·반지·장갑은 요구 레벨 {c["level"]} 이하, 부족장 활은 {GROUPS["bow"]["maxLevel"]} 이하입니다. 가격과 통화는 자유입니다.
-    활 시세는 12월 14일 조회 당시 기준입니다. 결과가 없으면 총합과 고정 옵션을 구분하고 한 조건씩 풀어 보세요.</p></div>'''
-    body += ''.join(trade_panel(group) + (bow_craft() if group['id'] == 'bow' else '') for group in s.trades)
+    body = '''<div class="jumps"><a href="#quiver">희귀 화살통</a><a href="#gloves">희귀 장갑</a><a href="#estimate">저항 계산</a><a href="#archive">구매 완료 · 보류</a></div>
+    <div class="guide"><b>민첩 164 / 활 요구치 163 · 냉기 75% · 번개 80%</b>
+    <p>위에서부터 조건을 비교하세요. 물리 평균은 공격 시 추가 물리 피해의 최솟값과 최댓값을 더해 2로 나눈 값입니다. 모든 검색은 즉시 구입 가격순입니다.</p></div>'''
+    body += ''.join(trade_panel(GROUPS[k]) for k in c['priorities'])
     body += estimator()
+    body += '<details id="archive"><summary>구매 완료 · 보류 항목과 활 제작 기록</summary>'
+    body += ''.join(trade_panel(g) for g in s.trades if g['id'] not in c['priorities'])
+    body += bow_craft() + '</details>'
     body += f'<div class="guide">{more("history.html#old-trade","Lv. 60 과거 거래 검색")}</div>'
     return layout('trade', body, '카카오 거래소 · 정복자 일반 리그 · 즉시 구입 · 낮은 가격순')
 

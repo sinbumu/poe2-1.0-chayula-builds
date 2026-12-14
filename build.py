@@ -43,7 +43,7 @@ def check(documents):
                 raise ValueError(f'{name} 링크 오류 {link}')
     featured = []
     for key in s.character['priorities']:
-        count = {'jewel': 3, 'bow': 4}.get(key, 1)
+        count = 3
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     for name, expected in [('index.html', featured),
                            ('trade.html', [url for g in s.trades for _, url, _ in s.searches(g)]),
