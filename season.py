@@ -98,7 +98,7 @@ def decode(url, max_level):
     if not kind.endswith('룬'):
         level = filters['req_filters']['filters']['lvl']['max']
         req = {'lvl': {'max': level}}
-        if helmet:
+        if helmet or (glove and max_level >= 84):
             req['int'] = {'max': 87}
         if filters['req_filters']['filters'] != req or not 1 <= level <= max_level:
             raise ValueError('요구 레벨을 확인하세요.')
