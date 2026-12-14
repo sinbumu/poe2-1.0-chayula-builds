@@ -61,7 +61,7 @@ STAT_NAMES = {
     'pseudo.pseudo_total_cold_resistance': '총 냉기',
     'pseudo.pseudo_total_lightning_resistance': '총 번개',
     'implicit.stat_3372524247': '고정 화염',
-    'explicit.stat_3372524247': '자체 화염 저항',
+    'explicit.stat_3372524247': '자체 화염',
     'explicit.stat_4220027924': '자체 냉기',
     'explicit.stat_3032590688': '물리 평균',
     'explicit.stat_707457662': '마나 흡수',
@@ -95,7 +95,7 @@ def decode(url, max_level):
             or set(filters) - {'req_filters', 'type_filters', 'equipment_filters'}):
         raise ValueError('즉시 구입, 가격순, 통화·가격 제한 없음 조건을 확인하세요.')
     kind = query.get('type', '')
-    if not kind.endswith('룬'):
+    if not kind.endswith(('룬','영혼 핵','우상')):
         level = filters['req_filters']['filters']['lvl']['max']
         req = {'lvl': {'max': level}}
         if helmet or (glove and max_level >= 84):
@@ -113,7 +113,7 @@ def decode(url, max_level):
     conditions = []
     if glove and max_level >= 84:
         mods = {m['id']: m['value']['min'] for m in group['filters']}
-        needs = {'explicit.stat_707457662':5}
+        needs = {'explicit.stat_707457662':5, 'explicit.stat_1671376347':13}
         if any(mods.get(k, 0) < v for k,v in needs.items()):
             raise ValueError('장갑 흡수·자체 저항 조건 누락')
     if kind in ('맹독성 화살통', 'armour.quiver'):
@@ -156,8 +156,11 @@ def decode(url, max_level):
         conditions.append(f'물리 DPS {pdps} 이상')
     if '플라스크' in kind:
         conditions.insert(0, kind)
-    if kind.endswith('룬'):
-        conditions.append({'완벽한 폭풍 룬':'번개 저항 22%', '매춘부 마난의 잔혹의 룬':'피해 상태 이상 강도 20%', '사막 룬': '사막 룬 14%', '상위 사막 룬': '상위 사막 룬 18%'}[kind])
+    if kind.endswith(('룬','영혼 핵','우상')):
+        conditions.append({'범위의 룬':'투구 · 생성하는 잔류물 효과 15% 증가',
+                           '타카티의 수난의 영혼 핵':'투구 · 저주한 적의 카오스 저항 −5%',
+                           '에그린의 우상':'투구 · 저주한 적이 받는 피해 6% 증가',
+                           '상위 폭풍 룬':'번개 저항 18%', '완벽한 폭풍 룬':'번개 저항 22%', '매춘부 마난의 잔혹의 룬':'피해 상태 이상 강도 20%', '사막 룬': '사막 룬 14%', '상위 사막 룬': '상위 사막 룬 18%'}[kind])
     return kind, ' · '.join(conditions)
 
 
@@ -166,7 +169,7 @@ def searches(group):
         url = original[ref - 1] if isinstance(ref, int) and ref > 0 else ref
         limit = group.get('maxLevel', character['level'])
         kind, detail = decode(url, limit)
-        if not kind.endswith('룬'):
+        if not kind.endswith(('룬','영혼 핵','우상')):
             query = json.loads(parse_qs(urlsplit(url).query)['q'][0])['query']
             if query['filters']['req_filters']['filters']['lvl']['max'] != limit:
                 raise ValueError('그룹의 요구 레벨 상한이 일치하지 않습니다.')

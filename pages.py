@@ -91,7 +91,7 @@ def layout(slug, content, subtitle=''):
 def vitals():
     primary = [('life', '생명력'), ('es', '에너지 보호막'), ('evasion', '회피')]
     secondary = [('mana', '마나'), ('spirit', '정신력 표시'), ('str', '힘'), ('dex', '민첩'), ('int', '지능')]
-    cards = ''.join(f'<div><span>{icon(key)}{label}</span><b>{c[key]:,}</b></div>'
+    cards = ''.join(f'<div><span>{icon(key)}{label}</span><b>{c["evasionChance"] if key=="evasion" else format(c[key], ",")}{"%" if key=="evasion" else ""}</b></div>'
                     for key, label in primary)
     attr = ''.join(f'<span>{label} <b>{c[key]}</b></span>' for key, label in secondary)
     bars = ''
@@ -103,9 +103,9 @@ def vitals():
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
-        {bars}<p>냉기 실측 75% · 닌자 {c["ninjaCold"]}% + 베이라 10%p + 4막 타투 5%p</p>
-        {more('trade.html#estimate','냉기 계산 근거와 교체 계산기')}'''
-    return panel('chart', '골렘 화살 장착 후 능력치', body, more('history.html#delta', '이전 수치 비교'))
+        {bars}<p>장갑 해제 · 상한 전 85 / 91 / 62 / 92% · 번개 13% 부족</p>
+        {more('trade.html#estimate','장갑 저항 계산기')}'''
+    return panel('chart', '게임 실측 · 장갑 해제', body, more('history.html#delta', '이전 수치 비교'))
 
 
 def shopping():
@@ -114,8 +114,8 @@ def shopping():
         group = GROUPS[key]
         searches = list(s.searches(group))
         title = group['item']
-        hint = ('현재 생명력 159 · 물리 평균 8 · 냉기 18% · 번개 33%' if key == 'gloves'
-                else '현재 보호막 136 · 생명력 102 · 지능 11 · 번개 룬 18%')
+        hint = ('번개 13% 이상 · 물리 추가와 마나 흡수 우선' if key == 'gloves'
+                else '선대의 티아라에 범위의 룬 · 장갑에 마난')
         links = ''
         for label, url, detail in searches[:3]:
             links += f'''<a href="{e(url)}" target="_blank" rel="noopener noreferrer">
@@ -147,7 +147,7 @@ def upgrades():
     body += table([
         ['부위', '선택', '이유'],
         ['장갑', '희귀 · 물리 평균 15와 마나 흡수 6%부터', '현재 물리 평균은 8입니다. 생명력 90이면 69 손실, 없으면 159 손실입니다. 가격이 비슷하면 생명력을 챙기세요.'],
-        ['투구', '공속 장갑과 함께 비교', '기존 보호막 136과 생명력 102, 지능 11을 기준으로 봅니다. 투구가 냉기 저항을 맡으면 장갑에 공속을 붙일 수 있습니다.'],
+        ['투구', '선대의 티아라 유지', '보호막 260 · 생명력 156 · 지능 요구치 74. 장갑에서 번개 13%를 채우면 범위의 룬을 쓸 수 있습니다.'],
         ['역병손가락 · 원죄', '보류', '골렘 화살에 화염 17~27이 추가됐습니다. 역병손가락을 쓰면 희귀 장갑의 흡수와 저항을 다른 부위에서 구해야 합니다.'],
         ['목걸이', '민첩 26 유지', '안개 같은 걸음을 유지하고 활 세트에서 민첩 163 이상인지 확인합니다.']])
     body += '<div class="jumps"><a href="trade.html#pair">장갑과 투구 조합표</a><a href="trade.html#rune">룬 검색</a></div>'
@@ -170,7 +170,7 @@ def progression():
     body += '''<div class="jumps"><a href="Chayula-80-90.txt">PoB 코드 열기</a><a download href="Chayula-80-90.xml">PoB XML 다운로드</a></div>
     <p>패시브 전용 파일입니다. Tree에서 현재 상태와 단계별 경로를 선택하세요. No jewels는 주얼 없이 진행하는 경로입니다.</p>''' + table(steps)
     body += '<h3>에메랄드 2개 장착 완료</h3><p>연 날리기와 중첩되는 독소 옆에 각각 1카오스 주얼을 장착했습니다. 중독 강도 21%와 투사체 피해 23% 증가를 확보했습니다. 다음 홈은 90레벨에 피해 상태 이상 가속까지 붙은 주얼을 구한 뒤 엽니다.</p>'
-    body += '<div class="jumps"><a href="trade.html#helmet">희귀 투구 검색</a><a href="trade.html#gloves">희귀 장갑 검색</a></div>'
+    body += '<div class="jumps"><a href="trade.html#rune">투구 룬 검색</a><a href="trade.html#gloves">희귀 장갑 검색</a></div>'
     body += '<h3>보스전과 마나 관리</h3><p>Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
     body += '<p>현재는 악몽의 진액을 사용합니다. 균열 아틀라스 퀘스트 완료 후 아콘이 열리면 마나 유지에 문제가 없을 때만 흡수 쪽 두 점을 바꿔 보스 시간을 비교하세요.</p>'
     body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 예비. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
@@ -185,7 +185,7 @@ def home():
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
                  more('builds.html#next','보스 운용'), 'gems')
-    return layout('index', panel('target', '84레벨 · 마나 흡수 장갑과 투구', '<p>화살통 교체 완료 · 안개 같은 걸음 확보 · 다음 2점은 탈출 속도 쪽 복구</p><div class="jumps"><a href="trade.html#pair">저항 조합표</a><a href="trade.html#gloves">장갑 9종</a><a href="trade.html#helmet">투구 3종</a><a href="trade.html#rune">룬 3종</a><a href="builds.html#upgrade">고유 vs 희귀 비교</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~90레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '84레벨 · 마나 흡수 장갑과 투구 룬', '<p>선대의 티아라 구매 완료 · 장갑에 번개 13% 필요 · 다음 2점은 탈출 속도 쪽 복구</p><div class="jumps"><a href="trade.html#pair">저항 조합표</a><a href="trade.html#gloves">장갑 5종</a><a href="trade.html#rune">증강물 5종</a><a href="builds.html#upgrade">고유 vs 희귀 비교</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~90레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -203,20 +203,15 @@ def estimator():
     raw = ','.join(map(str, c['uncapped'][:3]))
     labels = ''.join(f'<span class="{key}">{name} <b></b></span>' for key, name in RESISTS[:3])
     calc = f'''<form id="calculator" data-base="{raw}" data-cap="{c["cap"]}" hidden>
-    <p>각 원소에 교체로 얻는 저항에서 잃는 저항을 뺀 값을 입력하세요. 상한 적용 전 수치에 합산합니다.</p>
-    <label>게임 내 냉기 저항 (상한 전, %)<input id="cold-base" type="number" value="{c['uncapped'][1]}" step="1"></label>
+    <p>장갑을 벗은 상태입니다. 새 장갑의 저항만 입력하세요. 기존 장갑 수치를 빼지 마세요.</p>
     <div class="fields">{"".join(f'<label>{name} 변화 (%p)<input type="number" name="{key}" value="0" step="1"></label>' for key, name in RESISTS[:3])}</div>
     <div class="calc-bottom"><output aria-live="polite">{labels}</output><button type="reset">초기화</button></div>
     </form>'''
     before = ' / '.join(map(str, c['uncapped'][:3]))
-    msg = f'상한 적용 전 화염 / 냉기 / 번개는 {before}%로 추정합니다. ' + c['resistNote']
-    return panel('compare', '교체 후 저항 계산', note(msg) + f"""<p>장갑 룬 18 + 장화 14 + 반지 33 + 허리띠 29 + 갑옷 21 = 115%. 텅 빈 자의 첫 번째 원칙 +5%와 닌자 계산의 −60%를 적용하면 60%입니다. 게임에서는 1막 베이라 +10%p, 4막 타투 +5%p가 추가되어 정확히 75%입니다.</p>""" + calc + f'''
-    <details open><summary>현재 기준으로 한 부위씩 해제 · 화염 / 냉기 / 번개</summary>
-    {table([['부위', '교체 전 제거 시', '새 장비에 필요한 최소 저항'],
-            ['장화', '91 / 61 / 55', '냉기 14% · 번개 20%'],
-            ['루비 반지', '30 / 42 / 80', '화염 45% · 냉기 33%'],
-            ['장갑과 투구', '70 / 57 / 8', '화염 5% · 냉기 18% · 번개 67%'],
-            ['장갑', '91 / 57 / 47', '냉기 18% · 번개 28%']])}</details>''', anchor='estimate')
+    msg = f'장갑 해제 실측 · 화염 / 냉기 / 번개 {before}%. ' + c['resistNote']
+    return panel('compare', '새 장갑 저항 계산', note(msg) + calc + '''
+    <details><summary>닌자와 실측값 차이</summary>
+    <p>장갑을 제외한 장비와 패시브, 지역 페널티로 계산하면 70 / 76 / 47%입니다. 1막 베이라의 냉기, 2막 가루칸의 자매들의 번개, 3막 검은턱의 화염이 각 10%p, 4막 타투가 각 5%p라면 실측값과 일치합니다.</p></details>''', anchor='estimate')
 
 
 def bow_craft():
@@ -255,30 +250,24 @@ def bow_craft():
 
 
 def combinations():
-    body = note('우선 A로 검색하세요. B는 장갑과 투구, 룬을 합친 가격이 비슷하거나 공속과 보호막을 함께 올릴 때 추천합니다.')
-    body += '<p>두 부위를 빼면 화염 70% · 냉기 57% · 번개 8%입니다. 장갑에는 모두 마난 룬을 씁니다. 표의 저항은 룬을 더한 뒤 상한 적용 전 수치입니다.</p>'
+    body = note('장갑 해제 실측 · 화염 85% / 냉기 91% / 번개 62% / 카오스 92%. 새 장갑에 번개 13% 이상을 확보하면 두 부위 모두 공격용 증강물을 쓸 수 있습니다.')
     body += table([
-        ['조합', '장갑 자체 저항', '투구와 룬', '화염 / 냉기 / 번개'],
-        ['A · 유지', '냉기 18 · 번개 28', '현재 투구와 번개 18 룬 유지', '91 / 75 / 75'],
-        ['A2 · 룬 교체', '냉기 18 · 번개 24', '현재 투구에 완벽한 폭풍 룬 22', '91 / 75 / 75'],
-        ['B · 두 부위 교체', '번개 30 · 공속 선택', '냉기 18 · 번개 37 + 상위 사막 룬 18', '88 / 75 / 75'],
-        ['C · 예시형', '화염 5 이상', '냉기 18 · 번개 45 + 완벽한 폭풍 룬 22', '75 / 75 / 75 이상']])
-    body += '''<p>기존 투구에 냉기 18 룬을 넣으면 장갑에 번개 46%가 필요합니다. 일반 단일 접미 최대 45%로는 1%p 부족합니다. A2는 장갑값 차이가 룬값보다 클 때만 선택하세요.</p>
-    <p>새 투구는 지능 옵션 없이 보호막 200 이상, 생명력 100 이상부터 봅니다. 장갑과 투구 모두 요구 지능 87 이하로 검색합니다.</p>
-    <p>활 세트 지능 98 − 투구 11 = 87. <a href="https://poe2db.tw/us/Withering_Presence">고사시키는 존재</a>는 기본 12 + 카오스 숙련 1로 지능 82가 필요합니다. 기본 13으로 올리면 지능 92가 필요해 5 부족합니다. 지팡이 세트는 전용 지능 노드 11개로 55를 더해 지팡이 없이 142, 착용 후 168로 계산됩니다. <a href="https://poe2db.tw/us/Despair">절망</a> 기본 17의 요구 지능은 126입니다.</p>
-    <p> 거래소 표시 저항에 기존 룬이 포함돼 있다면 교체할 룬 수치를 먼저 뺍니다.</p>
-    <h3>Corruption Hold에서 가져올 옵션</h3>
-    <p>물리 15~25와 마나 흡수 7.24%는 좋은 목표입니다. 예시 그대로 장갑만 바꾸면 냉기 57%, 번개 47%입니다. 카오스는 이미 상한이므로 C보다 A나 B가 맞습니다. A는 마나 흡수·냉기·번개가 접미 3칸을 차지합니다.</p>
-    <p>악몽의 진액은 흡수에 카오스 명중 피해도 반영합니다. 중독 지속 피해는 제외됩니다. 주얼의 흡수량 8% 증가는 흡수 수단이 있어야 작동합니다. 6%부터 검색하고 보스전에서 플라스크 사용 횟수를 비교하세요.</p>
-    <p>매춘부 마난의 잔혹의 룬은 피해 상태 이상 강도 20% 증가입니다. 최종 피해가 20% 오르는 것은 아닙니다. 현재 결속 효과가 없어 지속시간 15%는 제외합니다. 교체한 룬은 회수할 수 없습니다.</p>
-    <p>12월 15일 닌자 환산 기준 마난 약 10엑잘 · 완벽한 폭풍 약 100엑잘 · 상위 사막 약 1.6엑잘. 장비 호가는 미확인입니다.</p>
-    <div class="jumps"><a href="https://pathofmuffins.com/items/furtive-wraps">장갑 옵션표 ↗</a><a href="https://poe2db.tw/kr/Courtesan_Mannans_Rune_of_Cruelty">마난 룬 ↗</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes">룬 시세 ↗</a></div>'''
+        ['투구 홈 1개', '효과', '추천 상황'],
+        ['범위의 룬 · 약 10엑잘', '생성하는 잔류물 효과 15% 증가', '지도 파밍 1순위. 균열 속으로의 화염을 자주 줍는 경우. 스킬 반경과 획득 거리는 그대로입니다.'],
+        ['타카티의 수난의 영혼 핵 · 약 7엑잘', '직접 저주한 적의 카오스 저항 −5%', '절망을 유지하는 보스전. 잔류물을 줍기 어려울 때 비교합니다.'],
+        ['에그린의 우상 · 약 30엑잘', '직접 저주한 적이 받는 피해 6% 증가', '위축 등 받는 피해 증가량에 따라 실효가 달라집니다.'],
+        ['상위 폭풍 룬 · 약 2엑잘', '번개 저항 +18%', '번개 없는 장갑을 선택한 경우에만 사용합니다. 번개 80%가 됩니다.']])
+    body += '''<p>힘의 선택 등 이미 확보한 잔류물 효과 증가에 범위의 룬 15%가 더해집니다. 최종 DPS 증가율은 보라색 화염 유지 상황에 따라 달라집니다. 결속 효과는 제외했습니다.</p>
+    <h3>장갑은 번개 · 마나 흡수 · 공격 속도</h3>
+    <p>물리 추가 평균 15 이상, 마나 흡수 6% 이상, 공속 8% 이상부터 봅니다. 생명력 90이면 기존 장갑보다 69 감소합니다. 비슷한 가격이면 번개 20% 이상으로 여유를 두세요. 마난 룬은 피해 상태 이상 강도 20% 증가입니다.</p>
+    <p>지능 87 실측. 고사시키는 존재 기본 12에 카오스 숙련을 연결하면 요구 지능은 82입니다. 기본 13으로 올리려면 지능 5를 더 확보하세요.</p>
+    <p>12월 15일 닌자 환산 · 마난 약 10엑잘. <a href="https://poe2db.tw/kr/Rune_of_Reach">범위의 룬 ↗</a> · <a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/runes">룬 시세 ↗</a></p>'''
     return panel('gear', '장갑과 투구 조합표', body, anchor='pair')
 
 
 def trade():
-    body = '''<div class="jumps"><a href="#gloves">희귀 장갑</a><a href="#helmet">희귀 투구</a><a href="#rune">룬</a><a href="#estimate">저항 계산</a><a href="#archive">구매 완료 · 보류</a></div>'''
-    active = [*c['priorities'], 'rune']
+    body = '''<div class="jumps"><a href="#gloves">희귀 장갑</a><a href="#rune">룬</a><a href="#estimate">저항 계산</a><a href="#archive">구매 완료 · 보류</a></div>'''
+    active = c['priorities']
     body += combinations() + ''.join(trade_panel(GROUPS[k]) for k in active)
     body += estimator()
     body += '<details id="archive"><summary>구매 완료 · 보류 항목과 활 제작 기록</summary>'
@@ -309,10 +298,10 @@ def history():
         timeline += f'''<li><small>{e(when)} KST</small><div><h3>{e(stage)}</h3>
             <p>{e(change)}</p><p>{e(reason)}</p></div></li>'''
     body = panel('date', '시즌 변경 내역', f'<ol class="timeline">{timeline}</ol>')
-    now = [f'{c[k]:,}' for k in ('life', 'es', 'evasion')]
+    now = [f'{c[k]:,}' for k in ('life', 'es')] + ['회피율 19% · 수치 미확인']
     now += [' / '.join(str(min(c['chaosCap'] if i == 3 else c['cap'], n)) for i, n in enumerate(c['uncapped'])) + '%',
             f"{c['str']} / {c['dex']} / {c['int']}", f"{c['mana']} / {c['spirit']}"]
-    body += panel('compare', '덫에서 독활까지', table([['항목', 'Lv. 60', 'Lv. 61', f"Lv. {c['level']}"],
+    body += panel('compare', '덫에서 독활까지', table([['항목', 'Lv. 60', 'Lv. 61', f"Lv. {c['level']} · 장갑 해제"],
                   *[row + [value] for row, value in zip(s.stats[1:], now, strict=True)]]), anchor='delta')
     body += panel('book', 'Lv. 61 당시 교체 예상치', '<details><summary>과거 방어구 조합</summary>' + table(s.forecasts) + '</details>')
     body += panel('gear', 'Lv. 60 장비와 젬',

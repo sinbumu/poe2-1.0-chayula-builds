@@ -3,8 +3,6 @@ if (calculator) {
   const base = calculator.dataset.base.split(',').map(Number)
   const render = () => {
     const inputs = calculator.querySelectorAll('.fields input')
-    const cold = calculator.querySelector('#cold-base').value
-    base[1] = Number(cold || calculator.dataset.base.split(',')[1])
     calculator.querySelectorAll('output b').forEach((node, i) => {
       const raw = base[i] + Number(inputs[i].value)
       node.textContent = Math.min(calculator.dataset.cap, raw) + '%'
