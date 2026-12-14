@@ -59,6 +59,7 @@ STAT_NAMES = {
     'explicit.stat_3372524247': '추가 화염',
     'explicit.stat_4220027924': '추가 냉기',
     'explicit.stat_3032590688': '물리 평균',
+    'explicit.stat_707457662': '마나 흡수',
     'explicit.stat_2487305362': '중독 강도',
     'explicit.stat_1839076647': '투사체 피해',
     'explicit.stat_538241406': '상태 이상 피해 가속',
@@ -100,6 +101,10 @@ def decode(url, max_level):
     if group['type'] != 'and':
         raise ValueError('검색 조건을 모두 충족하는지 확인하세요.')
     conditions = []
+    if kind == '거즈 싸개':
+        if query.get('name') != '역병손가락' or filters['type_filters']['filters']['rarity']['option'] != 'unique':
+            raise ValueError('고유 장갑 조건 오류')
+        conditions.append('역병손가락 · 거즈 싸개')
     if kind == '에메랄드':
         if filters['type_filters']['filters'] != {'category': {'option':'jewel'}, 'rarity': {'option':'rare'}}:
             raise ValueError('희귀 에메랄드 조건 오류')
@@ -114,7 +119,7 @@ def decode(url, max_level):
         if set(stat['value']) != {'min'} or stat.get('disabled'):
             raise ValueError('활성 최소값 조건만 지원합니다.')
         label = STAT_NAMES[stat['id']]
-        unit = '%' if label.endswith(('화염', '냉기', '번개', '증가', '카오스', '속도', '강도', '피해', '가속')) else ''
+        unit = '%' if label.endswith(('화염', '냉기', '번개', '증가', '카오스', '속도', '강도', '피해', '가속', '흡수')) else ''
         conditions.append(f"{label} {stat['value']['min']}{unit}")
     if 'equipment_filters' in filters:
         equipment = filters['equipment_filters']['filters']
