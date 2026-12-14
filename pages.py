@@ -138,6 +138,39 @@ def next_points():
     return panel('star', '전직 8점 · 배정 완료', body, more('builds.html#next', '성장 순서'), 'ascendancy')
 
 
+def gem_plan():
+    body = note('두 젬 모두 기본 17 + 활 2 + 화살통 1 = 표시 20, 퀄리티 20%, 보조 4개입니다. 84레벨 민첩 167이면 기본 19로 바로 올릴 수 있습니다. 기존 젬을 선택해 레벨을 올리세요.')
+    body += '<h3>독 폭발 화살 · 표시 20 → 22 → 23</h3>'
+    body += table([
+        ['기본 → 표시', '캐릭터 / 민첩', '공격 배율 · 기본 마나', '현재 4보조 추정', '고통 격화 II 추가 추정'],
+        ['17 → 20', '72 / 126', '274% · 38', '13.3만', '17.3만'],
+        ['18 → 21', '78 / 137', '288% · 41', '14.0만', '18.2만'],
+        ['19 → 22', '84 / 147', '303% · 44', '14.7만', '19.1만'],
+        ['20 → 23', '90 / 157', '318% · 48', '15.4만', '20.1만']])
+    body += '''<p>현재 닌자의 독 폭발 화살 지속 피해 13.3만에 공격 배율의 비율을 곱했습니다. 마지막 열은 중독 중첩을 유지할 때 강도 1.30배를 추가한 추정치입니다. 전체 보스 DPS와 실제 게임 측정치는 별도로 봅니다. 마나는 보조와 비용 보정 전입니다.</p>
+    <p>고통 격화 II는 피해 상태 이상 강도 30% 증폭, 지속시간 10% 감폭입니다. 독 하나가 끝까지 들어가면 총 피해는 1.30 × 0.90 = 1.17배입니다. 닌자 지속시간 4.4초는 약 3.96초가 됩니다. 비상태 이상 지속 피해 증폭은 중독에 중복 적용하지 않습니다.</p>
+    <h3>맹독성 종양 · 같은 충전 상태에서 비교</h3>'''
+    body += table([
+        ['기본 → 표시', '착탄 / 폭발 배율', '최대 보너스에 필요한 중독 피해', '기본 마나'],
+        ['17 → 20', '62% / 93%', '2,071', '64'],
+        ['18 → 21', '65% / 97%', '2,279', '70'],
+        ['19 → 22', '69% / 101%', '2,486', '75'],
+        ['20 → 23', '72% / 105%', '2,694', '81']])
+    body += '''<p>기본 17 → 20에서 폭발 배율은 12.9% 오르지만 최대 보너스에 필요한 중독 피해도 30.1% 늘어납니다. 가스 화살로 농포를 충분히 키우지 못하면 폭발이 늦어질 수 있습니다. 표시 22에서 23으로 올리는 폭발 배율 이득은 4.0%입니다.</p>
+    <h3>다섯 번째 보조 홈과 비용</h3>'''
+    body += table([
+        ['순서', '지출 기준', '실전 연결'],
+        ['84 · 미가공 스킬 젬 19', '개당 약 2.9카 · 두 개 5.8카', '독 폭발 화살 우선. 기존 20% 퀄리티와 보조 4홈을 유지합니다.'],
+        ['4홈 보스 시험', '보유 보조젬 활용', '부하 없는 보스에서 터져 나오는 역병을 고통 격화 II로 교체합니다. 지도에 복귀할 때 원래 연결로 돌립니다.'],
+        ['독 폭발 화살 5홈', '완벽한 쥬얼러 오브 약 1.18딥', '치명적인 중독 II · 격화되는 중독 · 갈래 · 터져 나오는 역병 · 고통 격화 II. 보스 전용이면 갈래 대신 신중을 시험하되 이동 페널티에 유의합니다.'],
+        ['맹독성 종양 5홈', '두 홈 확장 합계 약 2.36딥', '범위 집중 · 치명적인 중독 II · 격화되는 중독 · 긴 퓨즈 II · 고통 격화 II. 종양 폭발이 주력일 때 우선순위를 올립니다.'],
+        ['90 · 미가공 스킬 젬 20', '개당 약 1.5딥 · 두 개 3딥', '기본 19 대비 화살 배율 +5.0%, 종양 폭발 배율 +4.0%. 직접 주운 첫 젬은 화살부터.']])
+    body += '''<p>12월 15일 정복자 일반 리그 환산값입니다. 다섯 번째 보조로 넣는 고통 격화 II는 스킬마다 하나씩 필요합니다. 5홈 자체의 피해 보너스는 없고, 기존 4홈에서 이미 고통 격화를 쓰면 같은 증폭을 한 번 더 얻지 않습니다.</p>
+    <p>실제 5홈 사례인 fabfabulous는 두 스킬에 고통 격화 II를 사용하고 화살에는 신중도 사용합니다. 원죄와 원소 활을 쓰는 사례이므로 현재 물리 활에서는 기존 중독 중첩을 유지하는 조합부터 비교합니다.</p>
+    <div class="jumps"><a href="https://poe2db.tw/us/Poisonburst_Arrow">화살 배율 ↗</a><a href="https://poe2db.tw/us/Toxic_Growth">종양 배율 ↗</a><a href="https://poe2db.tw/us/Swift_Affliction_II">고통 격화 II ↗</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/uncut-gems">젬 시세 ↗</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency/perfect-jewellers-orb">오브 시세 ↗</a></div>'''
+    return panel('gem', '주력 젬 레벨과 다섯 번째 보조', body, more('#next','패시브 순서'), 'gem-plan')
+
+
 def upgrades():
     sample = ('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula'
               '&weaponmode=Bow+%2F+Quiver&skills=Poisonburst+Arrow&items=Rare+Bow'
@@ -146,13 +179,13 @@ def upgrades():
     body += table([
         ['순서', '후보', '교체 기준'],
         ['1 · 저비용', '세 번째 에메랄드', '중독 강도 9%와 투사체 피해 10%부터 검색합니다. 장착할 주얼이 생긴 뒤 1점을 씁니다.'],
-        ['2 · 주력 스킬', '독 폭발 화살 기본 17 → 18', '활 +2와 화살통 +1로 표시 20 → 21을 목표로 합니다. 퀄리티 20%와 보조 홈을 보존하고 마나가 유지되면 맹독성 종양도 올립니다.'],
+        ['2 · 지금', '주력 젬 두 개 기본 17 → 19', '84레벨에 바로 사용 가능. 약 5.8카오스로 독 폭발 화살부터 올립니다. 마나가 유지되면 맹독성 종양도 올립니다.'],
         ['3 · 지도 생존', '회피·보호막 갑옷과 혼의 춤', '피격 사망이 잦으면 목걸이보다 먼저 봅니다. 현재 회피 392·보호막 122에서 둘 다 올리고 정신력 31, 화염 19%, 냉기 5% 이상을 유지합니다. 생명력 153 손실과 실제 점유를 확인하세요.'],
-        ['4 · 저축 후', '다섯 번째 보조 또는 투사체 +2 목걸이', '완벽한 쥬얼러 오브는 12월 15일 닌자 약 1.19딥. 갈래 자리에 고통 격화 II를 먼저 시험해 단일 대상과 중독 유지가 개선될 때만 홈을 엽니다. 목걸이는 능력치와 마나가 충족될 때 비교합니다.'],
+        ['4 · 화력 투자', '독 폭발 화살 다섯 번째 보조 홈', '고통 격화 II를 시험한 뒤 지도에서도 갈래와 터져 나오는 역병을 함께 쓰고 싶다면 홈을 엽니다. 기본 20은 90레벨부터 비교합니다.'],
         ['5 · 장기', '물리 부족장 활 유지 또는 원소 전환', '현 활은 공격 +2와 동시 중독 +1을 보유합니다. 물리 DPS만 보고 바꾸지 마세요. 역병손가락 교체 시 생명력 133, 공속 10%, 흡수 5.8%, 번개 30% 등을 잃습니다.']])
     body += '<h3>같은 활을 쓰는 90레벨 이상 23명</h3><p>12월 15일 ' + external(sample, '차율라 · 독 폭발 화살 · 희귀 부족장 활') + ' 표본에서 희귀 목걸이·화살통은 각각 100%, 혼의 춤 87%, 아콘 78%, 고통 격화 II 연결 74%, 역병손가락 52%였습니다. 사용률로 피해 상승폭을 추정할 수는 없습니다.</p>'
     body += '<p>' + external('https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/kprodric-1023/희뉴_빌드망해서다시키움', '94레벨 물리 활 사례') + '는 투사체 +2 목걸이, 상태 이상 가속과 화살통 보너스가 붙은 주얼을 사용합니다. ' + external('https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/fabuuu-4369/fabfabulous','93레벨 fabfabulous') + '는 원죄와 3원소 활, 투사체 +3 목걸이, 마난 희귀 장갑을 함께 사용합니다. 원죄는 근접한 적의 카오스 저항을 0으로 고정하므로 절망의 저항 감소를 중복 계산하지 마세요.</p>'
-    body += '<div class="jumps"><a href="trade.html#pair">교체 조건과 검색</a><a href="farm.html">파밍 일지</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">화폐 시세 ↗</a></div>'
+    body += '<div class="jumps"><a href="#gem-plan">젬 레벨과 5홈 비교</a><a href="trade.html#pair">교체 조건과 검색</a><a href="farm.html">파밍 일지</a><a href="https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency">화폐 시세 ↗</a></div>'
     return panel('gear', '파밍 이후 투자 순서', body, more('#next','다음 패시브'), 'upgrade')
 
 
@@ -183,8 +216,8 @@ def home():
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#next','보스 운용'), 'gems')
-    return layout('index', panel('target', '84레벨 · 장갑 교체 완료', '<p>장갑 5카오스 + 마난 5카오스 · 현 세팅으로 파밍 · 다음 1점은 세 번째 주얼 홈 또는 동혈수호자</p><div class="jumps"><a href="builds.html#next">84~92 패시브</a><a href="Chayula-84-92.txt">PoB 코드</a><a href="builds.html#upgrade">다음 투자</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~92레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+                 more('builds.html#gem-plan','젬 투자 순서'), 'gems')
+    return layout('index', panel('target', '84레벨 · 장갑 교체 완료', '<p>장갑 5카오스 + 마난 5카오스 · 현 세팅으로 파밍 · 다음 1점은 세 번째 주얼 홈 또는 동혈수호자</p><div class="jumps"><a href="builds.html#gem-plan">19·20젬과 5홈</a><a href="builds.html#next">84~92 패시브</a><a href="Chayula-84-92.txt">PoB 코드</a><a href="builds.html#upgrade">다음 투자</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">84~92레벨 패시브 순서 · 주얼 · PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -279,7 +312,7 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = upgrades() + progression()
+    body = upgrades() + gem_plan() + progression()
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
     return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
