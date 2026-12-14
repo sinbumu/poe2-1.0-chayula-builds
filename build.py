@@ -8,7 +8,7 @@ import season as s
 from farm import farm
 
 SITE = s.ROOT / '_site'
-ASSETS = {'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp'}
+ASSETS = {'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp', 'Chayula-80-90.xml', 'Chayula-80-90.txt'}
 
 
 class Page(HTMLParser):
