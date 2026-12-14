@@ -1,3 +1,29 @@
+const chestCheck = document.querySelector('#chest-check')
+if (chestCheck) {
+  const render = () => {
+    const output = chestCheck.querySelector('output')
+    if (!chestCheck.checkValidity()) {
+      output.textContent = '모든 항목에 0 이상 정수를 입력하세요.'
+      return
+    }
+    const [ev, es, life, spirit, fire, cold] = Array.from(chestCheck.querySelectorAll('input'), field => Number(field.value))
+    const signed = n => (n > 0 ? '+' : '') + n
+    const shield = Math.round(es - 122 + (ev - 392) / 12)
+    output.textContent = [
+      '회피 ' + signed(ev - 392), '기초 보호막 약 ' + signed(shield),
+      '생명력 ' + signed(life - 153), '정신력 ' + signed(spirit - 31),
+      '상한 전 화염 ' + (54 + fire) + '% / 냉기 ' + (70 + cold) + '%',
+      fire < 21 || cold < 5 ? '저항 보완 필요' : '화염·냉기 상한 충족',
+      spirit < 31 ? '점유 확인 필요' : '정신력 유지 가능'
+    ].join(' · ')
+  }
+  chestCheck.hidden = false
+  chestCheck.addEventListener('input', render)
+  chestCheck.addEventListener('reset', () => setTimeout(render, 0))
+  chestCheck.addEventListener('submit', event => event.preventDefault())
+  render()
+}
+
 const calculator = document.querySelector('#calculator')
 if (calculator) {
   const base = calculator.dataset.base.split(',').map(Number)

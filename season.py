@@ -47,6 +47,7 @@ for entry in journal['changes']:
 original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
 historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
 STAT_NAMES = {
+    'explicit.stat_3981240776': '정신력',
     'pseudo.pseudo_total_intelligence': '총 지능',
     'explicit.stat_328541901': '자체 지능',
     'explicit.stat_1671376347': '자체 번개',
@@ -88,6 +89,7 @@ def decode(url, max_level):
     craft = query.get('type') == '부족장 활' and 'misc_filters' in filters
     glove = filters.get('type_filters', {}).get('filters', {}).get('category', {}).get('option') == 'armour.gloves' and not query.get('name')
     helmet = filters.get('type_filters', {}).get('filters', {}).get('category', {}).get('option') == 'armour.helmet'
+    chest = filters.get('type_filters', {}).get('filters', {}).get('category', {}).get('option') == 'armour.chest'
     if craft or helmet or (glove and 'misc_filters' in filters):
         misc = filters.pop('misc_filters')
         if misc != {'filters': {k: {'option': 'false'} for k in ('corrupted', 'mirrored')}}:
@@ -99,6 +101,8 @@ def decode(url, max_level):
     if not kind.endswith(('룬','영혼 핵','우상')):
         level = filters['req_filters']['filters']['lvl']['max']
         req = {'lvl': {'max': level}}
+        if chest:
+            req.update({k: {'max': v} for k, v in {'dex': 123, 'int': 129, 'str': 39}.items()})
         if helmet or (glove and max_level >= 84):
             req['int'] = {'max': 87}
         if filters['req_filters']['filters'] != req or not 1 <= level <= max_level:
@@ -146,7 +150,15 @@ def decode(url, max_level):
             conditions.append(label + str(stat['value']['min']))
             continue
         conditions.append(f"{label} {stat['value']['min']}{unit}")
-    if helmet:
+    if chest:
+        eq = filters['equipment_filters']['filters']
+        mods = {m['id']: m['value']['min'] for m in group['filters']}
+        if eq['ev']['min'] <= 0 or mods.get('pseudo.pseudo_total_fire_resistance', 0) < 21 or mods.get('pseudo.pseudo_total_cold_resistance', 0) < 5:
+            raise ValueError('갑옷 회피 또는 저항 부족')
+        if 'es' in eq:
+            conditions.insert(0, f"보호막 {eq['es']['min']}")
+        conditions.insert(0, f"회피 {eq['ev']['min']}")
+    elif helmet:
         shield = filters['equipment_filters']['filters']['es']['min']
         conditions.insert(0, f'보호막 {shield}')
     elif 'equipment_filters' in filters:

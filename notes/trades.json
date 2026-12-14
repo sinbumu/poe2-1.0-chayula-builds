@@ -1,11 +1,45 @@
 [
   {
+    "id": "chest",
+    "item": "회피 갑옷",
+    "icon": "gear",
+    "tag": "다음 방어 투자",
+    "maxLevel": 87,
+    "why": "현재 갑옷만 교체할 때 화염 21% · 냉기 5% 이상. 요구 민첩 123, 힘 39, 지능 129 이하. 정신력과 생명력이 모두 접두 자리를 쓰므로 조건별로 비교하세요. 룬을 바꾸면 표시 회피와 저항이 달라집니다.",
+    "searches": [
+      [
+        "균형 · 생명력 보존",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A1500%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3981240776%22%2C%22value%22%3A%7B%22min%22%3A31%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A100%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "고회피 · 보호막 유지선",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A1860%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3981240776%22%2C%22value%22%3A%7B%22min%22%3A31%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "혼합 · 회피와 보호막",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A1000%7D%2C%22es%22%3A%7B%22min%22%3A150%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3981240776%22%2C%22value%22%3A%7B%22min%22%3A31%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A100%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "상위 · 회피 2100",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A2100%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3981240776%22%2C%22value%22%3A%7B%22min%22%3A31%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "혼합 · 보호막 우선",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A900%7D%2C%22es%22%3A%7B%22min%22%3A210%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3981240776%22%2C%22value%22%3A%7B%22min%22%3A31%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "정신력 대체 시만",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.chest%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A87%7D%2C%22dex%22%3A%7B%22max%22%3A123%7D%2C%22int%22%3A%7B%22max%22%3A129%7D%2C%22str%22%3A%7B%22max%22%3A39%7D%7D%7D%2C%22equipment_filters%22%3A%7B%22filters%22%3A%7B%22ev%22%3A%7B%22min%22%3A1900%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A120%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ]
+    ]
+  },
+  {
     "id": "jewel",
     "maxLevel": 83,
     "item": "희귀 에메랄드",
     "icon": "gem",
-    "tag": "85레벨 후보",
-    "why": "격렬한 투약 옆 세 번째 홈에 넣을 에메랄드입니다. 중독 강도와 투사체 피해부터 비교하고 가속은 보스전 중첩이 유지되는 경우에 선택합니다.",
+    "tag": "장착 완료",
+    "why": "세 홈 모두 장착 완료. 아래는 기존 검색 조건입니다.",
     "searches": [
       [
         "기본 · 2옵션",
@@ -38,8 +72,8 @@
     "item": "희귀 목걸이",
     "icon": "gear",
     "maxLevel": 84,
-    "tag": "장기 후보",
-    "why": "힘 21은 현재 수치 보존용입니다. 공용 민첩 +5를 별도 확보한 경우만 완화 검색을 쓰세요. 생명력과 마나, 회피 손실은 개별 비교합니다.",
+    "tag": "장착 완료",
+    "why": "투사체 +2 목걸이 교체 완료. 아래는 이전 목걸이 기준입니다. 현재 민첩 163을 유지하세요.",
     "searches": [
       [
         "투사체 +2",
@@ -59,8 +93,8 @@
     "id": "ring",
     "item": "희귀 반지 · 루비 교체용",
     "icon": "gear",
-    "tag": "가성비 비교",
-    "why": "루비 반지 교체용. 현재 생명력 61과 희귀도 11%, 시전 속도 18%를 비교합니다. 토파즈 반지는 민첩 10 때문에 유지하세요.",
+    "tag": "장착 완료",
+    "why": "루비 반지 교체 완료. 아래는 교체 전 검색 기록입니다.",
     "searches": [
       [
         "균형",

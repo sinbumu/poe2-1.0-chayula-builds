@@ -42,7 +42,7 @@ def farm(runs):
     <button class="cta" type="submit">기록 복사</button></div>
     <textarea hidden aria-label="복사용 기록" readonly rows="6"></textarea>
     <p role="status"></p></form>'''
-    body = panel('target', '독활 · 첫 5장', note('현재 3딥 부족장 활과 희귀 장갑으로 비슷한 지도 5장을 기록하세요. 보스 시간, 마나 플라스크 사용 횟수, 사망 원인을 남깁니다. 장갑과 룬 10카오스는 장비비로 분리합니다. 세 번째 주얼이나 젬 하나만 바꾸고 같은 등급 5장과 비교합니다.'))
+    body = panel('target', '87레벨 · 갑옷과 혼의 춤 비교', note('현 장비 5장 → 혼의 춤만 바꾼 5장 → 새 갑옷 5장을 비슷한 지도에서 비교합니다. 연속 피격과 한 방 사망을 구분하고 보스 시간과 마나 플라스크 사용 횟수를 기록하세요. 장비 구매비는 지도 비용에서 제외합니다.'))
     body += panel('chart', '파밍 결과', records)
     body += panel('book', '파밍 기록 작성', note('별표는 필수 항목입니다. 입력값은 저장되지 않습니다. 기록을 복사해 프로젝트 대화에 붙여 넣으면 일지에 반영할 수 있습니다.') +
                   '<noscript>기록 계산에는 자바스크립트가 필요합니다.</noscript>' + form)
