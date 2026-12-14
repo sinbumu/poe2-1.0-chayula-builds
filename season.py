@@ -47,6 +47,7 @@ for entry in journal['changes']:
 original = [url for _, url in LINK.findall(level61) if '/trade2/' in url]
 historical = [url for _, url in LINK.findall(old_trade) if '/trade2/' in url]
 STAT_NAMES = {
+    'pseudo.pseudo_total_intelligence': '총 지능',
     'explicit.stat_328541901': '자체 지능',
     'explicit.stat_1671376347': '자체 번개',
     'rune.stat_1381474422': '룬 강도',

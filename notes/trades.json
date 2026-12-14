@@ -1,10 +1,88 @@
 [
   {
+    "id": "jewel",
+    "maxLevel": 83,
+    "item": "희귀 에메랄드",
+    "icon": "gem",
+    "tag": "85레벨 후보",
+    "why": "격렬한 투약 옆 세 번째 홈에 넣을 에메랄드입니다. 중독 강도와 투사체 피해부터 비교하고 가속은 보스전 중첩이 유지되는 경우에 선택합니다.",
+    "searches": [
+      [
+        "기본 · 2옵션",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1839076647%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "중독 + 가속",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_538241406%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "상위 · 3옵션",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1839076647%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%2C%7B%22id%22%3A%22explicit.stat_538241406%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "중독 + 활 피해",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4188894176%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "중독 + 공속",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_681332047%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "범위 확대",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A7%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ]
+    ]
+  },
+  {
+    "id": "amulet",
+    "item": "희귀 목걸이",
+    "icon": "gear",
+    "maxLevel": 84,
+    "tag": "장기 후보",
+    "why": "힘 21은 현재 수치 보존용입니다. 공용 민첩 +5를 별도 확보한 경우만 완화 검색을 쓰세요. 생명력과 마나, 회피 손실은 개별 비교합니다.",
+    "searches": [
+      [
+        "투사체 +2",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1202301673%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_dexterity%22%2C%22value%22%3A%7B%22min%22%3A22%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_intelligence%22%2C%22value%22%3A%7B%22min%22%3A6%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_strength%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "투사체 +1",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1202301673%22%2C%22value%22%3A%7B%22min%22%3A1%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_dexterity%22%2C%22value%22%3A%7B%22min%22%3A22%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_intelligence%22%2C%22value%22%3A%7B%22min%22%3A6%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_strength%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "민첩 5 보완 후",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.amulet%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_1202301673%22%2C%22value%22%3A%7B%22min%22%3A2%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_dexterity%22%2C%22value%22%3A%7B%22min%22%3A17%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_intelligence%22%2C%22value%22%3A%7B%22min%22%3A6%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_strength%22%2C%22value%22%3A%7B%22min%22%3A21%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ]
+    ]
+  },
+  {
+    "id": "ring",
+    "item": "희귀 반지 · 루비 교체용",
+    "icon": "gear",
+    "tag": "가성비 비교",
+    "why": "루비 반지 교체용. 현재 생명력 61과 희귀도 11%, 시전 속도 18%를 비교합니다. 토파즈 반지는 민첩 10 때문에 유지하세요.",
+    "searches": [
+      [
+        "균형",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A90%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A51%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A17%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3032590688%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "생명력 우선",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A110%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A51%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A17%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3032590688%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ],
+      [
+        "물리 우선",
+        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A84%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A70%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A51%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A17%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3032590688%22%2C%22value%22%3A%7B%22min%22%3A13%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
+      ]
+    ],
+    "maxLevel": 84
+  },
+  {
     "id": "gloves",
     "item": "희귀 장갑",
     "icon": "gloves",
-    "tag": "1순위",
-    "why": "장갑 없이 번개 62% 실측. 자체 번개 13% 이상과 마나 흡수 필수. 공속까지 붙이면 접미 3개가 채워집니다. 장갑 룬은 마난을 사용합니다. 요구 지능 87 이하 · 타락과 복제 제외.",
+    "tag": "교체 완료",
+    "why": "Carrion Mitts와 마난 룬 장착 완료. 장갑을 벗었을 때 번개 62% 기준 검색입니다.",
     "searches": [
       [
         "균형 · 우선 검색",
@@ -32,9 +110,9 @@
   {
     "id": "rune",
     "item": "투구와 장갑 증강물",
-    "tag": "홈 1개씩",
+    "tag": "장착 완료",
     "icon": "gem",
-    "why": "투구에는 범위의 룬을 우선 추천합니다. 저주를 유지하는 보스전은 타카티나 에그린도 선택할 수 있습니다. 장갑에는 마난을 넣습니다. 덮어쓴 증강물은 회수할 수 없습니다.",
+    "why": "범위의 룬과 마난 룬 장착 완료. 교체 시 참고용입니다.",
     "searches": [
       [
         "투구 · 범위의 룬",
@@ -111,24 +189,6 @@
     ]
   },
   {
-    "id": "ring",
-    "item": "희귀 반지 · 루비 교체용",
-    "icon": "ring",
-    "tag": "추후 비교",
-    "why": "마나는 플라스크로 관리합니다. 반지 교체는 보류하며 토파즈 반지의 민첩 10은 유지합니다.",
-    "searches": [
-      [
-        "마나 흡수 + 냉기 유지",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A70%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A45%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A33%7D%7D%2C%7B%22id%22%3A%22explicit.stat_707457662%22%2C%22value%22%3A%7B%22min%22%3A5%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "물리 피해 개선",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22accessory.ring%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22pseudo.pseudo_total_life%22%2C%22value%22%3A%7B%22min%22%3A80%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_fire_resistance%22%2C%22value%22%3A%7B%22min%22%3A45%7D%7D%2C%7B%22id%22%3A%22pseudo.pseudo_total_cold_resistance%22%2C%22value%22%3A%7B%22min%22%3A33%7D%7D%2C%7B%22id%22%3A%22explicit.stat_3032590688%22%2C%22value%22%3A%7B%22min%22%3A8%7D%7D%5D%7D%5D%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ]
-    ],
-    "maxLevel": 83
-  },
-  {
     "id": "unique",
     "item": "역병손가락",
     "icon": "gloves",
@@ -139,40 +199,6 @@
       [
         "고유 장갑 시세",
         "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22armour.gloves%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22unique%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%5D%7D%5D%2C%22name%22%3A%22%EC%97%AD%EB%B3%91%EC%86%90%EA%B0%80%EB%9D%BD%22%2C%22type%22%3A%22%EA%B1%B0%EC%A6%88%20%EC%8B%B8%EA%B0%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ]
-    ]
-  },
-  {
-    "id": "jewel",
-    "maxLevel": 83,
-    "item": "희귀 에메랄드",
-    "icon": "gem",
-    "tag": "2개 장착",
-    "why": "각 1카오스에 중독 강도 합계 21%, 투사체 피해 합계 23%를 확보했습니다. 다음은 90레벨 세 번째 홈 또는 가속이 함께 붙는 업그레이드용입니다.",
-    "searches": [
-      [
-        "기본 · 2옵션",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1839076647%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "중독 + 가속",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_538241406%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "상위 · 3옵션",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_1839076647%22%2C%22value%22%3A%7B%22min%22%3A10%7D%7D%2C%7B%22id%22%3A%22explicit.stat_538241406%22%2C%22value%22%3A%7B%22min%22%3A4%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "중독 + 활 피해",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_4188894176%22%2C%22value%22%3A%7B%22min%22%3A12%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "중독 + 공속",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A9%7D%7D%2C%7B%22id%22%3A%22explicit.stat_681332047%22%2C%22value%22%3A%7B%22min%22%3A3%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
-      ],
-      [
-        "범위 확대",
-        "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=%7B%22query%22%3A%7B%22status%22%3A%7B%22option%22%3A%22securable%22%7D%2C%22filters%22%3A%7B%22type_filters%22%3A%7B%22filters%22%3A%7B%22category%22%3A%7B%22option%22%3A%22jewel%22%7D%2C%22rarity%22%3A%7B%22option%22%3A%22rare%22%7D%7D%7D%2C%22req_filters%22%3A%7B%22filters%22%3A%7B%22lvl%22%3A%7B%22max%22%3A83%7D%7D%7D%7D%2C%22stats%22%3A%5B%7B%22type%22%3A%22and%22%2C%22filters%22%3A%5B%7B%22id%22%3A%22explicit.stat_2487305362%22%2C%22value%22%3A%7B%22min%22%3A7%7D%7D%5D%7D%5D%2C%22type%22%3A%22%EC%97%90%EB%A9%94%EB%9E%84%EB%93%9C%22%7D%2C%22sort%22%3A%7B%22price%22%3A%22asc%22%7D%7D"
       ]
     ]
   },
