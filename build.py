@@ -41,7 +41,10 @@ def check(documents):
             if (url.netloc or url.scheme or dest not in ASSETS | parsed.keys() or
                     (url.fragment and url.fragment not in parsed[dest].ids)):
                 raise ValueError(f'{name} 링크 오류 {link}')
-    featured = [next(s.searches(pages.GROUPS[key]))[1] for key in s.character['priorities']]
+    featured = []
+    for key in s.character['priorities']:
+        count = {'jewel': 3, 'bow': 4}.get(key, 1)
+        featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     for name, expected in [('index.html', featured),
                            ('trade.html', [url for g in s.trades for _, url, _ in s.searches(g)]),
                            ('history.html', s.historical)]:

@@ -263,3 +263,16 @@ output b {margin-left: 5px}
 .pathway+.note {margin-top:14px}
 .meta {flex-wrap:wrap}
 @media(max-width:700px){.pathway{grid-template-columns:1fr}.gear-mark{width:48px}.pathway article{padding:14px}}
+
+.quick {padding: 13px 15px 7px; background: #201e2b; border-radius: 11px; margin-bottom: 12px}
+.quick.jewel {background: #162825}
+.quick .head {margin: 0}
+.quick h3 .i, .quick strong {color: var(--accent)}
+.quick.jewel h3 .i, .quick.jewel strong {color: #8ce7bd}
+.quick p {font-size: 13px; margin: 4px 0 8px; color: #bbbcc8}
+.quick > a {display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-top: 1px solid #ffffff16; color: #d9d8e2; font-size: 13px}
+.quick > a:hover {color: white; text-decoration: underline}
+.quick strong {display: inline-block; margin-right: 6px; font-size: 14px}
+.shopping .jumps a {padding: 6px 10px; font-size: 13px}
+@media(max-width:900px) {.grid > .shopping {order: -1}}
+@media(max-width:520px) {.quick strong {display: block}}

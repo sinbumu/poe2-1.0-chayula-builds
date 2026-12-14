@@ -38,7 +38,7 @@ def note(text):
 
 
 def loot(group):
-    if group['icon'] in ('boots', 'bow', 'gloves'):
+    if group['icon'] in ('boots', 'bow', 'gloves', 'gem'):
         return f'<span class="gear-mark" aria-hidden="true">{icon(group["icon"])}</span>'
     return f'<span aria-hidden="true" class="loot {e(group["icon"])}"></span>'
 
@@ -109,17 +109,27 @@ def vitals():
 
 
 def shopping():
-    lines = ''
+    body = ''
+    other = ''
     for key in c['priorities']:
         group = GROUPS[key]
-        _, url, detail = next(s.searches(group))
-        lines += f'''<a class="pick" href="{e(url)}" target="_blank" rel="noopener noreferrer">
-          {loot(group)}<div><h3>{e(group["item"])} <small>{e(group["tag"])}</small></h3>
-          <p>{e(detail)}</p></div><span class="go">{icon("out")}</span></a>'''
-    body = f'''<div class="focus">{icon("fire")}{e(c['focus'])}</div>{lines}
-    <a class="cta" href="trade.html#estimate">교체 후 저항 계산 {icon("arrow")}</a>'''
-    body += more('trade.html#craft', '부족장 활 제작비와 실매물 비교')
-    return panel('gem', '다음 장비 비교', body, more('trade.html', '전체 검색'), style='shopping')
+        searches = list(s.searches(group))
+        if key not in ('jewel', 'bow'):
+            other += external(searches[0][1], group['item'] + ' ↗')
+            continue
+        title = group['item']
+        hint = '81~82레벨 · 연 날리기와 중첩되는 독소 옆' if key == 'jewel' else '완성품은 물리 DPS 340부터 비교하세요.'
+        links = ''
+        for label, url, detail in searches[:3 if key == 'jewel' else 4]:
+            links += f'''<a href="{e(url)}" target="_blank" rel="noopener noreferrer">
+                <span><strong>{e(label)}</strong> {e(detail)}</span>{icon("out")}</a>'''
+        body += f'''<div class="quick {key}">
+            <div class="head"><h3>{icon(group['icon'])} {title}</h3>
+            {more('trade.html#'+key, f'전체 {len(searches)}개')}</div>
+            <p>{hint}</p>{links}</div>'''
+    body += f'''<div class="jumps">{other}<a href="trade.html#estimate">저항 계산</a></div>
+    <a class="cta" href="trade.html#craft">활 제작비 · 매물 비교 {icon("arrow")}</a>'''
+    return panel('gem', '거래소 바로가기', body, more('trade.html', '전체 검색'), anchor='shop', style='shopping')
 
 
 def next_points():
@@ -153,6 +163,7 @@ def progression():
     body += '''<h3>첫 에메랄드 고르기</h3>
     <p>중독 강도 9% 이상과 투사체 피해 10%를 먼저 찾습니다. 세 번째 옵션은 피해 상태 이상 가속 4~6% 또는 공격 속도를 봅니다. 독 폭발 화살의 닌자 치명타 확률은 5%라 치명타 피해 옵션에 추가 비용을 쓰지 않습니다.</p>
     <p>12월 14일 <a href="https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&amp;weaponmode=Bow+%2F+Quiver&amp;skills=Poisonburst+Arrow&amp;min-level=85">85레벨 이상 차율라 독활 417명</a> 중 희귀 주얼 사용률은 80%였습니다. 목록 첫 94레벨 5명 중 연 날리기 옆은 5명, 중첩되는 독소 옆은 4명이 사용했습니다. 세 번째 홈은 현재 트리에서 가까워 선택했습니다.</p>'''
+    body += '<div class="jumps"><a href="trade.html#jewel">희귀 에메랄드 검색</a><a href="trade.html#bow">부족장 활 검색</a><a href="trade.html#craft">제작비 계산</a></div>'
     body += '<h3>보스전과 마나 관리</h3><p>Ⅱ 절망 → 저주 아이콘 확인 → Ⅰ 가스 화살 → 구름에 맹독성 종양 1~2회 → 독 폭발 화살 순으로 운용합니다. 집중된 저주 때문에 자주 빗나가면 범위 확대 II를 시험하세요.</p>'
     body += '<p>현재는 악몽의 진액을 사용합니다. 균열 아틀라스 퀘스트 완료 후 아콘이 열리면 마나 유지에 문제가 없을 때만 흡수 쪽 두 점을 바꿔 보스 시간을 비교하세요.</p>'
     body += '<p>추천 키　좌클릭 독 폭발 · 우클릭 절망 · Q 가스 · E 종양 · 휠 덩굴 · R 예비. 독성 운반자를 켜면 방출은 F에 둡니다.</p>'
