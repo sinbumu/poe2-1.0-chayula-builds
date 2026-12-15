@@ -8,7 +8,7 @@ import season as s
 from farm import farm
 
 SITE = s.ROOT / '_site'
-ASSETS = {'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp', 'Chayula-80-90.xml', 'Chayula-80-90.txt', 'Chayula-84-92.xml', 'Chayula-84-92.txt', 'Chayula-87-96.xml', 'Chayula-87-96.txt'}
+ASSETS = {'Chayula-91-96.xml', 'Chayula-91-96.txt', 'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp', 'Chayula-80-90.xml', 'Chayula-80-90.txt', 'Chayula-84-92.xml', 'Chayula-84-92.txt', 'Chayula-87-96.xml', 'Chayula-87-96.txt'}
 
 
 class Page(HTMLParser):
@@ -41,12 +41,13 @@ def check(documents):
             if (url.netloc or url.scheme or dest not in ASSETS | parsed.keys() or
                     (url.fragment and url.fragment not in parsed[dest].ids)):
                 raise ValueError(f'{name} 링크 오류 {link}')
-    featured = []
+    market = [url for _, url in pages.market()]
+    featured = market.copy()
     for key in s.character['priorities']:
         count = 3
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     for name, expected in [('index.html', featured),
-                           ('trade.html', [url for g in s.trades for _, url, _ in s.searches(g)]),
+                           ('trade.html', market + [url for g in s.trades for _, url, _ in s.searches(g)]),
                            ('history.html', s.historical)]:
         actual = [url for url in parsed[name].links if '/trade2/' in url]
         if actual != expected:
