@@ -111,22 +111,59 @@ def vitals():
 def market():
     import json
     from urllib.parse import quote
-    def search(label, **query):
-        obj = {'query': {'status': {'option': 'securable'}, **query}, 'sort': {'price': 'asc'}}
-        return label, 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(obj, separators=(',', ':')))
-    def rift(n):
-        return search(f'전도성 균열 · 평균 {n}+', name='Voltaxic Rift', type='Fanatic Bow',
-                      stats=[{'type':'and','filters':[{'id':'explicit.stat_3336890334','value':{'min':n}}]}])
-    return [rift(245), rift(230), search('원죄', name='Original Sin', type='Amethyst Ring'),
-            search('부족장 활 · 원소 DPS 245+', type='Chieftain Bow', filters={'equipment_filters':{'filters':{'edps':{'min':245}}}}),
-            search('희귀 활 · 원소 DPS 400+', filters={'type_filters':{'filters':{'category':{'option':'weapon.bow'},'rarity':{'option':'rare'}}},'equipment_filters':{'filters':{'edps':{'min':400}}}})]
+
+    def search(label, stats, **query):
+        filters = [{'id': 'explicit.stat_' + str(key), 'value': {'min': val}} for key, val in stats]
+        obj = {'query': {'status': {'option': 'securable'}, **query,
+                         'stats': [{'type': 'and', 'filters': filters}]}, 'sort': {'price': 'asc'}}
+        return label, 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(obj, separators=(',', ':')))
+
+    def rare(category):
+        return {'type_filters': {'filters': {'category': {'option': category}, 'rarity': {'option': 'rare'}}}}
+
+    bow = dict(name='전도성 균열', type='광신도 활')
+    return [
+        search('전도성 균열 · 평균 245+', [(3336890334,245)], **bow),
+        search('고속 활 · 초당 1.37+', [(3336890334,245)], **bow, filters={'equipment_filters':{'filters':{'aps':{'min':1.37}}}}),
+        search('맹독성 화살통 · 번개 + 투사체', [(1202301673,1),(1754445556,28)], type='맹독성 화살통'),
+        search('반지 · 물리와 번개', [(1754445556,28),(3032590688,11),(3299347043,85),(1671376347,22)], filters=rare('accessory.ring')),
+        search('장갑 · 번개와 공속', [(1754445556,25),(3299347043,90),(1671376347,24),(681332047,10)], filters=rare('armour.gloves')),
+        search('원죄', [], name='원죄', type='자수정 반지'),
+        search('부족장 활 · 원소 DPS 245+', [], type='부족장 활', filters={'equipment_filters':{'filters':{'edps':{'min':245}}}}),
+        search('희귀 활 · 원소 DPS 400+', [], filters={**rare('weapon.bow'),'equipment_filters':{'filters':{'edps':{'min':400}}}})]
 
 
 def shopping():
-    body = '<p>12월 16일 즉시 구매 호가 · 전도성 균열은 번개 → 카오스 100%와 홈을 확인하세요. 타락 79% 매물은 제외합니다.</p>'
+    body = '<p>카카오 즉시 구입 · 12월 16일 오후. 활은 번개 1~498, 공속 12%, 전환 100% 비타락 4딥 기준. 평균 필터는 489도 포함하므로 최대치를 직접 확인하세요.</p>'
     body += '<div class="jumps">' + ''.join(external(url,label) for label,url in market()) + '</div>'
-    body += '<p>번개 1~492 · 공속 10% 3딥, 1~464 · 12% 2딥. 원죄 29~35카오스. 활 증강물은 별도입니다.</p>'
-    return panel('gem','활과 원죄 거래소',body,more('builds.html#rift','구매 전 비교'),'shop')
+    body += '<p>유황 막대 2딥 · 혐오스러운 선회 1딥 · 마엘스트롬 손가락 1딥. 화살통 민첩과 장갑 마나 흡수는 결과에서 확인하세요. 매물은 수시로 바뀝니다.</p>'
+    return panel('gem','12딥 전환 후보',body,more('builds.html#budget','60만 검토'),'shop')
+
+
+def budget_plan():
+    body = note('맵핑 젬을 유지하면서 닌자 독 폭발 화살 DOT 60만을 목표로 한다면 대기합니다. 현재 31.64만은 닌자 실측이며 나머지는 추정입니다.')
+    body += '<div class="jumps"><a href="Rift-12d.txt">12딥 비교 PoB 코드</a><a download href="Rift-12d.xml">XML 다운로드</a><a href="trade.html#shop">매물 검색</a></div>'
+    body += table([
+        ['장비 세트','약 비용','PoB 맵핑','닌자 맵핑','닌자 신중'],
+        ['01 · 현재','보유','29.21만','31.64만','37.97만'],
+        ['02 · 전도성 균열 498 / 12%','4.6딥','35.82만','38.81만','46.57만'],
+        ['03 · 02 + 화살통과 반지','7.6딥','44.20만','47.89만','57.46만'],
+        ['04 · 03 + 마나 흡수 장갑','8.6딥','46.63만','50.52만','60.62만'],
+        ['05 · 03 + 물리·번개 장갑','10.6딥','47.33만','51.28만','61.53만'],
+        ['06 · 03의 활만 498 / 15%','11.6딥','44.73만','48.46만','58.15만']])
+    body += '<p>12월 16일 오후 카카오 즉시 구매 호가. 세스케 0.196딥, 타카티 영혼 핵 0.174딥, 장갑 마난 룬 0.055딥과 홈·퀄리티 소모품을 합쳐 약 0.6딥으로 잡았습니다. 거래 수수료 골드는 별도입니다. 전환 87% 타락 3딥은 제외했습니다. 공속 15% 활에 4딥을 더 써도 03 대비 약 1.2% 오릅니다.</p>'
+    body += table([
+        ['부위','확인한 매물','필수 확인'],
+        ['화살통 2딥','유황 막대 · 중독 강도 20% · 번개 2~58 · 활 피해 32% · 투사체 +1 · 민첩 33','반지와 함께 바꾸면 민첩 183. 정확도 404 손실 후 PoB 명중 100%'],
+        ['반지 1딥','혐오스러운 선회 · 물리 8~17 · 번개 1~59 · 생명력 88 · 냉기 23 · 번개 저항 32 · 처치 마나 17','04의 상한 전 번개 저항은 닌자 67%, 이전 액트 보정 포함 추정 82%'],
+        ['장갑 1딥','마엘스트롬 손가락 · 번개 1~59 · 생명력 99 · 공속 13% · 번개 저항 26 · 마나 흡수 6.38%','04 생명력 1,962. 물리 마나 흡수 초당 13.2 → 3.4. 플라스크 유지'],
+        ['장갑 3딥','격노 손길 · 물리 7~9 · 번개 1~54 · 생명력 155 · 공속 16% · 번개 저항 43','05 생명력 2,018. 마나 흡수 없음']])
+    body += '<p>스킬 세트 01은 터져 나오는 역병, 02는 신중입니다. 신중은 피해 20% 증폭 대신 폭발이 빠지고 공격 중 이동 페널티가 커집니다. 04에서 신중을 쓰면 로컬 55.96만입니다. 절망 해제 시 맵핑 35.33만, 신중 42.39만입니다.</p>'
+    body += '<p>계산은 닌자 원본의 절망과 위축 10을 유지한 PoB 0.26.0에 현재 닌자 31.64만 ÷ 로컬 29.21만을 곱했습니다. 비교한 6명은 표시값과 로컬 비율이 약 1.00~1.11로 달랐습니다. 60만 근처는 확정할 수 없습니다. 스룰다나의 우상은 감속 10%가 로컬에서 반영되지 않아 표에서 제외했습니다.</p>'
+    body += '<p>66.1만 사례는 번개 427 / 공속 15%에 네 부위 번개 추가, 독 폭발 +2 믿음의 분광기와 겁쟁이의 유물·처형 III를 사용합니다. 분광기만 9딥입니다. 64.3만 사례는 원죄·마법사의 피와 영원한 격노를 사용합니다. 영원한 격노 14레벨은 힘 103, 기본 정신력 100이 필요해 현재 힘 44에서 바로 쓸 수 없습니다.</p>'
+    base = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/'
+    body += '<div class="jumps">' + external(base+'Rami555-1166/Nerfed_Baboon','66.1만 사례') + external(base+'szymidzimi-6081/chayula_szymi','64.3만 사례') + external('https://poe2db.tw/kr/Deliberation','신중') + '</div>'
+    return panel('target','전환 목표 · 닌자 DOT 60만',body,more('trade.html#shop','현재 검색'),'budget')
 
 
 def next_points():
@@ -137,9 +174,9 @@ def gem_plan():
     body = note('현재 연결 전체는 캐릭터 탭에 있습니다. 기본 20레벨과 5홈은 완료했습니다. 아래는 교체 판단입니다.')
     body += table([
         ['스킬','권장 변경','판단 근거'],
-        ['아콘 · 지도','마무리 타격 II → 범위 확대 II','지속시간 연장 II · 위축의 손길 · 카오스 숙련 · 부식 유지. 3초마다 생성되는 회오리의 범위 확보. 영광 100을 모아 정예 팩이나 보스 직전에 사용'],
+        ['아콘 · 지도','범위 확대 II 적용 완료','지속시간 연장 II · 위축의 손길 · 카오스 숙련 · 부식 유지. 3초마다 생성되는 회오리의 범위 확보. 영광 100을 모아 정예 팩이나 보스 직전에 사용'],
         ['아콘 · 보스','마무리 타격 II 유지 가능','회오리 명중으로 마무리를 노립니다. 부식은 회오리가 중독을 걸어야 방어구를 깎습니다. 카오스 중독에는 직접 이득이 적어 전환 후에는 부식 대신 범위 확대도 가능'],
-        ['맹독성 종양','고통 격화 II ↔ 아라칼리의 욕망','기존 중독당 명중 피해 8% 증폭, 최대 40%. 먼저 중첩을 만든 뒤 폭파. PoB 폭발부 중독은 현 활 5중첩 +7.4%, 균열 463 예시 4중첩 +1.4%. 첫 타나 저중첩이면 고통 격화 유지'],
+        ['맹독성 종양','아라칼리의 욕망 적용 완료','기존 중독당 명중 피해 8% 증폭, 최대 40%. 먼저 중첩을 만든 뒤 폭파. PoB 폭발부 중독은 현 활 5중첩 +7.4%, 균열 463 예시 4중첩 +1.4%. 첫 타나 저중첩이면 고통 격화 유지'],
         ['독 폭발 화살','지도는 현행 유지','타카티의 진노는 격노당 중독 피해 2% 가속. 현재 지속 공급이 없어 고통 격화 II 교체 시 29.21만 → 23.59만. 격노 세팅 뒤 재검토'],
         ['가스 · 덩굴','가스 4홈 유지 · 덩굴은 선택','가스는 종양 기폭과 지대 유지 우선. 아콘이 꺼진 구간에 위축이 비면 덩굴의 고통 격화 II 대신 위축의 손길 시험'],
         ['절망 · 균열 속으로','절망은 Ⅱ로 제한 · 잔류물 3종 유지','활에서 절망을 바로 쓰면 지팡이 +3을 놓칩니다. 원죄 근접 구간에서는 절망보다 공격을 우선합니다.'],
@@ -150,7 +187,7 @@ def gem_plan():
 
 
 def upgrades():
-    body = note('저주 지도를 자주 돌면 크라칸 한 개를 추천합니다. 저주가 없는 보스 위주라면 철 룬 두 개를 유지합니다.')
+    body = note('크라칸 한 개 적용 완료. 저주가 없는 보스 위주라면 철 룬 두 개를 유지합니다.')
     body += table([['갑옷 룬','갑옷 회피','전체 회피','보호막','받는 저주 효과'],
                    ['완벽한 철 2','2,149','7,931 · 46%','1,308','50%'],
                    ['철 1 + 크라칸 1','1,972','7,350 · 44%','1,272','0%']])
@@ -160,7 +197,7 @@ def upgrades():
 
 
 def rift_plan():
-    body = note('추천은 04 → 05 → 06입니다. 전도성 균열 1~492, 번개 화살통, 토파즈 반지 순으로 맞춥니다. 중량 탄약과 현재 패시브는 유지합니다.')
+    body = note('이전 절망 해제 비교용 PoB 10세트 기준입니다. 최신 12딥 비교와 세트 번호가 다릅니다. 전도성 균열 1~492, 번개 화살통, 토파즈 반지 순으로 맞춥니다. 중량 탄약과 현재 패시브는 유지합니다.')
     body += table([
         ['PoB 장비 세트','독 폭발 중독 DPS','현재 대비','조건'],
         ['01 · 부족장 활','22.13만','기준','공격 +2 · 최대 5중첩'],
@@ -179,13 +216,13 @@ def rift_plan():
     base = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&min-level=90'
     body += '<p>닌자 90+ 독 폭발 차율라 489명 중 전도성 균열 354명, 원죄 69명. 원죄 상위 4명 중 2명은 전도성 균열과 동시 사용해 표본이 겹칩니다.</p>'
     body += '<div class="jumps">'+''.join(external(u,l) for u,l in [(base,'전체'),(base+'&items=Voltaxic+Rift','전도성 균열'),(base+'&items=Original+Sin&sort=dps','원죄'),('https://poe2db.tw/kr/Original_Sin','원죄 옵션')])+'</div>'
-    return panel('gear','전도성 균열과 원죄',body,more('trade.html#shop','거래소'),'rift')
+    return panel('gear','이전 비교 · 전도성 균열과 원죄',body,more('trade.html#shop','거래소'),'rift')
 
 
 def progression():
     body = '<div class="jumps"><a href="Chayula-91-96.txt">PoB 코드</a><a download href="Chayula-91-96.xml">PoB XML 다운로드</a></div>'
     body += table([['레벨','공용 패시브','회피 · 보호막'],['91 · 현재','중독 가속 2점 완료 · 전직 아콘','7,931 · 1,308'],['92~93','회피 및 보호막 12% 두 점','8,511 · 1,439'],['94','기만의 가면','9,427 · 1,439'],['95~96','회피 및 보호막 → 일렁임','9,748 · 1,504']])
-    body += '<p>현재 철 룬 2개 기준입니다. 두 세트 각 24점과 주얼 3개를 유지합니다. 비교 파일에서는 절망을 꺼 두었습니다. 보스전은 Ⅱ 절망 → Ⅰ 가스 → 독 폭발로 중첩 → 종양 폭파 순으로 시험합니다. 아콘은 영광이 찼을 때 활 세트에서 사용하세요.</p>'
+    body += '<p>기존 성장 파일은 철 룬 2개를 기준으로 합니다. 최신 크라칸 세팅은 상단 12딥 비교 파일에 있습니다. 두 세트 각 24점과 주얼 3개를 유지합니다. 비교 파일에서는 절망을 꺼 두었습니다. 보스전은 Ⅱ 절망 → Ⅰ 가스 → 독 폭발로 중첩 → 종양 폭파 순으로 시험합니다. 아콘은 영광이 찼을 때 활 세트에서 사용하세요.</p>'
     return panel('target','91~96레벨 패시브와 장비 10세트',body,more('index.html#ascendancy','전직'),'next')
 
 
@@ -195,7 +232,7 @@ def home():
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
                  more('builds.html#gem-plan','젬 투자 순서'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>주력 20레벨 · 중량 탄약 · 회피 갑옷 완료. 저주 지도는 크라칸 한 칸, 다음 투자는 전도성 균열과 번개 화살통입니다.</p><div class="jumps"><a href="builds.html#rift">전도성 균열 vs 원죄</a><a href="builds.html#upgrade">크라칸 비교</a><a href="builds.html#gem-plan">아콘과 혈통 젬</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 10세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>주력 20레벨 · 중량 탄약 · 회피 갑옷 완료. 크라칸과 아라칼리 적용 완료. 닌자 DOT 31.64만 → 맵핑 60만 목표로 전환 대기 중입니다.</p><div class="jumps"><a href="builds.html#budget">12딥 실매물 비교와 PoB</a><a href="builds.html#rift">전도성 균열 vs 원죄</a><a href="builds.html#upgrade">크라칸 비교</a><a href="builds.html#gem-plan">아콘과 혈통 젬</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 10세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -277,7 +314,7 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = upgrades() + rift_plan() + gem_plan() + progression()
+    body = budget_plan() + gem_plan() + progression() + upgrades() + rift_plan()
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
     return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
