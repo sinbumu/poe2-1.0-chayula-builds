@@ -103,7 +103,7 @@ def vitals():
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
-        {bars}<p>상한 전 85 / 82 / 92 / 92% · 액트 보정 포함 추정</p>
+        {bars}<p>상한 전 84 / 79 / 80 / 92% · 액트 보정 포함 추정</p>
         {more('trade.html#estimate','장비 저항 계산기')}'''
     return panel('chart', '아콘 · 회피 갑옷 · 닌자 기준', body, more('history.html#delta', '이전 수치 비교'))
 
@@ -143,11 +143,28 @@ def market():
 
 def shopping():
     links = market()
-    body = '<p>부족장 활 유지 · 12월 16일 카카오 즉시 구입. 호신부 2칸과 힘 −15 이상을 선택합니다. 토파즈는 고정 번개 21% 이상, 사파이어는 고정 냉기 22% 이상을 확인하세요.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:8]) + '</div>'
-    body += '<p>진노의 나사선 45카 + 겁쟁이의 유물 18카 + 처형 III 1카 = 64카. 반지를 먼저 장착하고 벨트와 젬을 교체합니다.</p>'
-    body += '<details><summary>20~30딥 도달 시 다시 볼 활과 장비</summary><div class="jumps">' + ''.join(external(url,label) for label,url in links[8:]) + '</div></details>'
-    return panel('gem','겁쟁이의 유물 거래소',body,more('builds.html#coward','비용과 DPS'),'shop')
+    body = '<p>진노의 나사선과 겁쟁이의 유물 장착 완료. 20~30딥을 모으면 아래 검색으로 활과 주변 장비를 다시 비교합니다. 목표는 갈래 유지 시 닌자 DOT 60만입니다.</p>'
+    body += '<details><summary>구매 완료 · 반지와 허리띠 등</summary><div class="jumps">' + ''.join(external(url,label) for label,url in links[:8]) + '</div></details>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[8:]) + '</div>'
+    return panel('gem','다음 장비 · 전도성 균열',body,more('builds.html#lowlife','그 전에 시험할 젬'),'shop')
+
+
+def lowlife_plan():
+    body = note('12월 16일 · 독 폭발 화살 닌자 DOT 31.64만 → 48.29만. 장비와 젬을 함께 바꾼 결과입니다. 60만까지 현재 대비 24.2%가 더 필요합니다.')
+    body += '<p>살상 본능의 낮은 생명력 공격 피해 60% 증가는 이미 적용됩니다. 생명력을 일부러 깎을 필요가 없습니다. 독 폭발에서 터져 나오는 역병을 빼고 갈래를 남겨 전령과 독성 운반자로 무리를 정리합니다.</p>'
+    body += '<div class="jumps"><a href="LowLife-91.txt">최신 PoB 코드</a><a download href="LowLife-91.xml">XML 다운로드</a></div>'
+    body += table([['PoB 스킬 세트','교체 내용','로컬 독 DOT','닌자 환산','마나 재생/초'],
+        ['01 · 현재','독성 운반자 + 명상 II','44.58만','48.29만 실측','68.3'],
+        ['02 · 맵핑','역병의 전령에서 명상 II → 극한타격 I','49.46만 · +11.0%','53.58만','49.3'],
+        ['03 · 보스 시험','운반자 끄기 · 명상 I · 혼의 춤에 극한타격 II','51.41만 · +15.3%','55.70만','60.7'],
+        ['04 · 아콘 시험','02에서 아콘 부식 → 처형 III · 바람의 무희 생명력 흡수 III 제거','49.46만','53.58만','49.3']])
+    body += '<p>우선 02로 시험합니다. 한 발에 마나 66이 들어가므로 희귀 몬스터나 보스에게 연사할 때 플라스크가 자주 비면 01로 돌아갑니다. 03은 운반자 방출 피해가 빠집니다. 04는 아콘 전용 실험입니다. 흡수를 그대로 두면 요구 힘 60이 현재 58을 넘고, 빼면 55가 됩니다.</p>'
+    body += '<p>PoB 0.26.0 · 활 세트 · 절망과 위축 10. 독 폭발 화살만 비교했습니다. 02~04는 닌자 실측에 로컬 변화율을 곱한 추정치입니다. 각 세트는 정신력 140을 씁니다. 극한타격 I과 II를 함께 넣으면 운반자와 명상을 모두 꺼도 150이 필요해 총 148로는 부족합니다. 게임 내 중첩 여부는 미확인입니다.</p>'
+    body += '<h3>다른 차율라는 어떻게 쓰나</h3><p>90레벨 이상 독 폭발 화살 + 겁쟁이의 유물 212명 중 약 92%가 전도성 균열을 사용했습니다. 낮은 생명력 옵션이 있는 23명 표본은 전도성 균열 15명과 다른 활 8명입니다. 전체 점유율과 구분해서 봅니다.</p>'
+    body += table([['조건','표본','판단'],['살상 본능','23/23','이미 연결'],['극한타격','18/23 · 다른 활 7/8','I은 정신력 20, II는 40. 공격 피해 증가 50%와 70%'],['처형 III','독 폭발 22 · 종양 19 · 아콘 15 · 운반자 0','운반자를 자주 방출하면 현재 구성 유지'],['낮은 생명력에서 사용 시 회복량 증폭','생명력 플라스크 2/23','78~81% 증폭 사례. 현재 회복 속도 50%와 비교'],['낮은 생명력 공격 피해 장신구','2/23','반지 회피 54를 공격 피해 증가 20%로 가정하면 DOT +4.4%. 재제작 보류']])
+    body += '<p>투구에 스타콘자의 머리의 유산을 넣으면 회피 7,528 → 9,823, 회피 확률 45 → 51%지만 범위의 룬을 잃어 DOT가 4.1% 감소합니다. 장화에 테크로드의 응시를 넣으면 이동 속도는 약 10%p 오르지만 카오스 저항이 상한 전 92 → 66%로 떨어집니다. 둘 다 유지합니다.</p>'
+    body += '<div class="jumps">'+external('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&min-level=90&items=Coward%27s+Legacy&sort=dps','닌자 비교군')+''.join(external('https://poe2db.tw/kr/'+k,v) for k,v in [('Killer_Instinct','살상 본능'),('Direstrike_I','극한타격 I'),('Direstrike_II','극한타격 II'),('Execute_III','처형 III')])+'</div>'
+    return panel('target','겁쟁이의 유물 이후 · 극한타격 시험',body,more('#next','패시브 계획'),'lowlife')
 
 
 def coward_plan():
@@ -236,17 +253,14 @@ def gem_plan():
 
 
 def upgrades():
-    body = note('크라칸 한 개 적용 완료. 저주가 없는 보스 위주라면 철 룬 두 개를 유지합니다.')
-    body += table([['갑옷 룬','갑옷 회피','전체 회피','보호막','받는 저주 효과'],
-                   ['완벽한 철 2','2,149','7,931 · 46%','1,308','50%'],
-                   ['철 1 + 크라칸 1','1,972','7,350 · 44%','1,272','0%']])
-    body += '<p id="defence">동혈수호자 50%와 크라칸의 수호의 룬 50%를 더한 결과입니다. 저주 자체는 걸릴 수 있습니다. PoB 저주 회피는 0%입니다. 비저주 피격 확률은 54%에서 56%로 오르며 혼의 춤 회복도 감소합니다. 룬 약 0.04딥. 상시 저항 부족은 따로 채워야 합니다.</p>'
+    body = note('동혈수호자 50% + 크라칸의 수호의 룬 50% 유지. 겁쟁이의 유물로 절망이 걸려도 카오스 저항이 내려가지 않는 것을 게임에서 확인했습니다.')
+    body += '<p id="defence">저주 자체는 걸립니다. 현재 갑옷 회피 1,972 · 전체 7,528 · 보호막 1,272. 철 룬을 추가하려고 크라칸을 빼면 저주 효과 감소가 50%로 줄어듭니다.</p>'
     body += '<div class="jumps">'+external('https://poe2db.tw/kr/Craiceanns_Rune_of_Warding','크라칸의 수호의 룬')+external('https://poe2db.tw/kr/The_Hollowkeeper','동혈수호자')+'</div>'
     return panel('gear','갑옷 룬 선택',body,more('#rift','활 비교'),'upgrade')
 
 
 def rift_plan():
-    body = note('이전 절망 해제 비교용 PoB 10세트 기준입니다. 최신 12딥 비교와 세트 번호가 다릅니다. 전도성 균열 1~492, 번개 화살통, 토파즈 반지 순으로 맞춥니다. 중량 탄약과 현재 패시브는 유지합니다.')
+    body = note('이전 절망 해제 비교용 PoB 스킬 4세트 기준입니다. 최신 12딥 비교와 세트 번호가 다릅니다. 전도성 균열 1~492, 번개 화살통, 토파즈 반지 순으로 맞춥니다. 중량 탄약과 현재 패시브는 유지합니다.')
     body += table([
         ['PoB 장비 세트','독 폭발 중독 DPS','현재 대비','조건'],
         ['01 · 부족장 활','22.13만','기준','공격 +2 · 최대 5중첩'],
@@ -269,10 +283,10 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="Chayula-91-96.txt">PoB 코드</a><a download href="Chayula-91-96.xml">PoB XML 다운로드</a></div>'
-    body += table([['레벨','공용 패시브','회피 · 보호막'],['91 · 현재','중독 가속 2점 완료 · 전직 아콘','7,931 · 1,308'],['92~93','회피 및 보호막 12% 두 점','8,511 · 1,439'],['94','기만의 가면','9,427 · 1,439'],['95~96','회피 및 보호막 → 일렁임','9,748 · 1,504']])
-    body += '<p>기존 성장 파일은 철 룬 2개를 기준으로 합니다. 최신 크라칸 세팅은 상단 12딥 비교 파일에 있습니다. 두 세트 각 24점과 주얼 3개를 유지합니다. 비교 파일에서는 절망을 꺼 두었습니다. 보스전은 Ⅱ 절망 → Ⅰ 가스 → 독 폭발로 중첩 → 종양 폭파 순으로 시험합니다. 아콘은 영광이 찼을 때 활 세트에서 사용하세요.</p>'
-    return panel('target','91~96레벨 패시브와 장비 10세트',body,more('index.html#ascendancy','전직'),'next')
+    body = '<div class="jumps"><a href="LowLife-91.txt">PoB 코드</a><a download href="LowLife-91.xml">PoB XML 다운로드</a></div>'
+    body += table([['레벨','공용 패시브','회피 · 보호막'],['91 · 현재','중독 가속 완료 · 아콘','7,528 · 1,272'],['92~93','회피 및 보호막 12% 두 점','8,078 · 1,399'],['94','기만의 가면','투구 보호막 활용'],['95~96','회피 및 보호막 → 일렁임','9,300 · 1,463']])
+    body += '<p>트리를 바꿀 때 레벨도 직접 맞춰 주세요. 보스전은 Ⅱ 절망 → Ⅰ 가스 → 독 폭발 중첩 → 종양 폭파 순서입니다. 영광이 차면 활 세트에서 아콘을 켭니다.</p>'
+    return panel('target','91~96레벨 패시브와 스킬 4세트',body,more('index.html#ascendancy','전직'),'next')
 
 
 def home():
@@ -280,8 +294,8 @@ def home():
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#gem-plan','젬 투자 순서'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>주력 20레벨 · 중량 탄약 · 회피 갑옷 완료. 현재 닌자 DOT 31.64만. 부족장 활로 겁쟁이의 유물 조합을 검토합니다. 20~30딥을 모으면 전도성 균열 맵핑 DOT 60만 견적을 다시 확인합니다.</p><div class="jumps"><a href="builds.html#coward">겁쟁이의 유물과 처형 III</a><a href="builds.html#budget">이전 12딥 견적과 PoB</a><a href="builds.html#rift">전도성 균열 vs 원죄</a><a href="builds.html#upgrade">크라칸 비교</a><a href="builds.html#gem-plan">아콘과 혈통 젬</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 10세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+                 more('builds.html#lowlife','극한타격 비교'), 'gems')
+    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>겁쟁이의 유물과 처형 III 세 곳 적용 · 닌자 독 폭발 DOT 48.29만. 다음은 극한타격 I을 시험하고 전도성 균열 자금을 모읍니다.</p><div class="jumps"><a href="builds.html#lowlife">극한타격과 최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -307,7 +321,7 @@ def estimator():
     msg = f'현재 상한 전 · 화염 / 냉기 / 번개 {before}%. ' + c['resistNote']
     return panel('compare', '장비 교체 후 저항 계산', note(msg) + calc + '''
     <details><summary>닌자와 실측값 차이</summary>
-    <p>현재 장비와 패시브, 지역 페널티로 계산하면 70 / 67 / 77%입니다. 1막 베이라의 냉기, 2막 가루칸의 자매들의 번개, 3막 검은턱의 화염이 각 10%p, 4막 타투가 각 5%p라면 위 추정치와 일치합니다.</p></details>''', anchor='estimate')
+    <p>현재 장비와 패시브, 지역 페널티로 계산하면 69 / 64 / 65%입니다. 1막 베이라의 냉기, 2막 가루칸의 자매들의 번개, 3막 검은턱의 화염이 각 10%p, 4막 타투가 각 5%p라면 위 추정치와 일치합니다.</p></details>''', anchor='estimate')
 
 
 def bow_craft():
@@ -363,7 +377,8 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = coward_plan() + budget_plan() + gem_plan() + progression() + upgrades() + rift_plan()
+    body = lowlife_plan() + progression() + upgrades()
+    body += '<details><summary>교체 전 기록 · 당시 장비 기준 견적과 젬, 전도성 균열과 원죄 비교</summary>' + coward_plan() + budget_plan() + gem_plan() + rift_plan() + '</details>'
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
     return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
