@@ -239,7 +239,7 @@
     </ConfigSet>
   </Config>
   <Import exportParty="false" useGeneratedItemText="true" />
-  <Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
+  <Items activeItemSet="6" showStatDifferences="true" weaponSet="1">
     <Item id="1">
 			Rarity: RARE
 Dragon Vessel
@@ -731,6 +731,220 @@ Has 2 Charm Slots
       <ModRange id="7" range="0.5" />
       <ModRange id="8" range="0.5" />
     </Item>
+    <Item id="106">Rarity: RARE
+Wrath Coil
+Topaz Ring
+Implicits: 1
++26% to Lightning Resistance
+Adds 2 to 46 Lightning Damage to Attacks
++112 to maximum Life
++24 to Strength
++26% to Cold Resistance
++54 to Evasion Rating
++34% to Fire Resistance
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
+    <Item id="107">Rarity: RARE
+Sky Knot
+Topaz Ring
+Implicits: 1
++24% to Lightning Resistance
+Adds 3 to 59 Lightning Damage to Attacks
++184 to Evasion Rating
++99 to maximum Mana
++30 to Strength
++35% to Fire Resistance
++26% to Cold Resistance
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
+    <Item id="108">Rarity: RARE
+Eagle Eye
+Topaz Ring
+Implicits: 1
++28% to Lightning Resistance
+Adds 8 to 17 Physical Damage to Attacks
+Adds 1 to 48 Lightning Damage to Attacks
++61 to maximum Life
++29 to Strength
++27% to Fire Resistance
++40% to Cold Resistance
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
+    <Item id="109">
+			Rarity: UNIQUE
+Voltaxic Rift
+Fanatic Bow
+Item Level: 80
+Quality: 20
+Sockets: S S
+Rune: Soul Core of Tacati
+Rune: Countess Seske's Rune of Archery
+LevelReq: 79
+Implicits: 3
+{enchant}{rune}Bonded: 20% increased Projectile Speed
+{enchant}{rune}Bow Attacks fire an additional Arrow
+{enchant}{rune}25% increased Magnitude of Poison you inflict
+Adds 1 to 498 Lightning Damage
+100% of Lightning Damage Converted to Chaos Damage
+12% increased Attack Speed
+Chaos Damage from Hits also Contributes to Shock Chance
+			<ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+      <ModRange id="8" range="0.5" />
+      <ModRange id="9" range="0.5" />
+    </Item>
+    <Item id="110">Rarity: RARE
+Wrath Coil
+Topaz Ring
+Implicits: 1
++26% to Lightning Resistance
+Adds 2 to 46 Lightning Damage to Attacks
++112 to maximum Life
++24 to Strength
++26% to Cold Resistance
++54 to Evasion Rating
++34% to Fire Resistance
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
+    <Item id="111">
+			Rarity: UNIQUE
+Voltaxic Rift
+Fanatic Bow
+Item Level: 80
+Quality: 20
+Sockets: S S
+Rune: Soul Core of Tacati
+Rune: Countess Seske's Rune of Archery
+LevelReq: 79
+Implicits: 3
+{enchant}{rune}Bonded: 20% increased Projectile Speed
+{enchant}{rune}Bow Attacks fire an additional Arrow
+{enchant}{rune}25% increased Magnitude of Poison you inflict
+Adds 1 to 498 Lightning Damage
+100% of Lightning Damage Converted to Chaos Damage
+12% increased Attack Speed
+Chaos Damage from Hits also Contributes to Shock Chance
+			<ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+      <ModRange id="8" range="0.5" />
+      <ModRange id="9" range="0.5" />
+    </Item>
+    <Item id="112">
+			Rarity: UNIQUE
+Voltaxic Rift
+Fanatic Bow
+Item Level: 80
+Quality: 20
+Sockets: S S
+Rune: Soul Core of Tacati
+Rune: Countess Seske's Rune of Archery
+LevelReq: 79
+Implicits: 3
+{enchant}{rune}Bonded: 20% increased Projectile Speed
+{enchant}{rune}Bow Attacks fire an additional Arrow
+{enchant}{rune}25% increased Magnitude of Poison you inflict
+Adds 1 to 498 Lightning Damage
+100% of Lightning Damage Converted to Chaos Damage
+12% increased Attack Speed
+Chaos Damage from Hits also Contributes to Shock Chance
+			<ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+      <ModRange id="8" range="0.5" />
+      <ModRange id="9" range="0.5" />
+    </Item>
+    <Item id="113">Rarity: RARE
+Sulphur Rod
+Toxic Quiver
+Implicits: 1
+20% increased Magnitude of Poison you inflict
+Adds 3 to 7 Fire Damage to Attacks
+Adds 2 to 58 Lightning Damage to Attacks
+32% increased Damage with Bow Skills
++1 to Level of all Projectile Skills
++33 to Dexterity
+18% increased Critical Damage Bonus for Attack Damage
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
+    <Item id="114">Rarity: RARE
+Maelstrom Fingers
+Utility Wraps
+Quality: 20
+Sockets: S
+Rune: Courtesan Mannan's Rune of Cruelty
+Implicits: 1
+{enchant}{rune}20% increased Magnitude of Damaging Ailments you inflict
+29% increased Evasion and Energy Shield
+Adds 1 to 59 Lightning Damage to Attacks
++99 to maximum Life
+13% increased Attack Speed
++26% to Lightning Resistance
+Leech 6.38% of Physical Attack Damage as Mana
+<ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+      <ModRange id="8" range="0.5" />
+      <ModRange id="9" range="0.5" />
+    </Item>
+    <Item id="115">Rarity: RARE
+Wrath Coil
+Topaz Ring
+Implicits: 1
++26% to Lightning Resistance
+Adds 2 to 46 Lightning Damage to Attacks
++112 to maximum Life
++24 to Strength
++26% to Cold Resistance
++54 to Evasion Rating
++34% to Fire Resistance
+<ModRange id="1" range="0.5" />
+      <ModRange id="2" range="0.5" />
+      <ModRange id="3" range="0.5" />
+      <ModRange id="4" range="0.5" />
+      <ModRange id="5" range="0.5" />
+      <ModRange id="6" range="0.5" />
+      <ModRange id="7" range="0.5" />
+    </Item>
     <ItemSet id="1" title="01 | Onslaught Knuckle - balanced" weaponSet="1">
       <Slot itemId="16" itemPbURL="" name="Weapon 1" />
       <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
@@ -911,8 +1125,224 @@ Has 2 Charm Slots
       <RuneSlot runeName="None" slotName="Gloves Rune #1" />
       <RuneSlot runeName="None" slotName="Boots Rune #1" />
     </ItemSet>
+    <ItemSet id="6" title="06 | Wrath Coil - recommended" weaponSet="1">
+      <Slot itemId="16" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="17" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="18" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="106" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
+    <ItemSet id="7" title="07 | Sky Knot - budget" weaponSet="1">
+      <Slot itemId="16" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="17" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="18" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="107" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
+    <ItemSet id="8" title="08 | Eagle Eye - dual flat" weaponSet="1">
+      <Slot itemId="16" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="17" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="18" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="108" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
+    <ItemSet id="9" title="09 | Wrath Coil + Rift 498" weaponSet="1">
+      <Slot itemId="109" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="17" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="18" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="110" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
+    <ItemSet id="10" title="10 | Onslaught Knuckle + Rift 498" weaponSet="1">
+      <Slot itemId="111" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="17" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="18" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="10" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
+    <ItemSet id="11" title="11 | Wrath Coil + Rift + quiver + gloves" weaponSet="1">
+      <Slot itemId="112" itemPbURL="" name="Weapon 1" />
+      <Slot itemId="4" itemPbURL="" name="Weapon 1 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+      <Slot itemId="113" itemPbURL="" name="Weapon 2" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+      <Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+      <Slot itemId="15" itemPbURL="" name="Helmet" />
+      <Slot itemId="6" itemPbURL="" name="Body Armour" />
+      <Slot itemId="114" itemPbURL="" name="Gloves" />
+      <Slot itemId="5" itemPbURL="" name="Boots" />
+      <Slot itemId="7" itemPbURL="" name="Amulet" />
+      <Slot itemId="115" itemPbURL="" name="Ring 1" />
+      <Slot itemId="19" itemPbURL="" name="Ring 2" />
+      <Slot itemId="0" itemPbURL="" name="Ring 3" />
+      <Slot itemId="14" itemPbURL="" name="Belt" />
+      <Slot active="true" itemId="9" itemPbURL="" name="Charm 1" />
+      <Slot active="true" itemId="13" itemPbURL="" name="Charm 2" />
+      <Slot active="true" itemId="8" itemPbURL="" name="Charm 3" />
+      <Slot active="true" itemId="12" itemPbURL="" name="Flask 1" />
+      <Slot active="true" itemId="11" itemPbURL="" name="Flask 2" />
+      <Slot itemId="0" itemPbURL="" name="Arm 1" />
+      <Slot itemId="0" itemPbURL="" name="Arm 2" />
+      <Slot itemId="0" itemPbURL="" name="Leg 1" />
+      <Slot itemId="0" itemPbURL="" name="Leg 2" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+      <Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+      <SocketIdURL itemPbURL="" name="Jewel 15438" nodeId="15438" />
+      <SocketIdURL itemPbURL="" name="Jewel 33989" nodeId="33989" />
+      <SocketIdURL itemPbURL="" name="Jewel 60735" nodeId="60735" />
+      <RuneSlot runeName="None" slotName="Helmet Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+      <RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+      <RuneSlot runeName="None" slotName="Gloves Rune #1" />
+      <RuneSlot runeName="None" slotName="Boots Rune #1" />
+    </ItemSet>
   </Items>
-  <Notes>91 | Current = items 05, skills 03, config 03. Belt = items 01-04, skills 01 or 02, config 01. Config 02 for enemy low life only. Low life forced for damage in PoB 0.26. Do not use calculated low-life EHP. No quest bonuses in ninja import.</Notes>
+  <Notes>91 | Current = items 05, skills 03, config 03. Belt = items 01-04, skills 01 or 02, config 01. Also use config 01 for sets 06 to 11. Config 02 for enemy low life only. Low life forced for damage in PoB 0.26. Do not use calculated low-life EHP. No quest bonuses in ninja import.</Notes>
   <Party ShowAdvanceTools="false" append="false" destination="All" />
   <Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="nil" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
     <SkillSet id="1" title="01 | Mapping - Execute III">
