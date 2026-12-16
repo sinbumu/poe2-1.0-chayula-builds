@@ -113,7 +113,7 @@ def market():
     from urllib.parse import quote
 
     def search(label, stats, **query):
-        filters = [{'id': 'explicit.stat_' + str(key), 'value': {'min': val}} for key, val in stats]
+        filters = [{'id': ('implicit.stat_' if key == 1416292992 else 'explicit.stat_') + str(key), 'value': {'min': val}} for key, val in stats]
         obj = {'query': {'status': {'option': 'securable'}, **query,
                          'stats': [{'type': 'and', 'filters': filters}]}, 'sort': {'price': 'asc'}}
         return label, 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(obj, separators=(',', ':')))
@@ -123,6 +123,11 @@ def market():
 
     bow = dict(name='전도성 균열', type='광신도 활')
     return [
+        search('겁쟁이의 유물 · 2칸+', [(4080418644,-15),(1416292992,2)], name='겁쟁이의 유물', type='사슬 허리띠', filters={'misc_filters':{'filters':{'corrupted':{'option':'false'}}}}),
+        search('처형 III', [], type='처형 III'),
+        search('토파즈 · 생명력', [(3372524247,25),(4220027924,22),(4080418644,16),(3299347043,85)], type='토파즈 반지'),
+        search('토파즈 · 물리', [(3372524247,25),(4220027924,22),(4080418644,16),(3032590688,8)], type='토파즈 반지'),
+        search('사파이어 · 물리', [(3372524247,25),(1671376347,21),(4080418644,16),(3032590688,7)], type='사파이어 반지'),
         search('전도성 균열 · 평균 245+', [(3336890334,245)], **bow),
         search('고속 활 · 초당 1.37+', [(3336890334,245)], **bow, filters={'equipment_filters':{'filters':{'aps':{'min':1.37}}}}),
         search('맹독성 화살통 · 번개 + 투사체', [(1202301673,1),(1754445556,28)], type='맹독성 화살통'),
@@ -134,10 +139,45 @@ def market():
 
 
 def shopping():
-    body = '<p>카카오 즉시 구입 · 12월 16일 오후. 활은 번개 1~498, 공속 12%, 전환 100% 비타락 4딥 기준. 평균 필터는 489도 포함하므로 최대치를 직접 확인하세요.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in market()) + '</div>'
-    body += '<p>유황 막대 2딥 · 혐오스러운 선회 1딥 · 마엘스트롬 손가락 1딥. 화살통 민첩과 장갑 마나 흡수는 결과에서 확인하세요. 매물은 수시로 바뀝니다.</p>'
-    return panel('gem','12딥 전환 후보',body,more('builds.html#budget','60만 검토'),'shop')
+    links = market()
+    body = '<p>부족장 활 유지 · 12월 16일 카카오 즉시 구입. 호신부 2칸과 힘 −15 이상을 선택합니다. 토파즈는 고정 번개 21% 이상, 사파이어는 고정 냉기 22% 이상을 확인하세요.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:5]) + '</div>'
+    body += '<p>맹공 관절 1딥 + 겁쟁이의 유물 18카 + 처형 III 1카. 반지를 먼저 장착하고 벨트와 젬을 교체합니다.</p>'
+    body += '<details><summary>20~30딥 도달 시 다시 볼 활과 장비</summary><div class="jumps">' + ''.join(external(url,label) for label,url in links[5:]) + '</div></details>'
+    return panel('gem','겁쟁이의 유물 거래소',body,more('builds.html#coward','비용과 DPS'),'shop')
+
+
+def coward_plan():
+    body = note('부족장 활을 유지하면서 시험할 만합니다. 1딥짜리 맹공 관절이 균형형입니다. 전도성 균열은 보유액이 20~30딥이 되면 당시 거래소에서 다시 견적을 냅니다.')
+    body += '<div class="jumps"><a href="Coward-91.txt">겁쟁이의 유물 PoB 코드</a><a download href="Coward-91.xml">XML 다운로드</a><a href="trade.html#shop">실매물 조건 검색</a></div>'
+    body += '<p>호신부 2칸, 힘 −15, 민첩 +20, 이동 속도 5%, 플라스크 회복 39%의 비타락 벨트를 18카에 확인했습니다. 처형 III는 1카, 보유 시 제외합니다. 아래 비용은 1딥 약 34.1카 기준입니다.</p>'
+    body += table([
+        ['장비 · 토파즈 자리 교체','총비용','생명력 / 마나','힘 / 민첩','화염·냉기·번개 추정','맵핑 중독 DPS'],
+        ['05 · 현재','보유','1,999 / 1,056','44 / 190','85 / 82 / 92','29.21만'],
+        ['벨트만 · 착용 보류','18카','1,872 / 948','29 / 210','50 / 53 / 92','힘 부족'],
+        ['01 · 맹공 관절','1딥 + 19카','1,929 / 1,005','59 / 200','85 / 91 / 81','37.39만 · +28%'],
+        ['02 · 황혼 띠','29카','1,833 / 1,034','55 / 200','91 / 80 / 83','38.83만 · +33%'],
+        ['03 · 해골 눈','29카','1,835 / 1,088','56 / 200','83 / 79 / 78','39.09만 · +34%'],
+        ['04 · 골렘 관절','2딥 + 19카','1,955 / 948','54 / 200','76 / 81 / 80','39.42만 · +35%']])
+    body += '<p>현재 게임 실측과 닌자의 이전 차이 +15%p를 원소별로 한 번 반영했습니다. 반지 교체 후 필요한 최소치는 화염 25%, 냉기 22%, 번개 21%, 힘 16입니다. 지능 129와 카오스 92% 상한 전 수치를 유지합니다. 기존 허리띠의 생명력 97, 마나 108, 기절 한계치 30%, 호신부 충전 소모 감소 13%를 잃습니다. 01의 기절 한계치는 약 2,599 → 1,929입니다.</p>'
+    body += table([
+        ['반지','거래소 식별 옵션'],
+        ['맹공 관절 · 1딥','토파즈 · 번개 27 · 화염 35 · 냉기 38 · 힘 30 · 생명력 88 · 회피 123 · 마나 6%'],
+        ['황혼 띠 · 10카','토파즈 · 번개 29 · 화염 41 · 냉기 27 · 힘 26 · 물리 10~17 · 마나 86'],
+        ['해골 눈 · 10카','사파이어 · 냉기 26 · 화염 33 · 번개 24 · 힘 27 · 물리 12~20 · 마나 140 · 정확도 332'],
+        ['골렘 관절 · 2딥','토파즈 · 번개 26 · 화염 26 · 냉기 28 · 힘 25 · 생명력 124 · 카오스 피해 39%']])
+    body += '<h3>처형 III는 어디에 넣나</h3><p>벨트의 낮은 생명력 판정은 실제 체력을 깎지 않습니다. 활 세트 살상 본능의 공격 피해 60% 증가와 처형 III의 명중 피해 30% 증폭이 켜집니다. 적도 생명력 35% 이하일 때 추가 증폭이 적용됩니다. 자가 절망에는 크라칸과 동혈수호자를 유지합니다. 저주 효과 감소와 낮은 생명력 판정은 별개입니다.</p>'
+    body += table([
+        ['맹공 관절 기준','PoB 중독 DPS','상황'],
+        ['벨트와 반지만','32.63만','기존 젬 유지 · +11.7%'],
+        ['01 · 격화되는 중독 → 처형 III','37.39만','맵핑 추천 · 5 → 4중첩, 갈래와 폭발 유지 · 마나 72 → 79'],
+        ['02 · 터져 나오는 역병 → 처형 III','42.42만','보스용 · 5중첩 유지 · 마나 66. 적 35% 이하 구간은 55.00만'],
+        ['04 · 고통 격화 II → 처형 III','34.26만','폭발과 5중첩을 유지하나 이득이 작습니다.']])
+    body += '<p>기존 종양의 아라칼리는 유지합니다. 맹공 관절 조합에서 중독 5중첩 고정 폭발부는 아라칼리 14.37만, 처형 대체 13.35만입니다. 실제 전투에서는 중첩을 확인하세요. 기존 장비에서 비용 없이 역병을 신중으로 바꾸면 35.05만이므로 보스만 비교하면 02의 추가 이득은 약 21%입니다.</p>'
+    body += '<p>PoB 0.26.0 · 절망과 위축 10, 최대 생명력 조건 해제, 적 35% 초과 기준. 닌자 31.64만과 로컬 29.21만은 다릅니다. 현재 비율을 적용하면 01 맵핑은 약 40.5만이며 교체 후 닌자 실측이 필요합니다. 절망을 끄면 현재 22.13만 → 01 맵핑 28.33만입니다.</p>'
+    body += '<p>PoB 선택 순서는 장비 / 스킬 / 설정입니다. 기본 01 / 01 / 01, 보스 01 / 02 / 01, 적 35% 이하 01 / 02 / 02, 현재 05 / 03 / 03입니다. 이 버전은 벨트의 낮은 생명력을 자동 인식하지 않아 설정에서 켰습니다. 이때 PoB가 체력도 35%로 제한하므로 생존 비교에는 최대 생명력을 사용하세요.</p>'
+    body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+slug,label) for slug,label in [('Cowards_Legacy','겁쟁이의 유물'),('Execute_III','처형 III'),('Killer_Instinct','살상 본능'),('Escalating_Poison','격화되는 중독')]) + '</div>'
+    return panel('target','부족장 활 · 겁쟁이의 유물과 처형 III',body,more('trade.html#shop','거래소'),'coward')
 
 
 def budget_plan():
@@ -232,7 +272,7 @@ def home():
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
                  more('builds.html#gem-plan','젬 투자 순서'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>주력 20레벨 · 중량 탄약 · 회피 갑옷 완료. 크라칸과 아라칼리 적용 완료. 닌자 DOT 31.64만 → 맵핑 60만 목표로 전환 대기 중입니다.</p><div class="jumps"><a href="builds.html#budget">12딥 실매물 비교와 PoB</a><a href="builds.html#rift">전도성 균열 vs 원죄</a><a href="builds.html#upgrade">크라칸 비교</a><a href="builds.html#gem-plan">아콘과 혈통 젬</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 10세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>주력 20레벨 · 중량 탄약 · 회피 갑옷 완료. 현재 닌자 DOT 31.64만. 부족장 활로 겁쟁이의 유물 조합을 검토합니다. 20~30딥을 모으면 전도성 균열 맵핑 DOT 60만 견적을 다시 확인합니다.</p><div class="jumps"><a href="builds.html#coward">겁쟁이의 유물과 처형 III</a><a href="builds.html#budget">이전 12딥 견적과 PoB</a><a href="builds.html#rift">전도성 균열 vs 원죄</a><a href="builds.html#upgrade">크라칸 비교</a><a href="builds.html#gem-plan">아콘과 혈통 젬</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 10세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -314,7 +354,7 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = budget_plan() + gem_plan() + progression() + upgrades() + rift_plan()
+    body = coward_plan() + budget_plan() + gem_plan() + progression() + upgrades() + rift_plan()
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
     return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
