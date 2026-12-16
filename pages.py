@@ -143,10 +143,23 @@ def market():
 
 def shopping():
     links = market()
-    body = '<p>진노의 나사선과 겁쟁이의 유물 장착 완료. 20~30딥을 모으면 아래 검색으로 활과 주변 장비를 다시 비교합니다. 목표는 갈래 유지 시 닌자 DOT 60만입니다.</p>'
+    body = '<p>진노의 나사선과 겁쟁이의 유물 장착 완료. 20~30딥을 모으면 아래 검색으로 활과 주변 장비를 다시 비교합니다. 기존 최소선은 60만, 권장 전환 구간은 갈래 유지 75~80만입니다.</p>'
     body += '<details><summary>구매 완료 · 반지와 허리띠 등</summary><div class="jumps">' + ''.join(external(url,label) for label,url in links[:8]) + '</div></details>'
     body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[8:]) + '</div>'
-    return panel('gem','다음 장비 · 전도성 균열',body,more('builds.html#lowlife','그 전에 시험할 젬'),'shop')
+    return panel('gem','다음 장비 · 전도성 균열',body,more('builds.html#million','장비별 DOT'),'shop')
+
+
+def million_plan():
+    body = note('12월 17일 · 극한타격 I 적용 후 닌자 48.29만 → 53.6만. 20~30딥을 모은 뒤 거래소를 다시 확인합니다. 아래 장비는 성능 계산용 예시입니다.')
+    body += '<div class="jumps"><a href="Rift-91.txt">전환 PoB 코드</a><a download href="Rift-91.xml">장비 5세트 XML</a></div>'
+    body += table([['장비 세트 · 누적 교체','로컬 독 DOT','닌자 기준','최대 중독'],['01 · 현재 부족장 활','49.46만','53.6만 실측','5'],['02 · 전도성 균열','61.65만','66.8만 예상','4'],['03 · 번개 화살통','69.17만','75.0만 예상','4'],['04 · 번개 장갑','71.79만','77.8만 예상','4'],['05 · 번개 루비 반지','75.88만','82.2만 예상','4']])
+    body += '<p>02는 번개 1~498 · 전환 100% · 공속 12% · 추가 화살과 중독 강도 25% 포함. 03은 번개 2~58 · 활 피해 32% · 투사체 +1 · 민첩 33 · 중독 강도 20%. 04는 물리 추가, 05는 마나 31을 각각 번개 2~50으로 대체한 가정입니다. 명중과 마나 흡수, 루비 반지 지능 31과 저항을 확인하세요.</p>'
+    body += '<p>전날 닌자 원본에 오늘 확인한 전령 연결을 반영했습니다. PoB 0.26.0 · 절망 · 위축 10 · 적 생명력 35% 초과. 닌자 환산은 현재 표시값에 로컬 비율을 곱한 근사치입니다. 활 변경 후에는 오차가 커질 수 있습니다.</p>'
+    body += '<h3>보스가 빨리 쓰러지는 이유</h3><p>극한타격 전후 모두 초당 1.93회, 최대 5중독입니다. 독 폭발만 계속 맞히면 첫 적용부터 다섯 번째까지 약 2.1초입니다. PoB 독 DOT는 중첩을 반영하므로 다시 5배 하지 않습니다. 적 생명력 35% 이하에서 처형 III까지 반영하면 로컬 49.46만 → 64.14만입니다. 이 효과는 교체 전에도 있었습니다.</p>'
+    body += '<h3>100만 실험 · 격노 유지가 관건</h3><p>90레벨 이상 전도성 균열 독활 차율라 475명 중 DOT 100만대로 표시된 6명을 골라 확인했습니다. 5명이 갈래, 5명이 타카티의 진노와 영원한 격노를 채용했습니다. 전체 사용률은 아닙니다.</p>'
+    body += '<p>05에서 고통 격화 II를 타카티의 진노로 바꾸고 영원한 격노 14를 사용했습니다. 민첩 노드 9개를 힘으로 바꿔 힘 103 · 민첩 168을 맞추고 독성 운반자, 혼의 춤, 바람의 무희, 극한타격 I을 뺐습니다. 격노 0 / 15 / 30일 때 환산 62.5 / 80.7 / 99.9만입니다. 격노 30에서 고통 격화 II를 유지해도 97.2만입니다. 우선 03~05의 방어와 맵핑을 유지하세요.</p>'
+    body += '<div class="jumps"><a href="Rage-91.txt">격노 30 실험 코드</a><a download href="Rage-91.xml">실험 XML</a>'+external('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&min-level=90&items=Voltaxic+Rift&sort=dps','닌자 비교군')+external('https://poe2db.tw/kr/Tacatis_Ire','타카티의 진노')+external('https://poe2db.tw/kr/Eternal_Rage','영원한 격노')+'</div>'
+    return panel('target','전도성 균열 · 75만 전환과 100만 실험',body,more('trade.html#shop','장비 검색'),'million')
 
 
 def lowlife_plan():
@@ -294,8 +307,8 @@ def home():
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#lowlife','극한타격 비교'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>겁쟁이의 유물과 처형 III 세 곳 적용 · 닌자 독 폭발 DOT 48.29만. 다음은 극한타격 I을 시험하고 전도성 균열 자금을 모읍니다.</p><div class="jumps"><a href="builds.html#lowlife">극한타격과 최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+                 more('builds.html#million','보스전과 격노 비교'), 'gems')
+    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>극한타격 I 적용 · 닌자 독 폭발 DOT 53.6만. 전도성 균열과 화살통부터 비교하고 장기적으로 100만을 노립니다.</p><div class="jumps"><a href="builds.html#million">전도성 균열과 최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -377,7 +390,8 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = lowlife_plan() + progression() + upgrades()
+    body = million_plan() + progression() + upgrades()
+    body += '<details><summary>12월 16일 · 극한타격 적용 전 비교</summary>' + lowlife_plan() + '</details>'
     body += '<details><summary>교체 전 기록 · 당시 장비 기준 견적과 젬, 전도성 균열과 원죄 비교</summary>' + coward_plan() + budget_plan() + gem_plan() + rift_plan() + '</details>'
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
