@@ -113,7 +113,7 @@ def market():
     from urllib.parse import quote
 
     def search(label, stats, **query):
-        filters = [{'id': ('implicit.stat_' if key == 1416292992 else 'explicit.stat_') + str(key), 'value': {'min': val}} for key, val in stats]
+        filters = [{'id': ('implicit.stat_' if key in (1416292992, 2487305362) else 'explicit.stat_') + str(key), 'value': {'min': val}} for key, val in stats]
         obj = {'query': {'status': {'option': 'securable'}, **query,
                          'stats': [{'type': 'and', 'filters': filters}]}, 'sort': {'price': 'asc'}}
         return label, 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(obj, separators=(',', ':')))
@@ -123,6 +123,13 @@ def market():
 
     bow = dict(name='전도성 균열', type='광신도 활')
     return [
+        search('① 혼백 창급 · 12딥', [(1202301673,1),(1754445556,23),(1241625305,35),(3261801346,33),(2487305362,18)], type='맹독성 화살통'),
+        search('② 전도성 균열 · 4딥', [(3336890334,245),(2109189637,100)], **bow, filters={'equipment_filters':{'filters':{'aps':{'min':1.37}}},'misc_filters':{'filters':{'corrupted':{'option':'false'}}}}),
+        search('③ 특수 싸개급 · 5카', [(1754445556,25),(3299347043,90),(1671376347,26),(681332047,10),(707457662,5)], filters=rare('armour.gloves')),
+        search('④ 루비 반지 · 23카', [(1754445556,22),(3299347043,75),(4220027924,29),(3372524247,29),(328541901,31)], type='루비 반지'),
+        search('맹독성 · 조건 완화', [(1202301673,1),(1754445556,23),(1241625305,25)], type='맹독성 화살통'),
+        search('장갑 · 조건 완화', [(1754445556,25),(3299347043,90),(1671376347,25),(681332047,10)], filters=rare('armour.gloves')),
+        search('루비 · 조건 완화', [(1754445556,22),(3299347043,65),(4220027924,29),(3372524247,25),(328541901,18)], type='루비 반지'),
         search('겁쟁이의 유물 · 2칸+', [(4080418644,-15),(1416292992,2)], name='겁쟁이의 유물', type='사슬 허리띠', filters={'misc_filters':{'filters':{'corrupted':{'option':'false'}}}}),
         search('처형 III', [], type='처형 III'),
         search('진노의 나사선급 · 번개와 생명력', [(3372524247,30),(4220027924,25),(4080418644,20),(1754445556,24),(3299347043,105)], type='토파즈 반지'),
@@ -143,14 +150,40 @@ def market():
 
 def shopping():
     links = market()
-    body = '<p>진노의 나사선과 겁쟁이의 유물 장착 완료. 20~30딥을 모으면 아래 검색으로 활과 주변 장비를 다시 비교합니다. 기존 최소선은 60만, 권장 전환 구간은 갈래 유지 75~80만입니다.</p>'
-    body += '<details><summary>구매 완료 · 반지와 허리띠 등</summary><div class="jumps">' + ''.join(external(url,label) for label,url in links[:8]) + '</div></details>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[8:]) + '</div>'
-    return panel('gem','다음 장비 · 전도성 균열',body,more('builds.html#million','장비별 DOT'),'shop')
+    body = '<p>12월 18일 견적 · 구매 전. 화살통을 먼저 확보하고 활과 함께 교체합니다. 아래 가격은 당시 매물이며 검색은 낮은 가격순입니다.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:4]) + '</div>'
+    body += '<p>장비 16딥 + 28카 · 홈과 룬 약 0.6딥 · 합계 약 17.8딥. 1딥 ≈ 23카 기준이며 퀄리티 재료와 골드는 별도입니다.</p>'
+    body += '<div class="jumps"><a href="#buy18">구매 전 점검</a><a href="#runes18">룬 3종</a><a href="Rift-18d.txt">18딥 PoB</a></div>'
+    for label, group in [('매물이 없을 때 · 필수 옵션 직접 확인',links[4:7]), ('이전 구매와 다른 활 비교',links[7:])]:
+        body += f'<details><summary>{label}</summary><div class="jumps">' + ''.join(external(url,title) for title,url in group) + '</div></details>'
+    return panel('gem','18딥 구매 순서',body,anchor='shop',style='shopping')
+
+
+def mapping_plan():
+    body = note('12딥 화살통을 포함한 맵핑 세팅입니다. 패시브와 스킬 연결은 현재 그대로 유지합니다. 격노용 힘 전환은 나중에 진행하세요.')
+    body += table([['부위 · 당시 매물','구매 기준','결제 전 확인'],
+        ['① 맹독성 화살통 · 혼백 창','민첩 +33 · 모든 투사체 +1 · 번개 1~46 · 활 피해 37% · 고정 중독 강도 18%','민첩 26짜리 7딥 매물은 격노 전환 후 민첩 159로 요구치 163에 4 부족합니다. 관통이 붙은 대체품은 갈래 발동도 확인하세요.'],
+        ['② 광신도 활 · 전도성 균열','번개 1~497 · 카오스 전환 100% · 공속 14% · 초당 1.37회','번개 검색은 평균 245 이상입니다. 비타락, 레벨 79, 민첩 163, 홈 2개를 확보할 수 있는지 확인합니다. 부족장 활의 공격 +2와 중독 +1은 사라집니다.'],
+        ['③ 장갑 · 마엘스트롬 손가락','번개 1~59 · 공속 13% · 생명력 99 · 번개 저항 26% · 물리 공격 마나 흡수 6.38%','희귀 장갑 전체에서 검색합니다. 홈 1개를 확보하고 요구 능력치를 확인하세요. 처치 시 마나 회복은 단일 보스전 흡수를 대신할 수 없습니다.'],
+        ['④ 루비 반지 · 으스스한 선회','번개 1~43 · 지능 31 · 생명력 80 · 마나 71 · 화염 25+29% · 냉기 39%','토파즈 반지는 유지합니다. 루비의 고정과 추가 화염 저항 합계 54% 이상을 권장합니다. 냉기 29%는 여유가 없는 하한입니다.']])
+    body += '<p>구매 버튼은 가격 상한을 두지 않았습니다. 완화 검색에서는 민첩·지능·흡수가 빠진 매물도 나오므로 위 기준을 다시 대조하세요.</p>'
+    body += '<h3 id="runes18">활 2홈 · 장갑 1홈</h3>'
+    body += '<p>비타락 활은 퀄리티 20%로 맞추고 부족한 홈만 장인의 오브로 추가합니다. 기존 장비에서 룬을 회수할 수 없으니 새 장비에 같은 룬이 있는지 먼저 보세요.</p>'
+    for slot, slug, name, effect in [
+        ('활 ①','Countess_Seskes_Rune_of_Archery','세스케 백작 부인의 궁술의 룬','화살 1개 추가 발사 · 약 0.19딥'),
+        ('활 ②','Soul_Core_of_Tacati','타카티의 영혼 핵','중독 강도 25% 증가 · 약 0.34딥'),
+        ('장갑','Courtesan_Mannans_Rune_of_Cruelty','매춘부 마난의 잔혹의 룬','피해 상태 이상 강도 20% 증가 · 약 0.05딥')]:
+        body += f'<p><b>{slot}</b> · {external("https://poe2db.tw/kr/"+slug,name)} · {effect}</p>'
+    body += '<p>화폐 거래소에서는 위 한글 이름으로 검색하세요. 장화의 타카티 영혼 핵은 카오스 저항용으로 남기고 갑옷의 크라칸과 철 룬, 투구의 범위의 룬도 유지합니다.</p>'
+    body += '<h3>교체 직후 확인</h3><p>힘 58 · 민첩 213 · 지능 129, 생명력 1,874 · 보호막 1,260 예상. 상한 전 화염 79 / 냉기 85 / 번개 76 / 카오스 92%는 이전 액트 보정을 적용한 추정입니다. 번개 여유는 1%p입니다. 두 무기 세트에서 저항과 젬을 점검하고 보스 연사 시 마나 흡수를 시험한 뒤 기존 장비를 정리하세요.</p>'
+    body += '<p>독 폭발 화살은 25 → 23레벨, 최대 중독은 5 → 4개입니다. 갈래·극한타격 I·독성 운반자·바람의 무희·혼의 춤 유지. 절망과 위축 10, 적 생명력 35% 초과 기준 PoB 74.6만, 닌자 환산 80.8만입니다. 교체 전 닌자 53.6만에 PoB 변화율을 곱한 예상치입니다.</p>'
+    body += '<details><summary>나중에 격노로 전환할 때</summary><p>민첩 노드 9개를 힘으로 바꾸면 힘 103 · 민첩 168이 됩니다. 영원한 격노 14와 독 폭발 21레벨 5홈은 이번 견적에서 제외했습니다. 최대 격노에서만 약 100.5만이며 방어 버프를 빼는 비용이 있어 별도 검토합니다.</p></details>'
+    body += '<div class="jumps"><a href="Rift-18d.txt">18딥 PoB 코드</a><a download href="Rift-18d.xml">XML 다운로드</a></div>'
+    return panel('bow','전도성 균열 · 구매 전 점검',body,more('trade.html#shop','거래소 검색'),'buy18')
 
 
 def million_plan():
-    body = note('12월 17일 · 극한타격 I 적용 후 닌자 48.29만 → 53.6만. 20~30딥을 모은 뒤 거래소를 다시 확인합니다. 아래 장비는 성능 계산용 예시입니다.')
+    body = note('12월 17일 계산 기록입니다. 최신 구매안은 18딥 PoB를 사용하세요.')
     body += '<div class="jumps"><a href="Rift-91.txt">전환 PoB 코드</a><a download href="Rift-91.xml">장비 5세트 XML</a></div>'
     body += table([['장비 세트 · 누적 교체','로컬 독 DOT','닌자 기준','최대 중독'],['01 · 현재 부족장 활','49.46만','53.6만 실측','5'],['02 · 전도성 균열','61.65만','66.8만 예상','4'],['03 · 번개 화살통','69.17만','75.0만 예상','4'],['04 · 번개 장갑','71.79만','77.8만 예상','4'],['05 · 번개 루비 반지','75.88만','82.2만 예상','4']])
     body += '<p>02는 번개 1~498 · 전환 100% · 공속 12% · 추가 화살과 중독 강도 25% 포함. 03은 번개 2~58 · 활 피해 32% · 투사체 +1 · 민첩 33 · 중독 강도 20%. 04는 물리 추가, 05는 마나 31을 각각 번개 2~50으로 대체한 가정입니다. 명중과 마나 흡수, 루비 반지 지능 31과 저항을 확인하세요.</p>'
@@ -308,7 +341,7 @@ def home():
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
                  more('builds.html#million','보스전과 격노 비교'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>극한타격 I 적용 · 닌자 독 폭발 DOT 53.6만. 전도성 균열과 화살통부터 비교하고 장기적으로 100만을 노립니다.</p><div class="jumps"><a href="builds.html#million">전도성 균열과 최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>극한타격 I 적용 · 닌자 독 폭발 DOT 53.6만. 구매 예정 · 전도성 균열과 12딥 화살통으로 약 80.8만을 목표로 합니다.</p><div class="jumps"><a href="#shop">18딥 거래 검색</a><a href="#runes18">룬 세팅</a><a href="Rift-18d.txt">최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -374,7 +407,7 @@ def bow_craft():
 
 def trade():
     active = c['priorities']
-    body = shopping() + estimator()
+    body = shopping() + mapping_plan() + estimator()
     body += '<details id="archive"><summary>구매 완료 · 보류 항목과 활 제작 기록</summary><p>구매 당시 조건입니다. 현재 능력치와 저항에 맞춰 다시 계산하세요.</p>'
     body += ''.join(trade_panel(g) for g in s.trades if g['id'] not in active)
     body += bow_craft() + '</details>'
@@ -390,7 +423,8 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = million_plan() + progression() + upgrades()
+    body = mapping_plan() + progression() + upgrades()
+    body += '<details><summary>12월 17일 · 이전 장비 가정과 격노 실험</summary>' + million_plan() + '</details>'
     body += '<details><summary>12월 16일 · 극한타격 적용 전 비교</summary>' + lowlife_plan() + '</details>'
     body += '<details><summary>교체 전 기록 · 당시 장비 기준 견적과 젬, 전도성 균열과 원죄 비교</summary>' + coward_plan() + budget_plan() + gem_plan() + rift_plan() + '</details>'
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
