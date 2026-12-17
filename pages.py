@@ -103,7 +103,7 @@ def vitals():
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
-        {bars}<p>상한 전 84 / 79 / 80 / 92% · 액트 보정 포함 추정</p>
+        {bars}<p>상한 전 {' / '.join(map(str, c['uncapped']))}% · 번개 여유 1%p</p>
         {more('trade.html#estimate','장비 저항 계산기')}'''
     return panel('chart', '아콘 · 회피 갑옷 · 닌자 기준', body, more('history.html#delta', '이전 수치 비교'))
 
@@ -123,6 +123,9 @@ def market():
 
     bow = dict(name='전도성 균열', type='광신도 활')
     return [
+        search('에메랄드 · 가속 6%와 중독', [(538241406,6),('2487305362',10)], type='에메랄드'),
+        search('독 폭발 화살 · 21/20 · 5홈', [], type='독 폭발 화살', filters={'misc_filters':{'filters':{'gem_level':{'min':21},'quality':{'min':20},'gem_sockets':{'min':5}}}}),
+        search('격노 후보 · 태양의 목걸이', [(1202301673,2),(3299347043,100)], type='태양의 목걸이'),
         search('① 혼백 창급 · 12딥', [(1202301673,1),(1754445556,23),(1241625305,35),(3261801346,33),(2487305362,18)], type='맹독성 화살통'),
         search('② 전도성 균열 · 4딥', [(3336890334,245),(2109189637,100)], **bow, filters={'equipment_filters':{'filters':{'aps':{'min':1.37}}},'misc_filters':{'filters':{'corrupted':{'option':'false'}}}}),
         search('③ 특수 싸개급 · 5카', [(1754445556,25),(3299347043,90),(1671376347,26),(681332047,10),(707457662,5)], filters=rare('armour.gloves')),
@@ -150,36 +153,22 @@ def market():
 
 def shopping():
     links = market()
-    body = '<p>12월 18일 견적 · 구매 전. 화살통을 먼저 확보하고 활과 함께 교체합니다. 아래 가격은 당시 매물이며 검색은 낮은 가격순입니다.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:4]) + '</div>'
-    body += '<p>장비 16딥 + 28카 · 홈과 룬 약 0.6딥 · 합계 약 17.8딥. 1딥 ≈ 23카 기준이며 퀄리티 재료와 골드는 별도입니다.</p>'
-    body += '<div class="jumps"><a href="#buy18">구매 전 점검</a><a href="#runes18">룬 3종</a><a href="Rift-18d.txt">18딥 PoB</a></div>'
-    for label, group in [('매물이 없을 때 · 필수 옵션 직접 확인',links[4:7]), ('이전 구매와 다른 활 비교',links[7:])]:
-        body += f'<details><summary>{label}</summary><div class="jumps">' + ''.join(external(url,title) for title,url in group) + '</div></details>'
-    return panel('gem','18딥 구매 순서',body,anchor='shop',style='shopping')
+    body = '<p>먼저 Dragon Vessel을 바꿀 주얼과 21레벨 젬을 비교하세요. 아래는 후보 검색이며 현재 매물과 가격은 확인하지 않았습니다.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:3]) + '</div>'
+    body += '<p>주얼은 공속과 치명타 시 상태 이상 강도까지 확인하세요. 목걸이는 정신력 7 이상, 모든 능력치 22, 회피 40%까지 직접 대조하세요.</p>'
+    body += '<details><summary>전환 완료 · 12월 18일 당시 견적과 이전 검색</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[3:]) + '</div></details>'
+    return panel('gem','다음 장비 검색',body,anchor='shop',style='shopping')
 
 
 def mapping_plan():
-    body = note('12딥 화살통을 포함한 맵핑 세팅입니다. 패시브와 스킬 연결은 현재 그대로 유지합니다. 격노용 힘 전환은 나중에 진행하세요.')
-    body += table([['부위 · 당시 매물','구매 기준','결제 전 확인'],
-        ['① 맹독성 화살통 · 혼백 창','민첩 +33 · 모든 투사체 +1 · 번개 1~46 · 활 피해 37% · 고정 중독 강도 18%','민첩 26짜리 7딥 매물은 격노 전환 후 민첩 159로 요구치 163에 4 부족합니다. 관통이 붙은 대체품은 갈래 발동도 확인하세요.'],
-        ['② 광신도 활 · 전도성 균열','번개 1~497 · 카오스 전환 100% · 공속 14% · 초당 1.37회','번개 검색은 평균 245 이상입니다. 비타락, 레벨 79, 민첩 163, 홈 2개를 확보할 수 있는지 확인합니다. 부족장 활의 공격 +2와 중독 +1은 사라집니다.'],
-        ['③ 장갑 · 마엘스트롬 손가락','번개 1~59 · 공속 13% · 생명력 99 · 번개 저항 26% · 물리 공격 마나 흡수 6.38%','희귀 장갑 전체에서 검색합니다. 홈 1개를 확보하고 요구 능력치를 확인하세요. 처치 시 마나 회복은 단일 보스전 흡수를 대신할 수 없습니다.'],
-        ['④ 루비 반지 · 으스스한 선회','번개 1~43 · 지능 31 · 생명력 80 · 마나 71 · 화염 25+29% · 냉기 39%','토파즈 반지는 유지합니다. 루비의 고정과 추가 화염 저항 합계 54% 이상을 권장합니다. 냉기 29%는 여유가 없는 하한입니다.']])
-    body += '<p>구매 버튼은 가격 상한을 두지 않았습니다. 완화 검색에서는 민첩·지능·흡수가 빠진 매물도 나오므로 위 기준을 다시 대조하세요.</p>'
-    body += '<h3 id="runes18">활 2홈 · 장갑 1홈</h3>'
-    body += '<p>비타락 활은 퀄리티 20%로 맞추고 부족한 홈만 장인의 오브로 추가합니다. 기존 장비에서 룬을 회수할 수 없으니 새 장비에 같은 룬이 있는지 먼저 보세요.</p>'
-    for slot, slug, name, effect in [
-        ('활 ①','Countess_Seskes_Rune_of_Archery','세스케 백작 부인의 궁술의 룬','화살 1개 추가 발사 · 약 0.19딥'),
-        ('활 ②','Soul_Core_of_Tacati','타카티의 영혼 핵','중독 강도 25% 증가 · 약 0.34딥'),
-        ('장갑','Courtesan_Mannans_Rune_of_Cruelty','매춘부 마난의 잔혹의 룬','피해 상태 이상 강도 20% 증가 · 약 0.05딥')]:
-        body += f'<p><b>{slot}</b> · {external("https://poe2db.tw/kr/"+slug,name)} · {effect}</p>'
-    body += '<p>화폐 거래소에서는 위 한글 이름으로 검색하세요. 장화의 타카티 영혼 핵은 카오스 저항용으로 남기고 갑옷의 크라칸과 철 룬, 투구의 범위의 룬도 유지합니다.</p>'
-    body += '<h3>교체 직후 확인</h3><p>힘 58 · 민첩 213 · 지능 129, 생명력 1,874 · 보호막 1,260 예상. 상한 전 화염 79 / 냉기 85 / 번개 76 / 카오스 92%는 이전 액트 보정을 적용한 추정입니다. 번개 여유는 1%p입니다. 두 무기 세트에서 저항과 젬을 점검하고 보스 연사 시 마나 흡수를 시험한 뒤 기존 장비를 정리하세요.</p>'
-    body += '<p>독 폭발 화살은 25 → 23레벨, 최대 중독은 5 → 4개입니다. 갈래·극한타격 I·독성 운반자·바람의 무희·혼의 춤 유지. 절망과 위축 10, 적 생명력 35% 초과 기준 PoB 74.6만, 닌자 환산 80.8만입니다. 교체 전 닌자 53.6만에 PoB 변화율을 곱한 예상치입니다.</p>'
-    body += '<details><summary>나중에 격노로 전환할 때</summary><p>민첩 노드 9개를 힘으로 바꾸면 힘 103 · 민첩 168이 됩니다. 영원한 격노 14와 독 폭발 21레벨 5홈은 이번 견적에서 제외했습니다. 최대 격노에서만 약 100.5만이며 방어 버프를 빼는 비용이 있어 별도 검토합니다.</p></details>'
-    body += '<div class="jumps"><a href="Rift-18d.txt">18딥 PoB 코드</a><a download href="Rift-18d.xml">XML 다운로드</a></div>'
-    return panel('bow','전도성 균열 · 구매 전 점검',body,more('trade.html#shop','거래소 검색'),'buy18')
+    body = note('93레벨 닌자 DOT 79.27만. 이전 53.6만에서 약 48% 올랐습니다. 아래 예상치는 로컬 PoB 73.17만 대비 변화율을 닌자에 적용한 값입니다. 보스 전체 DPS와는 다릅니다.')
+    body += '<p>시즌 강화 후 혼백 창에 관통 초과 확률 24%가 분열 옵션으로 표시됩니다. 이 줄만 제외해도 단일 대상 PoB 값은 같습니다. 이전 견적에 넣었던 공격 치명타 피해 보너스 13%가 현재 없어 예상 80.8만과 약 2% 차이가 납니다. 민첩 33과 갈래는 유지하세요.</p>'
+    body += table([['비교 조건','DOT 환산','판단 기준'],
+        ['주얼만 교체','82.63만 · +4.2%','Dragon Vessel → 보유한 Spirit Star와 동급. 가속 6% · 중독 10% · 공속 2% · 치명타 시 강도 13%. 플라스크 생명력 회복 12% 감소'],
+        ['독 폭발 21/20 · 5홈만','83.26만 · +5.0%','소모 마나 58 → 62. 보스 연사 시 마나가 안정적이면 진행'],
+        ['주얼과 젬 모두','86.79만 · +9.5%','맵핑 추천. 바람의 무희 · 혼의 춤 · 독성 운반자 · 극한타격 I 유지']])
+    body += '<p id="runes18">현재 룬 유지 · 활은 세스케 궁술과 타카티, 장갑은 마난, 갑옷은 철과 크라칸. 번개 저항 여유 1%p, 힘과 지능 여유 각각 3입니다.</p>'
+    return panel('bow','전도성 균열 · 다음 투자',body,more('builds.html#rage96','격노 비교'),'buy18')
 
 
 def million_plan():
@@ -279,7 +268,7 @@ def budget_plan():
 
 
 def next_points():
-    return panel('star','균열 완료 · 아콘 장착', '<p>91레벨 114점 · 주얼 3개. 중독 가속 두 점과 능력치 경로를 마쳤습니다. 92~94레벨에는 기만의 가면을 찍어 투구 보호막 260을 회피에도 활용합니다.</p>',more('builds.html#next','PoB와 성장 순서'),'ascendancy')
+    return panel('star','다음 1점 · 기만의 가면', '<p>93레벨 116점 · 94에 기만의 가면, 95~96에 회피 및 보호막 → 일렁임. 회피 8,778 → 10,079를 목표로 합니다.</p>',more('builds.html#next','PoB와 성장 순서'),'ascendancy')
 
 
 def gem_plan():
@@ -300,7 +289,7 @@ def gem_plan():
 
 def upgrades():
     body = note('동혈수호자 50% + 크라칸의 수호의 룬 50% 유지. 겁쟁이의 유물로 절망이 걸려도 카오스 저항이 내려가지 않는 것을 게임에서 확인했습니다.')
-    body += '<p id="defence">저주 자체는 걸립니다. 현재 갑옷 회피 1,972 · 전체 7,528 · 보호막 1,272. 철 룬을 추가하려고 크라칸을 빼면 저주 효과 감소가 50%로 줄어듭니다.</p>'
+    body += '<p id="defence">저주 자체는 걸립니다. 현재 갑옷 회피 1,972 · 전체 8,778 · 보호막 1,561. 철 룬을 추가하려고 크라칸을 빼면 저주 효과 감소가 50%로 줄어듭니다.</p>'
     body += '<div class="jumps">'+external('https://poe2db.tw/kr/Craiceanns_Rune_of_Warding','크라칸의 수호의 룬')+external('https://poe2db.tw/kr/The_Hollowkeeper','동혈수호자')+'</div>'
     return panel('gear','갑옷 룬 선택',body,more('#rift','활 비교'),'upgrade')
 
@@ -329,10 +318,20 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="LowLife-91.txt">PoB 코드</a><a download href="LowLife-91.xml">PoB XML 다운로드</a></div>'
-    body += table([['레벨','공용 패시브','회피 · 보호막'],['91 · 현재','중독 가속 완료 · 아콘','7,528 · 1,272'],['92~93','회피 및 보호막 12% 두 점','8,078 · 1,399'],['94','기만의 가면','투구 보호막 활용'],['95~96','회피 및 보호막 → 일렁임','9,300 · 1,463']])
-    body += '<p>트리를 바꿀 때 레벨도 직접 맞춰 주세요. 보스전은 Ⅱ 절망 → Ⅰ 가스 → 독 폭발 중첩 → 종양 폭파 순서입니다. 영광이 차면 활 세트에서 아콘을 켭니다.</p>'
-    return panel('target','91~96레벨 패시브와 스킬 4세트',body,more('index.html#ascendancy','전직'),'next')
+    body = '<div class="jumps"><a href="Rift-93.txt">현재 PoB 코드</a><a download href="Rift-93.xml">현재 XML</a><a href="Mapping-96.txt">96 맵핑 코드</a><a download href="Mapping-96.xml">맵핑 XML</a></div>'
+    body += table([['레벨','공용 패시브','회피 · 보호막'],['93 · 현재','주얼 3개','8,778 (48%) · 1,561'],['94','기만의 가면 · 투구 보호막 260 활용','9,772 (51%) · 1,561'],['95~96','회피 및 보호막 → 일렁임','10,079 (52%) · 1,625']])
+    body += '<p>현재 PoB에서 트리와 레벨을 함께 변경하세요. 혼의 춤은 장막을 잃은 뒤 4초 동안 보호막 재생이 초당 약 176 → 202로 오릅니다. 퀄리티 20%는 정신력 여유를 8 → 13으로 늘립니다.</p>'
+    body += '<p>피격이 잦으면 투구 범위의 룬을 스타콘자의 머리의 유산으로 바꾸는 안도 있습니다. 93레벨 회피 11,076 (54%) 대신 DOT 약 76.2만으로 3.9% 감소합니다. 큰 한 방에는 생명력과 보호막 총량을 우선하세요.</p>'
+    body += '<div class="jumps">' + external('https://poe2db.tw/kr/Subterfuge_Mask','기만의 가면') + external('https://poe2db.tw/kr/Ghost_Dance','혼의 춤') + '</div>'
+    result = panel('target','93~96레벨 · 생존과 맵핑',body,more('index.html#ascendancy','전직'),'next')
+    body = note('96 맵핑안에서 출발한 가상 장비 실험입니다. 최대치에 가까운 격노를 유지해야 100만을 넘기므로 일반 파밍은 맵핑안을 권장합니다.')
+    body += table([['격노','로컬 PoB','닌자 환산'],['0','72.77만','78.83만'],['15','83.69만','90.66만'],['30','94.60만','102.48만']])
+    body += '<p>① 태양의 목걸이로 정신력 +10 · 투사체 +2 · 모든 능력치 +22 · 생명력 100 · 회피 40% · 중량 탄약을 가정했습니다. 기존 목걸이는 정신력이 7 부족합니다.</p>'
+    body += '<p>② 공용 민첩 노드 9개를 힘으로 교체합니다. 힘 103 · 민첩 168 · 지능 129. 힘 여유가 없으니 두 무기 세트에서 젬 활성 여부를 확인하세요.</p>'
+    body += '<p>③ 독성 운반자 대신 영원한 격노 14/20을 넣고 바람의 무희와 전령의 극한타격 I을 뺍니다. 혼의 춤 19/20과 역병의 전령, 갈래 유지. 정신력 155/158 예약.</p>'
+    body += '<p>생명력 2,140 · 보호막 1,545 · 회피 10,002. 바람의 무희 중첩과 운반자 방출을 잃고 마나 재생이 초당 55 → 46으로 줄어듭니다. 보스전에서 격노 유지와 마나를 먼저 시험하세요.</p>'
+    body += '<div class="jumps"><a href="Rage-96.txt">격노 PoB 코드</a><a download href="Rage-96.xml">격노 XML</a>' + external('https://poe2db.tw/kr/Eternal_Rage','영원한 격노') + '</div>'
+    return result + panel('gem','격노 100만의 조건',body,anchor='rage96')
 
 
 def home():
@@ -340,8 +339,8 @@ def home():
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#million','보스전과 격노 비교'), 'gems')
-    return layout('index', panel('target', '91레벨 · 아콘과 독활', '<p>극한타격 I 적용 · 닌자 독 폭발 DOT 53.6만. 구매 예정 · 전도성 균열과 12딥 화살통으로 약 80.8만을 목표로 합니다.</p><div class="jumps"><a href="#shop">18딥 거래 검색</a><a href="#runes18">룬 세팅</a><a href="Rift-18d.txt">최신 PoB</a><a href="builds.html#upgrade">저주와 카오스 저항</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">91~96레벨 패시브와 PoB 스킬 4세트 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+                 more('builds.html#rage96','보스전과 격노 비교'), 'gems')
+    return layout('index', panel('target', '전도성 균열 · 전환 완료', '<p>독 폭발 화살 DOT 79.27만 · 갈래 유지. 다음은 기만의 가면과 에메랄드 교체입니다.</p><div class="jumps"><a href="Rift-93.txt">현재 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">격노 100만 조건</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">93~96레벨 패시브와 PoB 3종 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -359,15 +358,13 @@ def estimator():
     raw = ','.join(map(str, c['uncapped'][:3]))
     labels = ''.join(f'<span class="{key}">{name} <b></b></span>' for key, name in RESISTS[:3])
     calc = f'''<form id="calculator" data-base="{raw}" data-cap="{c["cap"]}" hidden>
-    <p>새 장비에서 얻는 저항과 잃는 저항의 차이를 입력하세요. 예를 들어 번개 30% 장갑을 빼면 −30입니다.</p>
+    <p>새 장비에서 얻는 저항과 잃는 저항의 차이를 입력하세요. 예를 들어 번개 26% 장갑을 빼면 −26입니다.</p>
     <div class="fields">{"".join(f'<label>{name} 변화 (%p)<input type="number" name="{key}" value="0" step="1"></label>' for key, name in RESISTS[:3])}</div>
     <div class="calc-bottom"><output aria-live="polite">{labels}</output><button type="reset">초기화</button></div>
     </form>'''
     before = ' / '.join(map(str, c['uncapped'][:3]))
     msg = f'현재 상한 전 · 화염 / 냉기 / 번개 {before}%. ' + c['resistNote']
-    return panel('compare', '장비 교체 후 저항 계산', note(msg) + calc + '''
-    <details><summary>닌자와 실측값 차이</summary>
-    <p>현재 장비와 패시브, 지역 페널티로 계산하면 69 / 64 / 65%입니다. 1막 베이라의 냉기, 2막 가루칸의 자매들의 번개, 3막 검은턱의 화염이 각 10%p, 4막 타투가 각 5%p라면 위 추정치와 일치합니다.</p></details>''', anchor='estimate')
+    return panel('compare', '장비 교체 후 저항 계산', note(msg) + calc, anchor='estimate')
 
 
 def bow_craft():
