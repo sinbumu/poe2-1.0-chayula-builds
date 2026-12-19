@@ -196,11 +196,13 @@ Wrath Whorl
 Topaz Ring
 Item Level: 79
 LevelReq: 48
+Catalyst: Adaptive
+CatalystQuality: 20
 Implicits: 1
-+26% to Lightning Resistance
-Adds 2 to 46 Lightning damage to Attacks
-+112 to maximum Life
-+24 to Strength
+{tags:elemental,lightning,resistance}+26% to Lightning Resistance
+{tags:attack,damage,elemental,lightning}Adds 2 to 46 Lightning damage to Attacks
+{tags:life}+112 to maximum Life
+{tags:attribute}+24 to Strength
 +26% to Cold Resistance
 {desecrated}+54 to Evasion Rating
 {crafted}+34% to Fire Resistance
@@ -320,20 +322,21 @@ Leech 6.38% of Physical Attack Damage as Mana
       <ModRange id="8" range="0.5" />
     </Item>
     <Item id="10">Rarity: RARE
-Maelstrom Heart
+Empyrean Heart
 Solar Amulet
-Item Level: 82
-LevelReq: 60
+Item Level: 80
+LevelReq: 61
 Catalyst: Adaptive
-CatalystQuality: 5
+CatalystQuality: 20
 Implicits: 2
 {enchant}Allocates Lasting Trauma
-+15 to Spirit
-+44 to Spirit
++10 to Spirit
++49 to Spirit
 +2 to Level of all Projectile Skills
-{tags:attribute}+21 to all Attributes
-42% increased Evasion Rating
-16.3 Life Regeneration per second
+{tags:attribute}+17 to all Attributes
+50% increased Evasion Rating
++137 to maximum Life
++34% to Lightning Resistance
 </Item>
     <Item id="11">
 			Rarity: MAGIC
@@ -476,12 +479,14 @@ Grim Turn
 Ruby Ring
 Item Level: 82
 LevelReq: 59
+Catalyst: Esh's
+CatalystQuality: 20
 Implicits: 1
 +25% to Fire Resistance
-Adds 1 to 43 Lightning damage to Attacks
-+80 to maximum Life
+{tags:attack,damage,elemental,lightning}Adds 1 to 43 Lightning damage to Attacks
+{tags:life}+80 to maximum Life
 +71 to maximum Mana
-+31 to Intelligence
+{tags:attribute}+31 to Intelligence
 +29% to Fire Resistance
 +39% to Cold Resistance
 			<ModRange id="1" range="0.5" />
@@ -530,10 +535,11 @@ Adds 1 to 43 Lightning damage to Attacks
     </ItemSet>
   </Items>
   <Notes>Lv 93 | Voltaxic Rift | Poisonburst Arrow 20/14 | Toxic Growth 20/20
-Maelstrom Heart (Solar Amulet): 15 + 44 Spirit. Adaptive Catalyst quality 5% raises +21 all Attributes to +22. Anoint Lasting Trauma.
-Common Dex to Str: 11604, 17088, 24647, 41877, 30808, 14267, 15671, 26598, 28050. No weapon-specific changes.
-Remove Plague Bearer. Keep Direstrike I and Chaos Mastery on Herald of Plague. Ghost Dance 19/20. Eternal Rage 14/20.
-Bow: Seske + Idol of Thruldana. Keep Coward's Legacy. Config assumes Low Life, 10 Withered stacks and 15 Rage. Compare 0 / 15 / 30.
+Lasting Trauma. Ghost Dance 19/20, Eternal Rage 14/20. Remove Plague Bearer.
+Bow: Seske + Idol of Thruldana. Coward's Legacy. Low Life, 10 Withered, Rage 15. Compare 0/15/30.
+Empyrean Heart (40 div): +10 and +49 Spirit. Adaptive 20% on amulet (17 -&gt; 20 all attributes) and Topaz Ring (24 -&gt; 28 Strength). Esh's 20% on Ruby Ring.
+Keep Direstrike I on Herald of Plague with Chaos Mastery. Bow reserves 205/207 Spirit.
+Common Dex to Str: 11604, 17088, 24647, 41877, 30808, 14267, 15671, 26598, 28050. Weapon-specific nodes unchanged.
 </Notes>
   <Party ShowAdvanceTools="false" append="false" destination="All" />
   <Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="nil" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
@@ -620,7 +626,7 @@ Bow: Seske + Idol of Thruldana. Keep Coward's Legacy. Config assumes Low Life, 1
     </SkillSet>
   </Skills>
   <Tree activeSpec="1">
-    <Spec ascendClassId="3" ascendancyInternalId="Monk3" classId="10" classInternalId="10" masteryEffects="" nodes="55,74,1347,1723,1773,2134,2500,3463,4083,4328,6030,6951,7576,8510,8540,8569,9703,10364,10944,11604,11771,11882,12078,12498,13030,14267,14725,15343,15438,15671,15775,15975,15986,16387,16705,17088,17854,18314,20916,21208,21336,21746,21748,23374,23608,24401,24475,24647,24958,25557,25971,26034,26107,26556,26596,26598,27910,28050,28229,28976,29458,29517,30061,30341,30808,31908,31950,32319,32545,32701,33366,33463,33542,33815,33838,33866,33989,34233,34324,34567,35644,35901,36298,36931,37691,38628,38676,40918,41029,41877,42078,42379,42460,42750,42805,42857,43677,43691,44683,45230,45304,46034,46182,46782,48198,48773,49220,49356,50098,50485,50635,51213,51416,51741,52361,52395,52800,53595,53698,53771,53938,54725,55420,55668,56045,56336,56453,56838,57615,57821,58329,58593,59657,59759,60239,60251,60505,60735,61119,61196,61356,61741,62464,62984,63431,63759,63888,64325,64747,65009" secondaryAscendClassId="nil" treeVersion="1_0" title="93 Solar | Direstrike I | Rage 15">
+    <Spec ascendClassId="3" ascendancyInternalId="Monk3" classId="10" classInternalId="10" masteryEffects="" nodes="55,74,1347,1723,1773,2134,2500,3463,4083,4328,6030,6951,7576,8510,8540,8569,9703,10364,10944,11604,11771,11882,12078,12498,13030,14267,14725,15343,15438,15671,15775,15975,15986,16387,16705,17088,17854,18314,20916,21208,21336,21746,21748,23374,23608,24401,24475,24647,24958,25557,25971,26034,26107,26556,26596,26598,27910,28050,28229,28976,29458,29517,30061,30341,30808,31908,31950,32319,32545,32701,33366,33463,33542,33815,33838,33866,33989,34233,34324,34567,35644,35901,36298,36931,37691,38628,38676,40918,41029,41877,42078,42379,42460,42750,42805,42857,43677,43691,44683,45230,45304,46034,46182,46782,48198,48773,49220,49356,50098,50485,50635,51213,51416,51741,52361,52395,52800,53595,53698,53771,53938,54725,55420,55668,56045,56336,56453,56838,57615,57821,58329,58593,59657,59759,60239,60251,60505,60735,61119,61196,61356,61741,62464,62984,63431,63759,63888,64325,64747,65009" secondaryAscendClassId="nil" treeVersion="1_0" title="93 heart | Direstrike I | Rage 15">
       <WeaponSet1 nodes="4083,6030,9703,12498,15986,20916,27910,30341,33815,35644,36931,37691,38676,43677,45304,46782,53698,53938,56453,61119,61356,61741,63431,64325" />
       <WeaponSet2 nodes="3463,4328,8540,8569,16705,21208,21748,25557,26596,28229,30061,31908,31950,41029,42379,45230,46034,50485,51416,54725,55420,55668,56336,58329" />
       <Sockets>
