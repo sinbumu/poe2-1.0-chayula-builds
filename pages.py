@@ -123,6 +123,7 @@ def market():
 
     bow = dict(name='전도성 균열', type='광신도 활')
     return [
+        *farm_market(),
         *next_market(),
         search('에메랄드 · 가속 6%와 중독', [(538241406,6),('2487305362',10)], type='에메랄드'),
         search('① 혼백 창급 · 12딥', [(1202301673,1),(1754445556,23),(1241625305,35),(3261801346,33),(2487305362,18)], type='맹독성 화살통'),
@@ -193,7 +194,7 @@ def next_market():
 
 
 def previous_shopping():
-    links = market()
+    links = market()[len(farm_market()):]
     body = '<p><b>1순위 · Empyrean Heart 40딥</b> 회피 50% · 생명력 137 · 번개 저항 34%. 12월 19일 공식 거래소에서 확인한 호가입니다. 검색에는 가격 상한이 없습니다.</p>'
     body += '<div class="jumps">' + ''.join(external(url, label) for label, url in links[:4]) + '</div>'
     body += '<p>미타락 태양의 목걸이 · 투사체 스킬 +2 이상. <b>전령에 극한타격 I을 유지하려면 정신력 합계 57 이상</b>입니다. 첫 검색은 추가 42부터이므로 고정 수치를 더하세요. 10 + 49는 통과합니다.</p>'
@@ -361,7 +362,7 @@ def budget_plan():
 
 
 def next_points():
-    return panel('star','다음 1점 · 기만의 가면', '<p>93레벨 116점 · 94에 기만의 가면, 95~96에 회피 및 보호막 → 일렁임. 태양의 목걸이 전환 후 회피 8,939 → 10,258, 보호막 1,485 → 1,545를 목표로 합니다.</p>',more('builds.html#next','PoB와 성장 순서'),'ascendancy')
+    return panel('star','다음 1점 · 기만의 가면', '<p>94레벨에 회피 9,951을 확보하고 95~98레벨에 마나 소모 효율과 네 번째 주얼을 챙깁니다.</p>',more('builds.html#next','PoB와 성장 순서'),'ascendancy')
 
 
 def gem_plan():
@@ -411,13 +412,10 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="RageSetup-93.txt">93 태양 PoB 코드</a><a download href="RageSetup-93.xml">93 XML</a><a href="RageSetup-96.txt">96 태양 PoB 코드</a><a download href="RageSetup-96.xml">96 XML</a><a href="index.html#nodes93">공용 9개 지도</a></div>'
-    body += table([['레벨','공용 패시브','회피 · 보호막'],['93 · 전환 후','힘 105 · 민첩 166 · 지능 127','8,939 (49%) · 1,485'],['94','기만의 가면 (55193) · 투구 보호막 260 활용','9,951 (51%) · 1,485'],['95','회피 및 보호막 (62841)','10,258 (52%) · 1,545'],['96','일렁임 (53941) · 보호막 보유 시 이동 속도 3% 증가','10,258 (52%) · 1,545']])
-    body += '<p>두 파일 모두 태양의 목걸이와 극한타격 I, 격노 30 기준입니다. 최근 피격을 켜 두었으므로 일렁임의 비피격 시 회피 증가 효과는 표에 포함하지 않았습니다.</p>'
-    body += '<div class="jumps">' + external('https://poe2db.tw/kr/Subterfuge_Mask','기만의 가면') + external('https://poe2db.tw/kr/Ghost_Dance','혼의 춤') + '</div>'
-    result = panel('target','93~96레벨 · 생존과 맵핑',body,more('index.html#ascendancy','전직'),'next')
+    body = '<div class="jumps"><a href="Farm-93.txt">93 현재</a><a href="Farm-97.txt">97 마나 경로</a><a href="Farm-98.txt">98 주얼 추가</a><a href="#passive98">레벨별 경로</a></div>'
+    result = panel('target','패시브와 PoB',body,more('index.html#ascendancy','성장 경로'),'next')
     body = '<p>12월 19일 닌자에서 90+ 전도성 균열 독 폭발 차율라 754명 중 독성 운반자 25%, 영원한 격노 47%. DPS 100만 이상 191명은 각각 9%, 91%. 상위 10명 전원 활에 추가 화살, 9명 갈래, 운반자 0명입니다. 같은 사람의 시간별 변화는 아닙니다.</p>'
-    body += '<p>아래 네 가지는 독 폭발 20/20으로 비교하던 이전 실험입니다. 현재 20/14 전환에는 위의 태양 PoB를 사용하세요.</p>'
+    body += '<p>아래 네 가지는 독 폭발 20/20으로 비교하던 이전 실험입니다. 최신 장비와 젬은 93 현재 PoB에서 확인하세요.</p>'
     for key, title in [('Rage-93','12딥 목걸이 · 무희'), ('Bearer-93','12딥 목걸이 · 운반자'), ('Three-93','12딥 목걸이 · 3홈 활과 무희'), ('Rosary-93','30딥 목걸이 · 무희')]:
         body += f'<div class="jumps"><b>{title}</b><a href="{key}.txt">코드</a><a download href="{key}.xml">XML</a></div>'
     body += '<p>네 파일 모두 93레벨 · 격노 15로 저장했습니다. 0/15/30을 바꿔 비교하세요. 이전 비격노 맵핑 파일은 <a href="Mapping-96.txt">12월 18일 코드</a>로 남겨 뒀습니다.</p>'
@@ -431,15 +429,92 @@ def progression():
     return result + '<details id="rage96"><summary>이전 비교 · 20/20 기준 대안과 보류한 주얼</summary>' + panel('gem','이전 비교',body) + '</details>'
 
 
+def farm_market():
+    """Kakao instant-buy filters checked against the Dec 19 evening snapshot."""
+    import json
+    from urllib.parse import quote
+
+    def query(label, base, stats=(), **kwargs):
+        mods = [{'id': key if isinstance(key, str) else f'explicit.stat_{key}',
+                 'value': {'min': val}} for key, val in stats]
+        payload = {'query': {'status': {'option': 'securable'}, 'stats': [{'type': 'and', 'filters': mods}],
+                             'type': base, **kwargs}, 'sort': {'price': 'asc'}}
+        return label, 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(payload, separators=(',', ':')))
+
+    def gem(label, base, level):
+        return query(label, base, filters={'type_filters': {'filters': {'quality': {'min': 20}}},
+            'misc_filters': {'filters': {'gem_level': {'min': level, 'max': level}, 'gem_sockets': {'min': 5}}}})
+
+    heart = [('desecrated.stat_3398787959', 10), ('desecrated.stat_538241406', 3)]
+    pair = [(2487305362, 11), (1303248024, 11)]
+    return [
+        gem('독 폭발 21/20+', '독 폭발 화살', 21),
+        query('우물 · 최대 원소 저항', '다이아몬드', heart + [('desecrated.stat_1978899297', 1)], name='우물의 심장'),
+        query('전도성 균열 · 3홈', '광신도 활', [(2109189637, 100), (3336890334, 240)],
+              name='전도성 균열', filters={'equipment_filters': {'filters': {'rune_sockets': {'min': 3}}}}),
+        query('분광기 · 독 폭발 +2 이상', '다이아몬드', [('explicit.stat_448592698|171', 2)], name='믿음의 분광기'),
+        gem('맹독성 종양 21/20+', '맹독성 종양', 21),
+        query('에메랄드 · 강도 두 줄', '에메랄드', pair),
+        query('우물 · 가속과 카오스', '다이아몬드', heart, name='우물의 심장'),
+        query('에메랄드 · 강도 두 줄과 가속', '에메랄드', pair + [(538241406, 5)]),
+        gem('독 폭발 20/20+', '독 폭발 화살', 20),
+        query('분광기 · 독 폭발 +3', '다이아몬드', [('explicit.stat_448592698|171', 3)], name='믿음의 분광기')]
+
+
 def shopping():
-    body = '<p>태양의 목걸이, 지속되는 외상, 두 반지, 공용 능력치 9개, 영원한 격노 적용을 확인했습니다. 혼의 춤에 극한타격 I을 둔 현재 연결은 202/207을 씁니다.</p>'
-    body += '<p><b>추가 준비</b> · 활에 쓸 스룰다나의 우상, 독 폭발용 타카티의 진노, 종양용 범위 집중. 아라칼리의 욕망은 이미 종양에 있습니다.</p>'
-    body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+key,title) for key,title in [('Idol_of_Thruldana','스룰다나의 우상'),('Tacatis_Ire','타카티의 진노'),('Concentrated_Area','범위 집중'),('Arakaalis_Lust','아라칼리의 욕망')]) + '</div>'
-    body += '<details><summary>완료한 목걸이·젬 거래 검색과 보류 항목</summary>' + previous_shopping() + '</details>'
-    return panel('gem','격노 적용 완료 · 남은 준비',body,anchor='current-shop',style='shopping')
+    links = farm_market()
+    body = '<p>12월 19일 저녁 · 카카오 즉시 구입 호가입니다. 젬은 보조 5홈, 퀄리티 20% 이상입니다. 매물과 수수료는 구매 직전에 다시 확인하세요.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,title) for title,url in links[:6]) + '</div>'
+    body += '<details><summary>대체 검색과 고자본 후보</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[6:]) + '</div></details>'
+    body += '<details><summary>구매 완료 · 당시 목걸이와 장비 검색</summary>' + previous_shopping() + '</details>'
+    return panel('gem','다음 구매 · 거래소 검색',body,anchor='current-shop',style='shopping')
 
 
 def mapping_plan():
+    body = '<div class="jumps">' + ''.join(f'<a href="Farm-{level}.txt">{level} {label} PoB</a><a download href="Farm-{level}.xml">{level} XML</a>' for level,label in [(93,'현재'), (97,'54딥'), (98,'87딥')]) + '</div>'
+    body += '<p>93레벨은 닌자에 표시된 장비와 젬을 로컬 PoB에 반영했습니다. 닌자 표시는 1.3M, 로컬 비교 기준은 격노 30 · 낮은 생명력 · 위축 10에서 독 폭발 DOT 122.65만입니다. 아래 수치는 로컬 기준 추정입니다.</p>'
+    body += table([['누적 예산','기존 장비에서 바꿀 부분','독 폭발 DOT','1회 마나'],
+        ['파밍 중','현재 497 / 14% 활 · 독 폭발 20/14','122.65만','58'],
+        ['16딥','독 폭발 21/20 · 5홈','132.52만','62'],
+        ['24딥','Behemoth Pause → 최대 원소 저항 우물의 심장','132.21만','62'],
+        ['54딥','3홈 활 494 / 13% · 세 룬 포함','140.73만','62 → 97레벨 47'],
+        ['73딥','98레벨 네 번째 홈에 독 폭발 +2 분광기','155.05만','55'],
+        ['87딥','맹독성 종양 21/20 추가 · 보스용','155.05만 유지','종양 68 → 73']])
+    body += '<p>가격은 재판매 수익과 수수료를 제외한 합계입니다. 당장 살 필요는 없습니다. 레벨이 먼저 오르면 기존 장비에서도 네 번째 주얼을 먼저 열 수 있습니다.</p>'
+    body += '<h3 id="farm-gems">첫 구매 · 독 폭발 화살</h3><p>21/20은 16딥부터, 두 번 타락한 21/21도 15딥에 보였습니다. 둘 다 현재 대비 PoB +8.1%입니다. 20/23은 4딥에 약 +4.0%지만 다음 구매가 가까우면 건너뛰세요.</p>'
+    body += '<p>종양 21/20은 14딥부터입니다. 적 중독 4개, 폭발 기준으로 종양 자체 중독 DOT가 약 3.8% 오릅니다. 독 폭발과 단순 합산하지 않습니다. 닌자의 종양은 격화되는 중독(01)이고, 범위 집중은 PoB 02에서 비교할 수 있습니다.</p>'
+    body += '<h3 id="farm-bow">3홈 활 · 세 룬이 모두 있는지 확인</h3>'
+    body += '<p>현재 세스케의 궁술 룬과 스룰다나의 우상을 유지하고 세 번째 홈에 타카티 영혼 핵을 넣습니다. 추가 화살 1개, 중독 한도 +1과 피해 10% 감속, 중독 강도 25% 증가를 확인하세요. 검색은 번개 → 카오스 전환 100%와 3홈을 거르고, 룬은 직접 대조해야 합니다.</p>'
+    body += table([['번개 최대 / 공속 증가','확인 호가','현재 활 대비 독 폭발 DOT'],['485 / 12%','20딥 · 세 룬','+4.6%'],['490 / 12%','25딥 · 세 룬','+5.2%'],['494 / 13%','30딥 · 세 룬','+6.2%'],['500 / 15%','66딥 · 같은 룬 가정','+7.6%']])
+    body += '<p>497 / 14%인 현재 활이 좋아서 3홈만 보고 급히 바꿀 이유는 적습니다. 30딥 전후에 494 / 13%급을 노리세요. 500 / 15%는 494 / 13% 대비 약 1.2% 더 높습니다.</p>'
+    body += '<h3 id="farm-jewels">주얼 · 지금은 교체, 98레벨에는 추가</h3>'
+    body += '<p>교체 실험은 Behemoth Pause 한 칸 기준입니다. 원소 상태 이상 한계치 17%와 마나 흡수량 8% 증가를 잃습니다. Spirit Star의 가속과 Dragon Vessel의 플라스크 회복은 유지합니다.</p>'
+    body += table([['후보','확인 호가','교체 효과'],
+        ['빛나는 에센스 · 중독 12% / 상태 이상 11% / 공속 3%','5딥','독 폭발 +2.2% · 비용을 아낄 때'],
+        ['우물 · 추가 카오스 10% / 가속 3% / 모든 원소 저항 최대치 +1% / 이속 1%','8딥','독 폭발 −0.2% · 화염·냉기·번개 76%'],
+        ['우물 · 추가 카오스 10% / 가속 3% / 갑옷 회피 50%','14딥','독 폭발 −0.2% · 회피 8,939 → 9,925'],
+        ['황혼불꽃 · 중독 11% / 상태 이상 12% / 가속 6%','23딥','독 폭발 +3.2% · 보류'],
+        ['믿음의 분광기 · 독 폭발 +2','19딥','독 폭발 +4.7% · 종양 중독 −4.8% · 마나 58 → 66'],
+        ['믿음의 분광기 · 독 폭발 +3','260딥','독 폭발 +10.1% · 마나 72 · 보류']])
+    body += '<p>5딥 희귀와 8딥 우물은 같은 자리를 쓰는 대안입니다. 8딥 우물은 관통이나 저항 감소가 없을 때 원소 피해를 4% 덜 받습니다. 마나가 더 급하면 가속 4%와 마나 소모 효율 13%가 붙은 8딥 우물도 있습니다. 현재 독 폭발 마나 58 → 51입니다.</p>'
+    body += '<p>95레벨 이상 · 닌자 DPS 150만 이상 격노 전도성 균열 차율라 39명 중 59%가 우물의 심장을 사용했습니다. 상위 6명의 활은 2홈과 3홈이 각각 3명입니다. 3홈 세 명 모두 세스케·스룰다나·타카티 조합입니다. '+external('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&items=Voltaxic+Rift&spiritgems=Eternal+Rage&min-level=95&min-dps=1500000&sort=dps','닌자 비교군')+'</p>'
+    body += passive_path()
+    return panel('bow','파밍 후 구매 순서와 예상 효과',body,anchor='farm-plan') + '<details><summary>이전 기록 · 격노 전환과 보조젬 비교</summary>' + rage_archive() + '</details>'
+
+
+def passive_path():
+    body = '<h3 id="passive98">94~98레벨 · 마나 소모와 네 번째 주얼</h3>'
+    body += table([['레벨','공용 트리에서 찍을 순서','효과'],
+        ['94','기만의 가면 (55193)','투구 보호막 260 활용 · 회피 9,951'],
+        ['95~96','힘 노드 11604에서 마나 소모 효율 29408 → 31888','독 폭발 21/20 마나 62 → 57 → 53'],
+        ['97','보수적인 시전 (34300)','마나 47 · 초당 재생 약 53.5'],
+        ['98','주얼 홈 (32671) → 믿음의 분광기 +2','세 주얼 유지 · 독 폭발 약 +10.2% · 마나 55'],
+        ['99~100','회피 및 보호막 (62841) → 일렁임 (53941)','회피 10,258 · 보호막 1,545']])
+    body += '<p>마나와 주얼을 먼저 챙기는 경로입니다. 생존이 더 급하면 95~96에 마지막 두 노드를 먼저 찍고 마나 경로와 주얼을 97~100에 완성하세요. 무기 세트 전용 포인트는 그대로 둡니다. '+external('https://poe2db.tw/kr/Conservative_Casting','보수적인 시전')+'</p>'
+    return body
+
+
+def rage_archive():
     cohort = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow%2CToxic+Growth&items=Voltaxic+Rift%2CCoward%27s+Legacy&spiritgems=Eternal+Rage'
     common = '&linkedgems-Poisonburst%20Arrow=Fork%2CTacati%27s+Ire%2CExecute+III%2CDeadly+Poison+II'
     suffix = '&min-level=90&sort=dps'
@@ -473,9 +548,9 @@ def home():
     dashboard = f'<div class="grid">{vitals()}{shopping()}</div>'
     gear = table([['부위', '장착 옵션', '확인 사항'], *c['equipment']])
     body = f'<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'
-    gems = panel('gem', '닌자 장착 젬 · 우상 교체 전', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#supports93','추천 연결'), 'gems')
-    lead = panel('target', '93레벨 · 영원한 격노 적용', '<p><b>독 폭발 DOT 1.1M</b> · 맹독성 종양에 아라칼리 장착 확인. 다음은 활 우상과 독 폭발의 타카티, 종양의 범위 집중입니다.</p><div class="jumps"><a href="#ragebow">독 폭발</a><a href="#growth93">종양과 아라칼리</a><a href="#rotation93">보스 운용</a><a href="#gems">장착 젬</a><a href="RageSetup-93.txt">추천 PoB</a><a href="builds.html#next">94~96 패시브</a><a href="farm.html">파밍 일지</a></div>')
-    return layout('index', lead + dashboard + mapping_plan() + next_points() + panel('gear', '닌자 장비 · 우상 교체 전', body, more('trade.html','거래소'), 'equipment') + gems)
+    gems = panel('gem', '닌자 장착 젬 · 격노 적용 후', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#farm-gems','다음 젬'), 'gems')
+    lead = panel('target', '93레벨 · 격노 독활 파밍 중', '<p><b>닌자 독 폭발 DOT 1.3M</b> · 스룰다나의 우상과 타카티의 진노 적용 완료. 우선 현 장비로 파밍하고 독 폭발 21레벨과 방어 주얼을 준비합니다.</p><div class="jumps"><a href="#current-shop">거래소</a><a href="#farm-plan">투자 순서</a><a href="#farm-bow">3홈 활</a><a href="#farm-jewels">주얼 비교</a><a href="#gems">현재 젬</a><a href="Farm-93.txt">현재 PoB</a><a href="farm.html">파밍 일지</a></div>')
+    return layout('index', lead + dashboard + mapping_plan() + next_points() + panel('gear', '닌자 장비 · 격노 적용 후', body, more('trade.html','거래소'), 'equipment') + gems)
 
 
 def trade_panel(group):
