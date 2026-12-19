@@ -278,3 +278,33 @@ output b {margin-left: 5px}
 @media(max-width:520px) {.quick strong {display: block}}
 
 #archive .panel {margin-top: 16px}
+
+#waystone-tool {padding: 18px; background: #121218; border: 1px solid var(--line); border-radius: 12px; margin: 16px 0}
+.presets,.way-actions,.way-line {display: flex; gap: 10px; align-items: center; flex-wrap: wrap}
+.presets button {background: #211f2a; color: #dedce7; border: 1px solid #484356; border-radius: 8px; font-size: 14px}
+.presets button:hover,.presets button[aria-pressed=true] {color: #e6d6ff; background: #392951; border-color: #9172c4}
+.mod-list {display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); margin: 15px 0; padding-bottom: 14px; border-bottom: 1px solid var(--line); gap: 4px 12px}
+.mod-list label,.way-actions label {display: flex; gap: 9px; align-items: center; cursor: pointer; padding: 6px 0}
+#waystone-tool input {margin: 0; width: 16px; height: 16px; accent-color: var(--accent); flex: none}
+#way-label {color: var(--accent); font-weight: bold}
+.way-line {margin: 7px 0; align-items: stretch}
+#way-pattern {flex: 1 1 240px; color: #eee4ff; background: #1b1924; margin: 0; word-break: break-all; resize: vertical}
+.way-line button {margin: 0; min-width: 130px}
+.way-line button:disabled {opacity: .5; cursor: default}
+.way-actions {justify-content: space-between; gap: 4px}
+#way-status {color: var(--accent); font-size: 13px}
+#way-result {color: #edcf98}
+#flasks td:first-child {min-width: 148px}
+@media (max-width: 960px) {
+  .mod-list {grid-template-columns: repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 530px) {
+  nav {gap: 0; white-space: nowrap; font-size: clamp(12px, 3.45vw, 14px)}
+  nav a {flex-shrink: 0}
+  #waystone-tool {padding: 12px}
+  .way-line button {width: 100%}
+  .presets {gap: 6px}
+  .presets button {padding: 7px 10px; font-size: 13px}
+  .mod-list label {font-size: 13px}
+  #way-pattern {min-height: 8.5em}
+}

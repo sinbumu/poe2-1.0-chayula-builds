@@ -6,6 +6,7 @@ from urllib.parse import urlsplit
 import pages
 import season as s
 from farm import farm
+import field
 
 SITE = s.ROOT / '_site'
 ASSETS = {'rage-route.svg', 'Rift-18d.xml', 'Rift-18d.txt', 'Rift-91.xml', 'Rift-91.txt', 'Rage-91.xml', 'Rage-91.txt', 'LowLife-91.xml', 'LowLife-91.txt', 'Coward-91.xml', 'Coward-91.txt', 'Rift-12d.xml', 'Rift-12d.txt', 'Chayula-91-96.xml', 'Chayula-91-96.txt', 'style.css', 'app.js', 'mark.svg', 'void.webp', 'loot.webp', 'Chayula-80-90.xml', 'Chayula-80-90.txt', 'Chayula-84-92.xml', 'Chayula-84-92.txt', 'Chayula-87-96.xml', 'Chayula-87-96.txt'}
@@ -51,6 +52,7 @@ def check(documents):
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     for name, expected in [('index.html', featured),
                            ('trade.html', market + [url for g in s.trades for _, url, _ in s.searches(g)]),
+                           ('field.html', [field.trade_url(*row[:3]) for row in field.FLASKS]),
                            ('history.html', s.historical)]:
         actual = [url for url in parsed[name].links if '/trade2/' in url]
         if actual != expected:
@@ -61,7 +63,7 @@ def main():
     s.check_sources()
     docs = {'index.html': pages.home(), 'trade.html': pages.trade(),
             'builds.html': pages.build_comparison(), 'farm.html': farm(s.journal['runs']),
-            'history.html': pages.history()}
+            'field.html': field.guide(), 'history.html': pages.history()}
     check(docs)
     SITE.mkdir(exist_ok=True)
     for name in ASSETS:

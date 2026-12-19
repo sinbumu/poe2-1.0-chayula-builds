@@ -1,6 +1,6 @@
 # 몽탱이월드 · PoE 2 시즌 노트
 
-[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
+[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [실전 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/field.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
 
 PoE 2 1.0.0 · Conquerors of Wraeclast 일반 거래 리그. 장비와 젬, 전직, 빌드 선택, 파밍 실험을 한 시즌 동안 기록하는 개인용 공개 사이트입니다. 닌자와 거래소 데이터는 확인한 시점의 값입니다. 시세나 프로필을 자동 수집하지 않습니다.
 

@@ -105,3 +105,60 @@ if (bow) {
   bow.addEventListener('reset', () => requestAnimationFrame(renderBow))
   renderBow()
 }
+
+const wayTool = document.querySelector('#waystone-tool')
+if (wayTool) {
+  const mods = [...wayTool.querySelectorAll('.mod-list input')]
+  const pattern = wayTool.querySelector('#way-pattern')
+  const invert = wayTool.querySelector('#way-invert')
+  const item = wayTool.querySelector('#way-item')
+  const result = wayTool.querySelector('#way-result')
+  const status = wayTool.querySelector('#way-status')
+  const copy = wayTool.querySelector('#way-copy')
+  const presets = wayTool.querySelectorAll('button[data-count]')
+
+  function renderWaystones() {
+    const active = mods.filter(mod => mod.checked)
+    const words = active.map(mod => mod.value)
+    copy.disabled = !words.length
+    pattern.value = words.length ? '"' + (invert.checked ? '!' : '') + words.join('|') + '"' : ''
+    wayTool.querySelector('#way-label').textContent = invert.checked
+      ? '선택한 위험 옵션이 없는 경로석 강조' : '위험 옵션이 하나라도 있는 경로석 강조'
+    status.textContent = words.length ? words.length + '개 선택 · ' + pattern.value.length + '자' : '조건을 선택하세요.'
+    for (const preset of presets) {
+      const selected = mods.every((mod, i) => mod.checked === (i < Number(preset.dataset.count)))
+      preset.setAttribute('aria-pressed', String(selected))
+    }
+    const text = item.value.trim()
+    result.textContent = ''
+    if (!text || !words.length) return
+    if (/미식별|감정되지 않|미확인/.test(text) || !/[가-힣]/.test(text)) {
+      result.textContent = '식별한 경로석의 한글 옵션 문구가 필요합니다.'
+      return
+    }
+    const matches = words.filter(word => text.includes(word))
+    const bright = Boolean(matches.length) !== invert.checked
+    result.textContent = (bright ? '강조됨' : '흐리게 표시됨') + ' · ' +
+      (matches.length ? '주의 — ' + matches.join(', ') : '선택한 문구와 일치 없음')
+  }
+
+  for (const preset of presets) {
+    preset.addEventListener('click', () => {
+      mods.forEach((mod, i) => { mod.checked = i < Number(preset.dataset.count) })
+      renderWaystones()
+    })
+  }
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(pattern.value)
+      status.textContent = invert.checked ? '통과할 경로석 강조식 복사 완료' : '거를 경로석 강조식 복사 완료'
+    } catch {
+      pattern.focus()
+      pattern.select()
+      status.textContent = '선택된 문구를 직접 복사하세요.'
+    }
+  })
+  wayTool.querySelectorAll('[hidden]').forEach(el => { el.hidden = false })
+  wayTool.addEventListener('input', renderWaystones)
+  renderWaystones()
+}
