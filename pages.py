@@ -181,27 +181,42 @@ def next_market():
 
 def shopping():
     links = market()
-    count = len(next_market())
-    body = '<p>12월 19일 오후 · 영문 거래소 즉시 구입. 표시가는 조회 당시 최저가이며 가격 제한은 없습니다. 두 공격 젬은 계속 20/20으로 시작하세요.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:count]) + '</div>'
+    body = '<p>12월 19일 오후 · 영문 거래소 즉시 구입. 표시가는 조회 당시 최저가이며 가격 제한은 없습니다. 독 폭발 20/14 · 종양 20/20 유지. 12딥은 12월 19일 조회 당시 가격입니다.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:2]) + '</div>'
     body += '<p>정신력 37 이상 · 투사체 +2 · 모든 능력치 22 이상. 합계 필터에 복합 옵션도 잡히니 힘·민첩·지능을 따로 대조하세요. 3홈 활은 타락 여부, 실제 홈, 기존 룬과 저항 페널티를 확인하세요.</p>'
-    body += '<details><summary>12월 18일 이전 검색</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[count:]) + '</div></details>'
-    return panel('gem','격노와 주얼 거래 검색',body,anchor='shop',style='shopping')
+    body += '<details><summary>보류 · 3홈 활, 21레벨 젬, 고유 주얼과 이전 검색</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[2:]) + '</div></details>'
+    return panel('gem','격노 전환 · 목걸이와 젬 검색',body,anchor='shop',style='shopping')
 
 
 def mapping_plan():
-    body = note('전환 전 93레벨 · 닌자 독 폭발 DOT 79.27만. 12월 19일 매물을 적용한 가상 비교입니다. 절망과 위축 10, 최대 중독 기준 PoB 변화율을 닌자에 적용했습니다. 종양과 운반자 피해는 합산하지 않았습니다.')
-    body += table([['목걸이와 활 · 두 젬 20/20','격노 15 / 30','정신력 여유'],
-        ['Mind Noose 12딥 · 기존 활','98.06 / 122.41만','0 · 185/185'],
-        ['같은 목걸이 · 7딥 3홈 활','101.48 / 126.53만','0 · 초당 1.98회'],
-        ['Chimeric Rosary 30딥 · 기존 활','101.11 / 125.80만','9 · 185/194']])
-    body += '<p>먼저 12딥 목걸이와 지속되는 외상(약 3딥)을 비교하세요. 기존 활에 격노 0이면 75.33만입니다. 30딥 후보는 생명력 140 · 회피 49% · 정신력 46 · 모든 능력치 23으로 여유를 줍니다. 기존 성유는 교체합니다.</p>'
-    body += '<h3 id="runes18">맵핑은 세스케와 갈래 유지</h3><p>현재 활은 타카티 영혼 핵만 스룰다나의 우상으로 교체합니다. 빠진 핵은 회수되지 않습니다. 3홈이라면 세스케·우상·타카티를 모두 사용합니다. 7딥 매물은 번개 1~480, 전환 100%, 공속 10%로 기존보다 느립니다.</p>'
-    body += '<p>94레벨에는 기만의 가면을 우선합니다. 독 폭발 21/20은 +5.0%, 종양 21/20은 폭발 중독 +3.8%입니다. 둘 다 5홈 검색이며 두 증가율을 더하지 않습니다.</p>'
-    body += '<p>약 50딥 예산 · 12딥 목걸이 + 성유 약 3딥 + 격노 4카 + 우상 약 3카 + 타카티의 진노 약 0.2카. 혼의 춤 퀄리티 재료와 골드는 별도입니다. 기존 활로 먼저 시험하면 35딥 가까이 남습니다.</p>'
-    body += '<p>세스케만 빼면 단일 대상 PoB는 그대로입니다. 2홈에 타카티와 우상을 함께 넣으면 현재 90.84만, 격노 전환 후 30중첩에서 130.86만입니다. 흩어진 적에게 처음 독을 묻히기 불편해질 수 있어 운반자와 동시에 빼지 마세요.</p>'
-    body += '<div class="jumps">' + external('https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide','추가 화살 운용 공략') + external('https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols','우상 시세') + external('https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems?name=Tacati','타카티 시세') + '</div>'
-    return panel('bow','격노 전환 전 비교',body,more('builds.html#rage96','운반자 선택과 PoB 4종'),'buy18')
+    body = note('전환 계획 · 93레벨 기존 활과 희귀 주얼 3개 유지. 독 폭발 20/14, 맹독성 종양 20/20 모두 그대로 사용합니다. 목걸이와 성유 약 15딥에 격노 젬·룬·퀄리티 재료와 골드가 추가됩니다.')
+    body += '<div class="jumps"><a href="Rage14.txt">전환 PoB 코드</a><a download href="Rage14.xml">전환 XML</a><a href="Before14.txt">전환 전 코드</a><a href="rage-route.svg">노드 지도 확대</a><a href="#play93">실전 운용</a></div>'
+    body += '<h3 id="runes18">1 · 먼저 장비와 젬 준비</h3><p>Mind Noose 달의 목걸이 기준 · 투사체 +2, 모든 능력치 +22, 정신력 +37, 번개 저항 +32%, 보호막 +20, 전체 방어도·회피·보호막 25% 증가. 기존 성유를 지속되는 외상으로 교체합니다. 재료는 농축된 액체 고통 → 액체 집착 → 액체 선망입니다.</p>'
+    body += '<p>화폐 거래소에서 스룰다나의 우상과 타카티의 진노를 준비합니다. 활은 세스케 추가 화살을 남기고 타카티 영혼 핵만 우상으로 교체합니다. 기존 핵은 회수되지 않습니다. 장화의 핵과 갑옷 크라칸은 유지합니다.</p>'
+    body += '<h3 id="nodes93">2 · 목걸이를 장착하고 민첩 9개를 힘으로</h3><p>공용 트리에서 금색 번호만 각각 민첩 +5 → 힘 +5로 바꿉니다. 연결을 끊거나 새 포인트를 쓸 필요가 없습니다. 번호는 지도용이며 괄호 안 숫자는 PoB 노드 ID입니다.</p>'
+    body += '<a href="rage-route.svg"><img style="width:100%;height:auto" src="rage-route.svg" alt="몽크 시작점 오른쪽에서 힘으로 바꿀 공용 능력치 노드 아홉 개"></a>'
+    body += table([['순서','지도에서 찾는 위치','변경 후 힘 / 민첩'],
+        ['① ②','기존 힘 56045에서 오른쪽 위로 두 칸 (11604 → 17088)','68 / 203'],
+        ['③','56045 바로 왼쪽 아래 (24647)','73 / 198'],
+        ['④','연 날리기 왼쪽 아래, 투사체 피해와 지능 경로의 분기점 (41877)','78 / 193'],
+        ['⑤ ⑥ ⑦','오른쪽 외곽을 따라 위에서 아래로 (30808 → 14267 → 15671)','93 / 178'],
+        ['⑧','중앙 가로 길에서 회피 및 보호막 33366 왼쪽 아래 (26598)','98 / 173'],
+        ['⑨','아래쪽 민첩 60505와 63888 사이 (28050)','103 / 168']])
+    body += '<p>기존 힘 56045, 민첩 48773·57821·60505·63888·65009와 모든 지능 노드는 유지합니다. 무기 세트 전용 포인트도 그대로 둡니다. 지능 129 유지, 활 요구 민첩 163, 격노 요구 힘 103입니다.</p>'
+    body += '<h3>3 · 점유를 비운 뒤 격노 켜기</h3>'
+    body += table([['순서','변경','확인'],
+        ['①','독성 운반자 끄고 젬과 보조젬 보관','바람의 무희와 역병의 전령 유지'],
+        ['②','전령에서 극한타격 I 제거','카오스 숙련 유지'],
+        ['③','혼의 춤 19/20으로 퀄리티 확보','재사용 대기시간 회복 II 유지 · 점유 25'],
+        ['④','빈 자리에 영원한 격노 14/20 단독 장착','힘 103에서 레벨 고정 · 정신력 100 · 양 세트 활성 확인'],
+        ['⑤','독 폭발에서 격화되는 중독만 타카티의 진노로 교체','종양의 격화되는 중독은 유지']])
+    body += '<p><b>독 폭발 화살 20/14</b> · 치명적인 중독 II / 타카티의 진노 / 갈래 / 처형 III / 고통 격화 II. 활 세트는 격노 100 + 무희 30 + 전령 30 + 혼의 춤 25 = 185/185입니다. 하나라도 꺼지면 목걸이와 혼의 춤 퀄리티, 극한타격 제거부터 확인하세요.</p>'
+    body += '<h3 id="play93">4 · 맵핑과 보스전</h3><p><b>맵핑</b> · 입장 직후 격노 수치를 확인하고 이동하면서 무리 앞쪽에 독 폭발을 쏩니다. 갈래와 전령으로 정리하고 보라색 잔류물을 회수합니다. 운반자 방출 키는 비워 둡니다. 남은 희귀 몬스터에만 가스와 종양을 추가합니다.</p>'
+    body += '<p><b>보스</b> · Ⅱ 지팡이로 절망 → Ⅰ 활로 가스 화살 → 구름에 종양 1~2회 → 독 폭발 연사로 중독을 유지합니다. 보스가 움직이면 가스 위치부터 바꾸고, 절망이 끝날 때만 갱신합니다. 영광이 차면 활 세트에서 아콘을 켜세요. 마나가 부족하면 덩굴과 종양 반복부터 줄이고 플라스크를 씁니다.</p>'
+    body += '<p>영원한 격노 14/20은 PoB 기준 초당 4 재생입니다. 소모와 손실이 없으면 0에서 30까지 약 7.5초입니다. 실제 전투 중 격노가 유지되는지 확인하세요.</p>'
+    body += table([['독 폭발 20/14','전환 전','격노 0','격노 15','격노 30'],['DOT 환산','77.05만','73.22만','95.32만','118.99만']])
+    body += '<p>12월 18일 닌자 79.27만에 위축 10, 최대 중독 기준 PoB 변화율을 적용한 추정입니다. 14퀄 손실은 약 2.8%입니다. 21/20은 풀격노 128.57만 예상이며 고유 주얼과 함께 보류합니다.</p>'
+    return panel('bow','12딥 목걸이 · 격노 전환 순서',body,more('trade.html#shop','전환 검색'),'buy18')
 
 
 def million_plan():
@@ -351,7 +366,7 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="Rift-93.txt">현재 PoB 코드</a><a download href="Rift-93.xml">현재 XML</a><a href="Mapping-96.txt">96 맵핑 코드</a><a download href="Mapping-96.xml">맵핑 XML</a></div>'
+    body = '<div class="jumps"><a href="Before14.txt">전환 전 20/14</a><a download href="Rage14.xml">격노 20/14 XML</a><a href="Mapping-96.txt">96 맵핑 코드</a><a download href="Mapping-96.xml">맵핑 XML</a></div>'
     body += table([['레벨','공용 패시브','회피 · 보호막'],['93 · 현재','주얼 3개','8,778 (48%) · 1,561'],['94','기만의 가면 · 투구 보호막 260 활용','9,772 (51%) · 1,561'],['95~96','회피 및 보호막 → 일렁임','10,079 (52%) · 1,625']])
     body += '<p>현재 PoB에서 트리와 레벨을 함께 변경하세요. 혼의 춤은 장막을 잃은 뒤 4초 동안 보호막 재생이 초당 약 176 → 202로 오릅니다. 퀄리티 20%는 정신력 여유를 8 → 13으로 늘립니다.</p>'
     body += '<p>피격이 잦으면 투구 범위의 룬을 스타콘자의 머리의 유산으로 바꾸는 안도 있습니다. 93레벨 회피 11,076 (54%) 대신 DOT 약 76.2만으로 3.9% 감소합니다. 큰 한 방에는 생명력과 보호막 총량을 우선하세요.</p>'
@@ -371,16 +386,16 @@ def progression():
         ['독 폭발 프리즘 +2 / +3','82.74 / 86.99만','소모 마나 66 / 72']])
     body += '<p>추가 번개 피해는 장비 전환으로 다시 카오스가 되지 않아 단독 실험에서 중독 상승이 없었습니다. 최대 냉기 저항 75 → 76이면 관통 등이 없을 때 냉기 피해를 4% 덜 받습니다. 고유 주얼 교체 시 플라스크 회복 옵션이 빠집니다.</p>'
     body += '<div class="jumps">' + external('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&items=Voltaxic+Rift&min-level=90&min-dps=1000000&sort=dps','닌자 100만 이상') + external('https://poe2db.tw/kr/Herald_of_Plague','역병의 전령') + '</div>'
-    return result + panel('gem','93레벨 격노와 주얼 선택',body,more('trade.html#shop','최신 검색'),anchor='rage96')
+    return result + '<details id="rage96"><summary>이전 비교 · 20/20 기준 대안과 보류한 주얼</summary>' + panel('gem','이전 비교',body) + '</details>'
 
 
 def home():
     dashboard = f'<div class="grid">{vitals()}{shopping()}</div>'
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
-    gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
+    gems = panel('gem', '전환 전 장착 젬', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
                  more('builds.html#rage96','운반자와 격노 비교'), 'gems')
-    return layout('index', panel('target', '전도성 균열 · 전환 완료', '<p>독 폭발 화살 DOT 79.27만 · 갈래 유지. 94레벨 기만의 가면과 격노 전환을 검토 중입니다.</p><div class="jumps"><a href="Rift-93.txt">현재 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">격노와 주얼 비교</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">93~96레벨 패시브와 격노 PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+    return layout('index', panel('target', '93레벨 · 격노 전환 준비', '<p>독 폭발 20/14 유지 · 세스케와 갈래 유지 · 독성 운반자 제외.</p><div class="jumps"><a href="#nodes93">민첩 9개 지도</a><a href="#play93">운용법</a><a href="Rage14.txt">격노 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">이전 비교</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">94~96레벨 방어 패시브 ↗</a>' + next_points() + panel('gear', '전환 전 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
