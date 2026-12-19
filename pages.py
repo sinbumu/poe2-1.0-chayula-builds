@@ -123,9 +123,8 @@ def market():
 
     bow = dict(name='전도성 균열', type='광신도 활')
     return [
+        *next_market(),
         search('에메랄드 · 가속 6%와 중독', [(538241406,6),('2487305362',10)], type='에메랄드'),
-        search('독 폭발 화살 · 21/20 · 5홈', [], type='독 폭발 화살', filters={'misc_filters':{'filters':{'gem_level':{'min':21},'quality':{'min':20},'gem_sockets':{'min':5}}}}),
-        search('격노 후보 · 태양의 목걸이', [(1202301673,2),(3299347043,100)], type='태양의 목걸이'),
         search('① 혼백 창급 · 12딥', [(1202301673,1),(1754445556,23),(1241625305,35),(3261801346,33),(2487305362,18)], type='맹독성 화살통'),
         search('② 전도성 균열 · 4딥', [(3336890334,245),(2109189637,100)], **bow, filters={'equipment_filters':{'filters':{'aps':{'min':1.37}}},'misc_filters':{'filters':{'corrupted':{'option':'false'}}}}),
         search('③ 특수 싸개급 · 5카', [(1754445556,25),(3299347043,90),(1671376347,26),(681332047,10),(707457662,5)], filters=rare('armour.gloves')),
@@ -151,28 +150,62 @@ def market():
         search('희귀 활 · 원소 DPS 400+', [], filters={**rare('weapon.bow'),'equipment_filters':{'filters':{'edps':{'min':400}}}})]
 
 
+def next_market():
+    import json
+    from urllib.parse import quote
+
+    def query(title, stats=(), **fields):
+        values = [{'id': k, **({'value': {'min': v}} if v is not None else {})} for k, v in stats]
+        data = {'query': {'status': {'option': 'securable'}, 'stats': [{'type': 'and', 'filters': values}], **fields}, 'sort': {'price': 'asc'}}
+        return title, 'https://www.pathofexile.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(data, separators=(',', ':')))
+
+    def gem(title, name, level, sockets):
+        return query(title, type=name, filters={'type_filters': {'filters': {'quality': {'min': 20}}},
+            'misc_filters': {'filters': {'gem_level': {'min': level, 'max': level}, 'gem_sockets': {'min': sockets}}}})
+
+    heart = dict(name='Heart of the Well', type='Diamond')
+    prism = dict(name='Prism of Belief', type='Diamond')
+    return [
+        query('목걸이 · 12~30딥 후보', [('explicit.stat_1202301673', 2), ('pseudo.pseudo_total_all_attributes', 22), ('explicit.stat_3981240776', 37)],
+              filters={'type_filters': {'filters': {'category': {'option': 'accessory.amulet'}, 'rarity': {'option': 'rare'}}}}),
+        gem('영원한 격노 14/20 · 4카', 'Eternal Rage', 14, 0),
+        query('전도성 균열 3홈 · 7딥부터', [('explicit.stat_2109189637', 100), ('explicit.stat_3336890334', 240)],
+              name='Voltaxic Rift', type='Fanatic Bow', filters={'equipment_filters': {'filters': {'rune_sockets': {'min': 3}}}}),
+        gem('독 폭발 21/20 · 17딥', 'Poisonburst Arrow', 21, 5),
+        gem('종양 21/20 · 14딥', 'Toxic Growth', 21, 5),
+        query('심장 · 카오스와 최대 냉기 3딥', [('desecrated.stat_3398787959', 12), ('desecrated.stat_3676141501', None)], **heart),
+        query('심장 · 번개 10 카오스 13', [('desecrated.stat_3278136794', 10), ('desecrated.stat_3398787959', 13)], **heart),
+        query('프리즘 +2 · 19딥', [('explicit.stat_448592698|171', 2)], **prism),
+        query('프리즘 +3 · 265딥', [('explicit.stat_448592698|171', 3)], **prism)]
+
+
 def shopping():
     links = market()
-    body = '<p>먼저 Dragon Vessel을 바꿀 주얼과 21레벨 젬을 비교하세요. 아래는 후보 검색이며 현재 매물과 가격은 확인하지 않았습니다.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:3]) + '</div>'
-    body += '<p>주얼은 공속과 치명타 시 상태 이상 강도까지 확인하세요. 목걸이는 정신력 7 이상, 모든 능력치 22, 회피 40%까지 직접 대조하세요.</p>'
-    body += '<details><summary>전환 완료 · 12월 18일 당시 견적과 이전 검색</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[3:]) + '</div></details>'
-    return panel('gem','다음 장비 검색',body,anchor='shop',style='shopping')
+    count = len(next_market())
+    body = '<p>12월 19일 오후 · 영문 거래소 즉시 구입. 표시가는 조회 당시 최저가이며 가격 제한은 없습니다. 두 공격 젬은 계속 20/20으로 시작하세요.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,label) for label,url in links[:count]) + '</div>'
+    body += '<p>정신력 37 이상 · 투사체 +2 · 모든 능력치 22 이상. 합계 필터에 복합 옵션도 잡히니 힘·민첩·지능을 따로 대조하세요. 3홈 활은 타락 여부, 실제 홈, 기존 룬과 저항 페널티를 확인하세요.</p>'
+    body += '<details><summary>12월 18일 이전 검색</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[count:]) + '</div></details>'
+    return panel('gem','격노와 주얼 거래 검색',body,anchor='shop',style='shopping')
 
 
 def mapping_plan():
-    body = note('93레벨 닌자 DOT 79.27만. 이전 53.6만에서 약 48% 올랐습니다. 아래 예상치는 로컬 PoB 73.17만 대비 변화율을 닌자에 적용한 값입니다. 보스 전체 DPS와는 다릅니다.')
-    body += '<p>시즌 강화 후 혼백 창에 관통 초과 확률 24%가 분열 옵션으로 표시됩니다. 이 줄만 제외해도 단일 대상 PoB 값은 같습니다. 이전 견적에 넣었던 공격 치명타 피해 보너스 13%가 현재 없어 예상 80.8만과 약 2% 차이가 납니다. 민첩 33과 갈래는 유지하세요.</p>'
-    body += table([['비교 조건','DOT 환산','판단 기준'],
-        ['주얼만 교체','82.63만 · +4.2%','Dragon Vessel → 보유한 Spirit Star와 동급. 가속 6% · 중독 10% · 공속 2% · 치명타 시 강도 13%. 플라스크 생명력 회복 12% 감소'],
-        ['독 폭발 21/20 · 5홈만','83.26만 · +5.0%','소모 마나 58 → 62. 보스 연사 시 마나가 안정적이면 진행'],
-        ['주얼과 젬 모두','86.79만 · +9.5%','맵핑 추천. 바람의 무희 · 혼의 춤 · 독성 운반자 · 극한타격 I 유지']])
-    body += '<p id="runes18">현재 룬 유지 · 활은 세스케 궁술과 타카티, 장갑은 마난, 갑옷은 철과 크라칸. 번개 저항 여유 1%p, 힘과 지능 여유 각각 3입니다.</p>'
-    return panel('bow','전도성 균열 · 다음 투자',body,more('builds.html#rage96','격노 비교'),'buy18')
+    body = note('전환 전 93레벨 · 닌자 독 폭발 DOT 79.27만. 12월 19일 매물을 적용한 가상 비교입니다. 절망과 위축 10, 최대 중독 기준 PoB 변화율을 닌자에 적용했습니다. 종양과 운반자 피해는 합산하지 않았습니다.')
+    body += table([['목걸이와 활 · 두 젬 20/20','격노 15 / 30','정신력 여유'],
+        ['Mind Noose 12딥 · 기존 활','98.06 / 122.41만','0 · 185/185'],
+        ['같은 목걸이 · 7딥 3홈 활','101.48 / 126.53만','0 · 초당 1.98회'],
+        ['Chimeric Rosary 30딥 · 기존 활','101.11 / 125.80만','9 · 185/194']])
+    body += '<p>먼저 12딥 목걸이와 지속되는 외상(약 3딥)을 비교하세요. 기존 활에 격노 0이면 75.33만입니다. 30딥 후보는 생명력 140 · 회피 49% · 정신력 46 · 모든 능력치 23으로 여유를 줍니다. 기존 성유는 교체합니다.</p>'
+    body += '<h3 id="runes18">맵핑은 세스케와 갈래 유지</h3><p>현재 활은 타카티 영혼 핵만 스룰다나의 우상으로 교체합니다. 빠진 핵은 회수되지 않습니다. 3홈이라면 세스케·우상·타카티를 모두 사용합니다. 7딥 매물은 번개 1~480, 전환 100%, 공속 10%로 기존보다 느립니다.</p>'
+    body += '<p>94레벨에는 기만의 가면을 우선합니다. 독 폭발 21/20은 +5.0%, 종양 21/20은 폭발 중독 +3.8%입니다. 둘 다 5홈 검색이며 두 증가율을 더하지 않습니다.</p>'
+    body += '<p>약 50딥 예산 · 12딥 목걸이 + 성유 약 3딥 + 격노 4카 + 우상 약 3카 + 타카티의 진노 약 0.2카. 혼의 춤 퀄리티 재료와 골드는 별도입니다. 기존 활로 먼저 시험하면 35딥 가까이 남습니다.</p>'
+    body += '<p>세스케만 빼면 단일 대상 PoB는 그대로입니다. 2홈에 타카티와 우상을 함께 넣으면 현재 90.84만, 격노 전환 후 30중첩에서 130.86만입니다. 흩어진 적에게 처음 독을 묻히기 불편해질 수 있어 운반자와 동시에 빼지 마세요.</p>'
+    body += '<div class="jumps">' + external('https://metaroad.gg/poe2/build-guides/poisonburst-arrow-acolyte-of-chayula-build-guide','추가 화살 운용 공략') + external('https://poe.ninja/poe2/economy/conquerorsofwraeclast/idols','우상 시세') + external('https://poe.ninja/poe2/economy/conquerorsofwraeclast/lineage-support-gems?name=Tacati','타카티 시세') + '</div>'
+    return panel('bow','격노 전환 전 비교',body,more('builds.html#rage96','운반자 선택과 PoB 4종'),'buy18')
 
 
 def million_plan():
-    body = note('12월 17일 계산 기록입니다. 최신 구매안은 18딥 PoB를 사용하세요.')
+    body = note('12월 17일 계산 기록입니다. 당시 장비와 비교용입니다.')
     body += '<div class="jumps"><a href="Rift-91.txt">전환 PoB 코드</a><a download href="Rift-91.xml">장비 5세트 XML</a></div>'
     body += table([['장비 세트 · 누적 교체','로컬 독 DOT','닌자 기준','최대 중독'],['01 · 현재 부족장 활','49.46만','53.6만 실측','5'],['02 · 전도성 균열','61.65만','66.8만 예상','4'],['03 · 번개 화살통','69.17만','75.0만 예상','4'],['04 · 번개 장갑','71.79만','77.8만 예상','4'],['05 · 번개 루비 반지','75.88만','82.2만 예상','4']])
     body += '<p>02는 번개 1~498 · 전환 100% · 공속 12% · 추가 화살과 중독 강도 25% 포함. 03은 번개 2~58 · 활 피해 32% · 투사체 +1 · 민첩 33 · 중독 강도 20%. 04는 물리 추가, 05는 마나 31을 각각 번개 2~50으로 대체한 가정입니다. 명중과 마나 흡수, 루비 반지 지능 31과 저항을 확인하세요.</p>'
@@ -324,14 +357,21 @@ def progression():
     body += '<p>피격이 잦으면 투구 범위의 룬을 스타콘자의 머리의 유산으로 바꾸는 안도 있습니다. 93레벨 회피 11,076 (54%) 대신 DOT 약 76.2만으로 3.9% 감소합니다. 큰 한 방에는 생명력과 보호막 총량을 우선하세요.</p>'
     body += '<div class="jumps">' + external('https://poe2db.tw/kr/Subterfuge_Mask','기만의 가면') + external('https://poe2db.tw/kr/Ghost_Dance','혼의 춤') + '</div>'
     result = panel('target','93~96레벨 · 생존과 맵핑',body,more('index.html#ascendancy','전직'),'next')
-    body = note('96 맵핑안에서 출발한 가상 장비 실험입니다. 최대치에 가까운 격노를 유지해야 100만을 넘기므로 일반 파밍은 맵핑안을 권장합니다.')
-    body += table([['격노','로컬 PoB','닌자 환산'],['0','72.77만','78.83만'],['15','83.69만','90.66만'],['30','94.60만','102.48만']])
-    body += '<p>① 태양의 목걸이로 정신력 +10 · 투사체 +2 · 모든 능력치 +22 · 생명력 100 · 회피 40% · 중량 탄약을 가정했습니다. 기존 목걸이는 정신력이 7 부족합니다.</p>'
-    body += '<p>② 공용 민첩 노드 9개를 힘으로 교체합니다. 힘 103 · 민첩 168 · 지능 129. 힘 여유가 없으니 두 무기 세트에서 젬 활성 여부를 확인하세요.</p>'
-    body += '<p>③ 독성 운반자 대신 영원한 격노 14/20을 넣고 바람의 무희와 전령의 극한타격 I을 뺍니다. 혼의 춤 19/20과 역병의 전령, 갈래 유지. 정신력 155/158 예약.</p>'
-    body += '<p>생명력 2,140 · 보호막 1,545 · 회피 10,002. 바람의 무희 중첩과 운반자 방출을 잃고 마나 재생이 초당 55 → 46으로 줄어듭니다. 보스전에서 격노 유지와 마나를 먼저 시험하세요.</p>'
-    body += '<div class="jumps"><a href="Rage-96.txt">격노 PoB 코드</a><a download href="Rage-96.xml">격노 XML</a>' + external('https://poe2db.tw/kr/Eternal_Rage','영원한 격노') + '</div>'
-    return result + panel('gem','격노 100만의 조건',body,anchor='rage96')
+    body = '<p>12월 19일 닌자에서 90+ 전도성 균열 독 폭발 차율라 754명 중 독성 운반자 25%, 영원한 격노 47%. DPS 100만 이상 191명은 각각 9%, 91%. 상위 10명 전원 활에 추가 화살, 9명 갈래, 운반자 0명입니다. 같은 사람의 시간별 변화는 아닙니다.</p>'
+    body += '<p>① 목걸이에 지속되는 외상 부여 · 농축된 액체 고통, 액체 집착, 액체 선망. 공용 민첩 9개를 힘으로 바꿉니다. 12딥 후보는 힘 103 · 민첩 168 · 지능 129, 번개 저항 +32%, 정신력 +37입니다.</p>'
+    body += '<p>② 혼의 춤 19/20, 영원한 격노 14/20. 전령에서 극한타격 I 제거. 독 폭발의 격화되는 중독을 타카티의 진노로 교체합니다. 종양은 그대로 둡니다. 두 무기 세트의 예약 및 젬 활성 여부를 게임에서 확인하세요.</p>'
+    body += '<p>③ 바람의 무희와 운반자 중 하나를 선택합니다. 무희를 유지하면 회피 중첩을 얻고, 운반자를 유지하면 포위됐을 때 직접 방출할 수 있습니다. 전령은 중독된 적이 먼저 죽어야 퍼집니다. 맵핑 중 반복해서 멈춰 쏘는지 비교하세요.</p>'
+    for key, title in [('Rage-93','12딥 목걸이 · 무희'), ('Bearer-93','12딥 목걸이 · 운반자'), ('Three-93','12딥 목걸이 · 3홈 활과 무희'), ('Rosary-93','30딥 목걸이 · 무희')]:
+        body += f'<div class="jumps"><b>{title}</b><a href="{key}.txt">코드</a><a download href="{key}.xml">XML</a></div>'
+    body += '<p>네 파일 모두 93레벨 · 격노 15로 저장했습니다. 0/15/30을 바꿔 비교하세요. 위의 96레벨 맵핑 파일은 12월 18일의 비격노 가정입니다.</p>'
+    body += table([['현재 Dragon Vessel 교체','닌자 환산 DOT','추가 효과'],
+        ['기존 희귀 주얼','79.27만','플라스크 생명력 회복 12% 유지'],
+        ['3딥 심장 · 카오스 12%','79.10만','최대 냉기 +1%p · 공속 2% · 이동 중 마나 재생 20%'],
+        ['심장 · 번개 10% 카오스 13%','79.40만','예시 공속 2% · 최대 냉기 +1%p'],
+        ['독 폭발 프리즘 +2 / +3','82.74 / 86.99만','소모 마나 66 / 72']])
+    body += '<p>추가 번개 피해는 장비 전환으로 다시 카오스가 되지 않아 단독 실험에서 중독 상승이 없었습니다. 최대 냉기 저항 75 → 76이면 관통 등이 없을 때 냉기 피해를 4% 덜 받습니다. 고유 주얼 교체 시 플라스크 회복 옵션이 빠집니다.</p>'
+    body += '<div class="jumps">' + external('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow&items=Voltaxic+Rift&min-level=90&min-dps=1000000&sort=dps','닌자 100만 이상') + external('https://poe2db.tw/kr/Herald_of_Plague','역병의 전령') + '</div>'
+    return result + panel('gem','93레벨 격노와 주얼 선택',body,more('trade.html#shop','최신 검색'),anchor='rage96')
 
 
 def home():
@@ -339,8 +379,8 @@ def home():
     gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
     body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
     gems = panel('gem', '장착 젬과 운용', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#rage96','보스전과 격노 비교'), 'gems')
-    return layout('index', panel('target', '전도성 균열 · 전환 완료', '<p>독 폭발 화살 DOT 79.27만 · 갈래 유지. 다음은 기만의 가면과 에메랄드 교체입니다.</p><div class="jumps"><a href="Rift-93.txt">현재 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">격노 100만 조건</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">93~96레벨 패시브와 PoB 3종 ↗</a>' + next_points() + panel('gear', '장착 장비', body,
+                 more('builds.html#rage96','운반자와 격노 비교'), 'gems')
+    return layout('index', panel('target', '전도성 균열 · 전환 완료', '<p>독 폭발 화살 DOT 79.27만 · 갈래 유지. 94레벨 기만의 가면과 격노 전환을 검토 중입니다.</p><div class="jumps"><a href="Rift-93.txt">현재 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">격노와 주얼 비교</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">93~96레벨 패시브와 격노 PoB ↗</a>' + next_points() + panel('gear', '장착 장비', body,
                   more('trade.html','교체 검색'), 'equipment') + gems)
 
 
@@ -409,7 +449,7 @@ def trade():
     body += ''.join(trade_panel(g) for g in s.trades if g['id'] not in active)
     body += bow_craft() + '</details>'
     body += f'<div class="guide">{more("history.html#old-trade","Lv. 60 과거 거래 검색")}</div>'
-    return layout('trade', body, '공식 거래소 · 정복자 일반 리그 · 즉시 구입 · 낮은 가격순')
+    return layout('trade', body, '정복자 일반 리그 · 즉시 구입 · 낮은 가격순')
 
 
 def build_comparison():
