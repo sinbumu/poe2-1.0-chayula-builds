@@ -103,9 +103,9 @@ def vitals():
           <div class="track"><i style="width:{width:.2f}%"></i></div><b>{value}%</b></div>'''
     body = f'''<div class="primary">{cards}</div><div class="attr">{attr}</div>
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
-        {bars}<p>상한 전 {' / '.join(map(str, c['uncapped']))}% · 번개 여유 1%p</p>
+        {bars}<p>상한 전 {' / '.join(map(str, c['uncapped']))}% · 번개 여유 35%p</p>
         {more('trade.html#estimate','장비 저항 계산기')}'''
-    return panel('chart', '전환 전 · 닌자 기록', body, more('history.html#delta', '이전 수치 비교'))
+    return panel('chart', '12월 19일 · 닌자 기록', body, more('history.html#delta', '이전 수치 비교'))
 
 
 def market():
@@ -192,7 +192,7 @@ def next_market():
         query('프리즘 +3 · 265딥', [('explicit.stat_448592698|171', 3)], **prism)]
 
 
-def shopping():
+def previous_shopping():
     links = market()
     body = '<p><b>1순위 · Empyrean Heart 40딥</b> 회피 50% · 생명력 137 · 번개 저항 34%. 12월 19일 공식 거래소에서 확인한 호가입니다. 검색에는 가격 상한이 없습니다.</p>'
     body += '<div class="jumps">' + ''.join(external(url, label) for label, url in links[:4]) + '</div>'
@@ -203,7 +203,7 @@ def shopping():
     return panel('gem','태양의 목걸이와 격노 젬 검색',body,anchor='shop',style='shopping')
 
 
-def mapping_plan():
+def previous_plan():
     body = note('40딥 추천안 · 목걸이와 지속되는 외상 약 43딥에 기폭제, 젬, 우상과 골드가 추가됩니다. 갑옷과 겁쟁이의 유물, 두 반지, 희귀 주얼 3개는 그대로 씁니다.')
     body += '<div class="jumps"><a href="Rage14.txt">93 전환 PoB 코드</a><a download href="Rage14.xml">93 XML</a><a href="Rage-96.txt">96 성장 코드</a><a download href="Rage-96.xml">96 XML</a><a href="Before14.txt">전환 전 코드</a><a href="#torment93">30딥 대안</a></div>'
     body += '<h3 id="runes18">1 · 목걸이와 반지에 기폭제 적용</h3>'
@@ -411,9 +411,9 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="Rage14.txt">93 태양 PoB 코드</a><a download href="Rage14.xml">93 XML</a><a href="Rage-96.txt">96 태양 PoB 코드</a><a download href="Rage-96.xml">96 XML</a><a href="index.html#nodes93">공용 9개 지도</a></div>'
+    body = '<div class="jumps"><a href="RageSetup-93.txt">93 태양 PoB 코드</a><a download href="RageSetup-93.xml">93 XML</a><a href="RageSetup-96.txt">96 태양 PoB 코드</a><a download href="RageSetup-96.xml">96 XML</a><a href="index.html#nodes93">공용 9개 지도</a></div>'
     body += table([['레벨','공용 패시브','회피 · 보호막'],['93 · 전환 후','힘 105 · 민첩 166 · 지능 127','8,939 (49%) · 1,485'],['94','기만의 가면 (55193) · 투구 보호막 260 활용','9,951 (51%) · 1,485'],['95','회피 및 보호막 (62841)','10,258 (52%) · 1,545'],['96','일렁임 (53941) · 보호막 보유 시 이동 속도 3% 증가','10,258 (52%) · 1,545']])
-    body += '<p>두 파일 모두 태양의 목걸이와 극한타격 I, 격노 15 기준입니다. 최근 피격을 켜 두었으므로 일렁임의 비피격 시 회피 증가 효과는 표에 포함하지 않았습니다.</p>'
+    body += '<p>두 파일 모두 태양의 목걸이와 극한타격 I, 격노 30 기준입니다. 최근 피격을 켜 두었으므로 일렁임의 비피격 시 회피 증가 효과는 표에 포함하지 않았습니다.</p>'
     body += '<div class="jumps">' + external('https://poe2db.tw/kr/Subterfuge_Mask','기만의 가면') + external('https://poe2db.tw/kr/Ghost_Dance','혼의 춤') + '</div>'
     result = panel('target','93~96레벨 · 생존과 맵핑',body,more('index.html#ascendancy','전직'),'next')
     body = '<p>12월 19일 닌자에서 90+ 전도성 균열 독 폭발 차율라 754명 중 독성 운반자 25%, 영원한 격노 47%. DPS 100만 이상 191명은 각각 9%, 91%. 상위 10명 전원 활에 추가 화살, 9명 갈래, 운반자 0명입니다. 같은 사람의 시간별 변화는 아닙니다.</p>'
@@ -431,14 +431,51 @@ def progression():
     return result + '<details id="rage96"><summary>이전 비교 · 20/20 기준 대안과 보류한 주얼</summary>' + panel('gem','이전 비교',body) + '</details>'
 
 
+def shopping():
+    body = '<p>태양의 목걸이, 지속되는 외상, 두 반지, 공용 능력치 9개, 영원한 격노 적용을 확인했습니다. 혼의 춤에 극한타격 I을 둔 현재 연결은 202/207을 씁니다.</p>'
+    body += '<p><b>추가 준비</b> · 활에 쓸 스룰다나의 우상, 독 폭발용 타카티의 진노, 종양용 범위 집중. 아라칼리의 욕망은 이미 종양에 있습니다.</p>'
+    body += '<div class="jumps">' + ''.join(external('https://poe2db.tw/kr/'+key,title) for key,title in [('Idol_of_Thruldana','스룰다나의 우상'),('Tacatis_Ire','타카티의 진노'),('Concentrated_Area','범위 집중'),('Arakaalis_Lust','아라칼리의 욕망')]) + '</div>'
+    body += '<details><summary>완료한 목걸이·젬 거래 검색과 보류 항목</summary>' + previous_shopping() + '</details>'
+    return panel('gem','격노 적용 완료 · 남은 준비',body,anchor='current-shop',style='shopping')
+
+
+def mapping_plan():
+    cohort = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow%2CToxic+Growth&items=Voltaxic+Rift%2CCoward%27s+Legacy&spiritgems=Eternal+Rage'
+    common = '&linkedgems-Poisonburst%20Arrow=Fork%2CTacati%27s+Ire%2CExecute+III%2CDeadly+Poison+II'
+    suffix = '&min-level=90&sort=dps'
+    body = '<div class="jumps"><a href="RageLive-93.txt">93 동기화 재현</a><a href="RageSetup-93.txt">93 추천 PoB</a><a download href="RageSetup-93.xml">93 XML</a><a href="RageSetup-96.txt">96 성장 PoB</a><a download href="RageSetup-96.xml">96 XML</a></div>'
+    body += '<h3 id="ragebow">1 · 활부터 확인하고 독 폭발 변경</h3>'
+    body += '<p>닌자에는 세스케와 타카티 영혼 핵이 있었습니다. 세스케의 추가 화살을 남기고 <b>활의 타카티 영혼 핵만 스룰다나의 우상</b>으로 교체하세요. 우상이 이미 있으면 이 단계는 건너뜁니다. 장화의 영혼 핵은 유지합니다.</p>'
+    body += '<p>독 폭발 화살 20/14에서 <b>격화되는 중독 → 타카티의 진노</b>. 치명적인 중독 II · 갈래 · 처형 III · 고통 격화 II는 유지합니다. 타카티는 격노 1당 중독 피해를 2% 더 빠르게 줍니다. 지속시간도 짧아지므로 끊기지 않게 다시 맞히세요.</p>'
+    body += table([['독 폭발 · 로컬 PoB','격노 15','격노 30','최대 중독'],
+        ['동기화 당시 영혼 핵 · 기존 젬','85.79만','96.98만','4'],
+        ['우상만 교체','92.40만','104.46만','5'],
+        ['01 · 격화되는 중독 대신 타카티','98.25만','122.65만','4'],
+        ['04 · 고통 격화 II 대신 타카티','86.79만','107.27만','5'],
+        ['03 · 갈래 대신 타카티','102.53만','125.07만','5']])
+    body += '<p>격노 30에서 01은 우상만 쓸 때보다 약 17.4%, 교체 전보다 약 26.5% 높습니다. 03은 01보다 약 2% 높지만 맵핑에서 갈래를 잃고 한 번 더 맞혀야 합니다. 01을 기본으로 쓰세요. 격노가 8 미만이면 우상만 바꾼 쪽이 더 높을 수 있습니다.</p>'
+    body += '<p>12월 19일 닌자 표시는 1.1M입니다. 위 표는 별도 PoB 0.26.0에서 독 폭발의 폭발 부분만 비교했습니다. 낮은 생명력 · 위축 10 · 연속 명중 기준이며 전체 보스 DPS에 해당하지 않습니다.</p>'
+    body += '<h3 id="growth93">2 · 맹독성 종양은 아라칼리 유지</h3>'
+    body += '<p><b>처형 III · 치명적인 중독 II · 범위 집중 · 긴 퓨즈 II · 아라칼리의 욕망</b>. 01에서는 종양의 격화되는 중독만 범위 집중으로 바꿉니다. 새 혈통 젬은 필요 없습니다.</p>'
+    body += '<p>아라칼리는 적에게 이미 걸린 중독 하나당 명중 피해를 8% 증폭합니다. 4개면 32%, 5개부터 최대 40%입니다. 농포가 자체적으로 흡수한 중독은 농포 성장에 쓰입니다. 두 효과를 따로 보세요.</p>'
+    body += '<p>격노 30 · 적 중독 4개로 고정하고 PoB의 Explosion을 선택하면 평균 명중 피해가 14,810 → 19,306으로 오릅니다. 범위 집중은 농포가 떨어지는 범위와 폭발 반경을 함께 줄입니다. 한곳에 서는 보스에게 먼저 시험하고, 움직이는 희귀를 자주 빗맞히면 02의 기존 연결로 돌아가세요. 실제 겹치는 폭발 수와 농포 성장량은 달라집니다.</p>'
+    body += '<h3 id="rotation93">3 · 보스와 단단한 희귀</h3><p>보스는 Ⅱ 절망 → Ⅰ 가스 화살 → 구름 위에 종양 1~2회 → 독 폭발 연사. 농포가 터질 때 적에게 중독이 쌓여 있도록 합니다. 빨리 터지는 상대라면 독 폭발을 먼저 몇 발 맞히세요. 일반 무리는 갈래와 전령으로 정리합니다.</p>'
+    body += '<p>가스 화살은 현재 4개 보조를 유지하세요. 구름을 자주 다시 깔아야 하면 범위 확대 II 대신 지속시간 연장 II를 시험합니다. 5번째 홈이 있으면 둘 다 사용해도 됩니다. 혼의 춤, 무희, 전령, 아콘과 절망의 연결은 유지합니다.</p>'
+    body += '<details><summary>비슷한 장비의 닌자 빌더들은 어떻게 쓰나</summary>'
+    body += '<p>12월 19일 · 레벨 90 이상 차율라, 전도성 균열, 겁쟁이의 유물, 영원한 격노, 독 폭발과 종양을 같이 쓰는 182명. 독 폭발에 타카티 95%, 종양에 범위 집중 86%, 아라칼리 73%, 긴 퓨즈 II 90%입니다.</p>'
+    body += '<p>독 폭발에 갈래·타카티·처형 III·치명적인 중독 II를 고정한 116명은 고통 격화 II 42%, 격화되는 중독 41%입니다. 이 중 가스 화살도 쓰는 100명은 가스에 지속시간 연장 II 70%, 범위 확대 II 37%였습니다.</p>'
+    body += '<div class="jumps">' + external(cohort+suffix,'동일 장비 182명') + external(cohort+common+suffix,'독 폭발 4홈 고정') + external('https://poe2db.tw/us/Toxic_Growth','농포 기제') + '</div></details>'
+    body += '<p>추천 PoB의 Skills에서 01 기본, 02 종양 원복, 03 보스 전용, 04 고통 격화 제외를 비교하세요. 동기화 재현 파일은 기존 PoB에 닌자 변경 사항을 반영했습니다.</p>'
+    return panel('bow','격노 독활 · 보조젬 교체 순서',body,anchor='supports93') + '<details><summary>이전 기록 · 전환 전 목걸이, 반지와 패시브 9개</summary>' + previous_plan() + '</details>'
+
+
 def home():
     dashboard = f'<div class="grid">{vitals()}{shopping()}</div>'
-    gear = table([['부위', '장착 옵션', '다음 판단'], *c['equipment']])
-    body = f'''<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'''
-    gems = panel('gem', '전환 전 장착 젬', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]),
-                 more('builds.html#rage96','운반자와 격노 비교'), 'gems')
-    return layout('index', panel('target', '93레벨 · 태양의 목걸이와 극한타격 I', '<p><b>전환 목표</b> · 정신력 205 / 207 · 힘 105 · 민첩 166 · 지능 127. 독 폭발 20/14와 종양 20/20, 세스케와 갈래를 유지하고 독성 운반자를 뺍니다.</p><div class="jumps"><a href="#shop">목걸이 검색</a><a href="#runes18">기폭제와 성유</a><a href="#rings93">반지 비교</a><a href="#torment93">30딥 대안</a><a href="#nodes93">민첩 9개 지도</a><a href="#gems93">젬 순서</a><a href="#play93">운용법</a><a href="Rage14.txt">격노 PoB</a><a href="builds.html#next">생존과 패시브</a><a href="builds.html#rage96">이전 비교</a><a href="farm.html">파밍 일지</a></div>') + dashboard + mapping_plan() + '<a class="cta" href="builds.html#next">94~96레벨 방어 패시브 ↗</a>' + next_points() + panel('gear', '전환 전 장비', body,
-                  more('trade.html','교체 검색'), 'equipment') + gems)
+    gear = table([['부위', '장착 옵션', '확인 사항'], *c['equipment']])
+    body = f'<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'
+    gems = panel('gem', '닌자 장착 젬 · 우상 교체 전', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#supports93','추천 연결'), 'gems')
+    lead = panel('target', '93레벨 · 영원한 격노 적용', '<p><b>독 폭발 DOT 1.1M</b> · 맹독성 종양에 아라칼리 장착 확인. 다음은 활 우상과 독 폭발의 타카티, 종양의 범위 집중입니다.</p><div class="jumps"><a href="#ragebow">독 폭발</a><a href="#growth93">종양과 아라칼리</a><a href="#rotation93">보스 운용</a><a href="#gems">장착 젬</a><a href="RageSetup-93.txt">추천 PoB</a><a href="builds.html#next">94~96 패시브</a><a href="farm.html">파밍 일지</a></div>')
+    return layout('index', lead + dashboard + mapping_plan() + next_points() + panel('gear', '닌자 장비 · 우상 교체 전', body, more('trade.html','거래소'), 'equipment') + gems)
 
 
 def trade_panel(group):
