@@ -16,6 +16,7 @@ ASSETS.update(f'{name}.{ext}' for name in ('Farm-93', 'Farm-97', 'Farm-98', 'Rag
 
 
 ASSETS.update({'Charms-94.xml', 'Charms-94.txt'})
+ASSETS.update({'AllPaths.xml', 'AllPaths.txt'})
 ASSETS.update(f'{name}.{ext}' for name in (
     'Well-94', 'Trial-94', 'Low-94', 'Prism-94', 'Rift-94', 'Wounds-98', 'Reflex-98', 'Low-98', 'Keep-98', 'Reflex-100'
 ) for ext in ('xml', 'txt'))
