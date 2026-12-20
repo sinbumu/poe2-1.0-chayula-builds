@@ -43,7 +43,7 @@ def loot(group):
     return f'<span aria-hidden="true" class="loot {e(group["icon"])}"></span>'
 
 
-def layout(slug, content, subtitle=''):
+def layout(slug, content, subtitle='', *, level=None):
     name = e(c['name'])
     title = NAV[slug]
     menu = []
@@ -61,7 +61,7 @@ def layout(slug, content, subtitle=''):
         </div></div>'''
     else:
         hero = f'''<div class="subhero"><div class="wrap">
-          <div class="eyebrow">{name} · Lv. {c["level"]}</div>
+          <div class="eyebrow">{name} · Lv. {level or c["level"]}</div>
           <h1>{title}</h1><p>{subtitle}</p></div></div>'''
     return f'''<!doctype html>
 <html lang="ko"><head>

@@ -15,6 +15,9 @@ ASSETS = {'rage-route.svg', 'Rift-18d.xml', 'Rift-18d.txt', 'Rift-91.xml', 'Rift
 ASSETS.update(f'{name}.{ext}' for name in ('Farm-93', 'Farm-97', 'Farm-98', 'RageLive-93', 'RageSetup-93', 'RageSetup-96', 'Before14', 'Rage14', 'Torment-93', 'Rift-93', 'Mapping-96', 'Rage-96', 'Rage-93', 'Bearer-93', 'Rosary-93', 'Three-93') for ext in ('xml', 'txt'))
 
 
+ASSETS.update({'Charms-94.xml', 'Charms-94.txt'})
+
+
 class Page(HTMLParser):
     def __init__(self, content):
         super().__init__()
@@ -52,7 +55,8 @@ def check(documents):
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     for name, expected in [('index.html', featured),
                            ('trade.html', market + [url for g in s.trades for _, url, _ in s.searches(g)]),
-                           ('field.html', [field.trade_url(*row[:3]) for row in field.FLASKS]),
+                           ('field.html', [field.charm_url(*row[:3]) for row in field.CHARMS]
+                            + [field.trade_url(*row[:3]) for row in field.FLASKS]),
                            ('history.html', s.historical)]:
         actual = [url for url in parsed[name].links if '/trade2/' in url]
         if actual != expected:
