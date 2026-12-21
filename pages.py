@@ -105,7 +105,7 @@ def vitals():
         <div class="res-title"><h3>저항</h3><small>원소 {c["cap"]}% · 카오스 {c["chaosCap"]}%</small></div>
         {bars}<p>상한 전 {' / '.join(map(str, c['uncapped']))}% · 번개 여유 {c["uncapped"][2]-c["cap"]}%p</p>
         {more('trade.html#estimate','장비 저항 계산기')}'''
-    return panel('chart', '12월 20일 · 닌자 기록', body, more('history.html#delta', '이전 수치 비교'))
+    return panel('chart', '12월 22일 · 닌자 기록', body, more('history.html#delta', '이전 수치 비교'))
 
 
 def market():
@@ -361,10 +361,6 @@ def budget_plan():
     return panel('target','전환 목표 · 닌자 DOT 60만',body,more('trade.html#shop','현재 검색'),'budget')
 
 
-def next_points():
-    return panel('star','다음 2점 · 95~96레벨', '<p>94레벨에 분광기를 넣었다면 끔찍한 상처를 먼저, 빠른 손가락을 유지했다면 마나 소모 효율 두 점을 먼저 찍습니다.</p>',more('#passive98','경로와 PoB'),'ascendancy')
-
-
 def gem_plan():
     body = note('현재 연결 전체는 캐릭터 탭에 있습니다. 기본 20레벨과 5홈은 완료했습니다. 아래는 교체 판단입니다.')
     body += table([
@@ -412,7 +408,7 @@ def rift_plan():
 
 
 def progression():
-    body = '<div class="jumps"><a href="AllPaths.txt">통합 PoB 코드</a><a href="AllPaths.xml" download>XML ↓</a><a href="#pob94">트리와 활 선택 방법</a></div>'
+    body = '<div class="jumps"><a href="Live-96.txt">96 통합 PoB 코드</a><a href="Live-96.xml" download>XML ↓</a><a href="#pob96">장비 선택 방법</a></div>'
     result = panel('target','패시브와 PoB',body,more('index.html#ascendancy','성장 경로'),'next')
     body = '<p>12월 19일 닌자에서 90+ 전도성 균열 독 폭발 차율라 754명 중 독성 운반자 25%, 영원한 격노 47%. DPS 100만 이상 191명은 각각 9%, 91%. 상위 10명 전원 활에 추가 화살, 9명 갈래, 운반자 0명입니다. 같은 사람의 시간별 변화는 아닙니다.</p>'
     body += '<p>아래 네 가지는 독 폭발 20/20으로 비교하던 이전 실험입니다. 최신 장비와 젬은 통합 PoB 트리 01에서 확인하세요.</p>'
@@ -430,7 +426,7 @@ def progression():
 
 
 def farm_market():
-    """Kakao instant-buy filters checked against the Dec 20 afternoon snapshot."""
+    """Kakao instant-buy filters checked on Dec 22 after the glove change."""
     import json
     from urllib.parse import quote
 
@@ -441,28 +437,64 @@ def farm_market():
                              'type': base, **kwargs}, 'sort': {'price': 'asc'}}
         return label, 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(json.dumps(payload, separators=(',', ':')))
 
-    pair = [(2487305362, 11), (1303248024, 11)]
+    life = 'pseudo.pseudo_total_life'
+
+    def tiara(label, lightning, hp, es):
+        return query(label, '선대의 티아라', [(1671376347, lightning), (life, hp)],
+                     filters={'equipment_filters': {'filters': {'es': {'min': es}}}})
+
     return [
-        query('분광기 · 독 폭발 +2 이상', '다이아몬드', [('explicit.stat_448592698|171', 2)], name='믿음의 분광기'),
-        query('전도성 균열 · 3홈', '광신도 활', [(2109189637, 100), (3336890334, 240)],
-              name='전도성 균열', filters={'equipment_filters': {'filters': {'rune_sockets': {'min': 3}}}}),
-        query('전도성 균열 · 고수치 타락 2홈 이상', '광신도 활', [(2109189637, 100), (3336890334, 275)],
-              name='전도성 균열', filters={'equipment_filters': {'filters': {'rune_sockets': {'min': 2}}}}),
-        query('에메랄드 · 강도 두 줄', '에메랄드', pair),
-        query('에메랄드 · 강도 두 줄과 가속', '에메랄드', pair + [(538241406, 5)])]
+        query('① 키메라의 행진 · 4딥', '세케마 샌들', [(2250533757, 35), (2923486259, 18),
+              (4220027924, 41), (328541901, 24), (3299347043, 126)]),
+        tiara('② 소용돌이의 앞챙 · 2딥', 37, 165, 420),
+        tiara('대안 · 상형 문자의 후광 1딥', 35, 124, 448),
+        query('투사체 · 중독 · 가속', '에메랄드', [(2487305362, 10), (1839076647, 10), (538241406, 5)]),
+        query('강도 두 줄 · 가속', '에메랄드', [(2487305362, 10), (1303248024, 10), (538241406, 5)]),
+        query('독 폭발 분광기 +3', '다이아몬드', [('explicit.stat_448592698|171', 3)], name='믿음의 분광기')]
 
 
 def shopping():
-    body = '<p>12월 20일 오후 재조회 · 카카오 즉시 구입. <b>분광기 +2 20딥, 타카티 3홈 25딥, 페룰 3홈 30딥, 번개 590 타락 2홈 48딥</b>부터 확인했습니다. 매물과 수수료는 구매 전에 확인하세요.</p>'
-    body += '<div class="jumps">' + ''.join(external(url,title) for title,url in farm_market()) + '</div>'
-    body += '<p>기존 세 주얼은 우선 유지합니다. 추가 화살이 줄어도 맵핑이 편한지 먼저 확인하세요.</p>'
-    body += '<details><summary>구매 완료 · 당시 목걸이와 장비 검색</summary>' + previous_shopping() + '</details>'
-    return panel('gem','다음 구매 · 거래소 검색',body,anchor='current-shop',style='shopping')
+    links = farm_market()
+    body = '<p><b>장화 4딥 → 투구 2딥</b> · 12월 22일 오전 2시 30분경 카카오 즉시 구입 호가. 가격은 장비만 합산했습니다. 구매 전 이름과 수치를 확인하세요.</p>'
+    body += '<div class="jumps">' + ''.join(external(url,title) for title,url in links[:3]) + '</div>'
+    body += '<p>새 장화에 타카티를 장착한 다음 투구를 바꾸세요. 투구만 먼저 바꾸면 냉기 저항이 51%로 떨어집니다. 같은 검색의 다른 매물은 아래 옵션과 대조하세요.</p>'
+    body += '<details><summary>딜 투자 후보 · 에메랄드와 분광기</summary><div class="jumps">' + ''.join(external(url,title) for title,url in links[3:]) + '</div></details>'
+    body += '<details><summary>이전 검색 · 이미 구매한 장비와 목걸이</summary>' + previous_shopping() + '</details>'
+    return panel('gem','다음 구매 · 장화와 투구',body,more('#farm-plan','교체 순서와 주의점'),anchor='current-shop',style='shopping')
 
 
 def mapping_plan():
+    body = '<p id="pob96"><b>PoB 상단 Loadouts</b>에서 01 현재 → 02 장화 → 03 두 부위 순서로 비교하세요. 레벨은 Auto로 둡니다. 04는 03과 투구만 다릅니다.</p>'
+    body += '<div class="jumps"><a href="Live-96.txt">96레벨 통합 PoB 코드</a><a download href="Live-96.xml">XML 다운로드 ↓</a><a href="#farm-jewels">주얼 효율</a><a href="#passive98">97~98레벨</a></div>'
+    body += table([['구성 · 장비 합계','생명력 / 보호막','물리 / 냉기 최대 피격','마나 소모 · 독 폭발 / 종양'],
+        ['01 현재 · 격노 미트', '2,243 / 1,376', '2,526 / 8,004', '55 / 73'],
+        ['02 키메라의 행진 · 4딥', '2,279 / 1,782', '3,014 / 9,554', '55 / 73'],
+        ['**03 장화 + 소용돌이 · 6딥**', '**2,291 / 2,161**', '**3,457 / 11,851**', '55 / 73'],
+        ['04 장화 + 상형 문자 · 5딥', '2,245 / 2,226', '3,516 / 11,155', '**51 / 68**']])
+    body += note('03은 물리 최대 피격량 +36.9%, 냉기 +48.1%입니다. 04는 최대 냉기 저항 76%를 유지하며 물리 피격과 마나 소모에 더 유리합니다. 네 구성 모두 독 폭발 139.20만, 종양 42.45만입니다.')
+    body += '<h3>① 장화부터 · 키메라의 행진</h3><p>세케마 샌들 · 이동 속도 35%, 생명력 131, 지능 26, 냉기 44%, 카오스 18%, 보호막 83% 증가. 매물은 미타락 무홈입니다. <b>퀄리티 20% → 숙련공의 오브로 1홈 → 타카티의 영혼 핵(+13%)</b>까지 준비한 뒤 장착하세요. 보호막 152 → 182. 카오스 저항은 상한 전 86%로 여유가 1%p입니다.</p>'
+    body += '<p>이속이 5%p 오르고 지능은 153이 됩니다. 기존 장화의 감전 지속시간 55% 감소, 회피 146과 마나 106을 잃습니다. 지능 보정 후 총마나 887 → 831. 감전 지대와 마나 회복 제한 지도는 주의하세요.</p>'
+    body += '<div class="jumps">' + external('https://poe2db.tw/kr/Artificers_Orb','숙련공의 오브') + external('https://poe2db.tw/kr/Soul_Core_of_Tacati','타카티의 영혼 핵') + external('https://poe2db.tw/kr/Rune_of_Reach','범위의 룬') + '</div>'
+    body += '<h3>② 투구는 한 개만 · 선대의 티아라</h3><p><b>소용돌이의 앞챙</b>은 타락 고정 옵션 냉기 저항 최대치 +2%가 핵심입니다. 생명력 168, 번개 37%, 희귀도 10%. 기존 방어 18% 룬을 범위의 룬으로 교체해 잔류물 효과를 유지합니다. 투구 보호막은 거래소 427 → PoB 389입니다.</p>'
+    body += '<p><b>상형 문자의 후광</b>은 마나 소모 효율 9%, 생명력 124, 번개 35%, 희귀도 17%. 같은 룬 교체 후 448 → 411입니다. 장비 호가에 가공비와 룬 비용은 포함하지 않았습니다.</p>'
+    body += '<p>03 상한 전 저항은 화염 79 / 냉기 81 / 번개 89 / 카오스 86%. 대체 매물은 기존 투구의 냉기 34%가 사라지므로 <b>장화 냉기 41% 이상</b>이 필요합니다. 투구에 자체 냉기가 있으면 그만큼 낮춰도 됩니다. 장화 카오스 18% 이상은 타카티를 별도로 넣는 조건입니다. 매물이 바뀌면 최대 냉기 저항과 마나 소모 효율은 직접 확인하세요.</p>'
+    body += '<h3 id="farm-jewels">딜 투자 · 장화와 투구 이후</h3>'
+    body += table([['Loadouts · 추가 호가','독 폭발 / 종양 중독 DPS','독 폭발 상승','교체 옵션'],
+        ['05 혼란 유발의 영액 · 14딥','141.89 / 43.67만','+1.9%','투사체 11 · 중독 10 · 가속 5%'],
+        ['06 역병 돌 · 20딥','142.55 / 43.95만','+2.4%','투사체 11 · 중독 10 · 가속 6%'],
+        ['07 혼백 지복 · 35딥','143.47 / 44.23만','+3.1%','중독 11 · 상태 이상 10 · 가속 6 · 지속 8%'],
+        ['**08 솔 꽃 · 35딥**','**143.84 / 44.26만**','**+3.3%**','중독 12 · 상태 이상 12 · 가속 5%'],
+        ['09 분광기 +3 · 95딥','146.01 / 42.45만','+4.9%','독 폭발만 26 → 27 · 마나 55 → 59']])
+    body += '<p>05~08은 연 날리기 옆 Dragon Vessel(15438)을 교체해 플라스크 생명력 회복 12%를 잃습니다. 09는 기존 분광기(32671)만 교체합니다. 03 기준 개별 비교이며 판매 회수액은 제외했습니다. 우물의 심장과 Spirit Star는 유지합니다.</p>'
+    body += '<h3 id="passive98"><span id="ascendancy"></span>다음 패시브 · 초기화 없이 두 점</h3><p>03에서 97레벨에 62841(회피와 최대 보호막 각각 12% 증가)을 찍으면 보호막 2,249, 회피 10,053입니다. 98레벨에 53941(Shimmering)로 보호막 재충전 시작 10% 가속과 보호막 보유 중 이속 3%를 챙깁니다. Loadouts 10과 11로 확인하세요.</p>'
+    body += '<p id="farm-gems">독 폭발 26 · 종양 24 · 각 21/20 젬과 5홈. 호신부와 지도 필터는 <a href="field.html">실전 수첩</a>에 있습니다.</p>'
+    body += '<details><summary>측정 조건과 해석</summary><p>닌자 DOT 2.3M은 프로필 표시값입니다. 위 표는 PoB에서 최근 피격, 격노 30, 적 4중독과 위축 10중첩, 호신부 발동 제외 조건을 맞췄습니다. 독 폭발과 종양 중독 DPS는 합산하지 않습니다. 적 위축 5/0중첩은 설정 02/03에서 비교하세요. 회피는 최근 피격 조건에 따라 닌자와 다릅니다. 최대 피격량은 감전이나 지도 옵션에 따라 달라질 수 있습니다.</p></details>'
+    return panel('gear','생존 보강 · 화살통 유지',body,anchor='farm-plan') + '<details><summary>이전 기록 · 94레벨 트리와 타락 활 8종</summary>' + archived_94() + '</details>'
+
+
+def archived_94():
     body = '<h3 id="pob94">PoB 하나에서 트리와 활 비교</h3>'
-    body += '<div class="jumps"><a href="AllPaths.txt">통합 PoB 코드</a><a download href="AllPaths.xml">통합 XML ↓</a><a href="#passive98">회수 순서</a><a href="#farm-bow">활 8종 비교</a></div>'
+    body += '<div class="jumps"><a href="AllPaths.txt">통합 PoB 코드</a><a download href="AllPaths.xml">통합 XML ↓</a><a href="#old-passive98">회수 순서</a><a href="#farm-bow">활 8종 비교</a></div>'
     body += '<p>처음 한 번만 가져옵니다. <b>Tree</b>의 트리 목록에서 01 현재 → 04 추천 → 05 성장 순으로 선택하세요. 레벨은 Auto로 두면 포인트에 맞춰 바뀌고, 분광기는 네 번째 홈과 함께 적용됩니다. <b>Items</b>에서 활을 따로 고릅니다. <b>Loadouts</b>에서 트리를 고르면 현재 활과 설정 01로 돌아갑니다.</p>'
     body += note('파밍 추천은 Tree 04 + Items 01입니다. 20딥으로 분광기를 추가하고 지금 활을 먼저 써보세요. 이후 희귀·보스가 느리면 Items 03, 일반 몹까지 전반적으로 올리려면 02 또는 05를 비교하세요.')
     body += '<h3>94레벨 · 낮은 역치와 분광기를 함께 쓰면</h3>'
@@ -477,15 +509,15 @@ def mapping_plan():
     body += '<details><summary>수치 해석 · 첫 중독, 지속딜과 닌자 DOT</summary><p>PoB 0.26.0 설정 01에서 적 중독 4개, 격노 30, 위축 10, 낮은 생명력, 최근 피격, 적 카오스 저항 0%로 통일했습니다. 호신부 발동은 제외했습니다. 종양은 폭발 기준이며 두 중독 수치는 합산하지 않습니다. 추가 투사체에 따른 맵 커버와 종양 수 차이도 별도입니다.</p><p>설정 02는 일반 적, 위축 없음, 중독되지 않은 조건에서 비교합니다. 표시값에는 PoB의 중첩 추정이 들어가므로 첫 한 발의 실제 피해로 읽지 마세요. 설정 03 자동은 낮은 역치가 지속 적용된 것처럼 잡힐 수 있습니다. 설정 04는 일반 적 4중독 비교입니다. 닌자 1.4M과 표의 숫자는 서로 다른 조건입니다.</p></details>'
     body += passive_path()
     body += bow_options()
-    body += '<h3 id="farm-jewels">주얼 · 3개 유지 후 분광기 추가</h3><p>중첩되는 독소 쪽 우물의 심장(33989)으로 원소 상한 76%를 유지합니다. Spirit Star와 Dragon Vessel도 두고 32671에 <b>독 폭발 화살 전용 +2 믿음의 분광기</b>를 넣으세요. 현재 트리에서 Dragon Vessel을 빼면 종양 29.65만, 독 폭발 마나 72가 되고 플라스크 회복 12%도 잃습니다. 기존 희귀 주얼의 소폭 개선은 활 이후로 미룹니다.</p>'
-    body += '<h3 id="farm-gems">젬과 호신부 · 구매 완료</h3><p>독 폭발과 종양은 모두 기본 20 + 타락 1 + 장비 3으로 24레벨, 퀄리티 20%, 보조 5홈입니다. 종양은 범위 집중, 가스와 절망은 지속시간 연장 II 유지. 태동하는 희망 · 돌 · 도끼의 추락을 사용 중입니다. 출혈 맵과 통과의례는 <a href="field.html#charms">실전 수첩</a>에서 비교하세요.</p>'
-    return panel('bow','다음 투자 · 낮은 역치와 분광기',body,anchor='farm-plan') + '<details><summary>이전 기록 · 격노 전환과 보조젬 비교</summary>' + rage_archive() + '</details>'
+    body += '<h3 id="old-farm-jewels">주얼 · 3개 유지 후 분광기 추가</h3><p>중첩되는 독소 쪽 우물의 심장(33989)으로 원소 상한 76%를 유지합니다. Spirit Star와 Dragon Vessel도 두고 32671에 <b>독 폭발 화살 전용 +2 믿음의 분광기</b>를 넣으세요. 현재 트리에서 Dragon Vessel을 빼면 종양 29.65만, 독 폭발 마나 72가 되고 플라스크 회복 12%도 잃습니다. 기존 희귀 주얼의 소폭 개선은 활 이후로 미룹니다.</p>'
+    body += '<h3 id="old-farm-gems">젬과 호신부 · 구매 완료</h3><p>독 폭발과 종양은 모두 기본 20 + 타락 1 + 장비 3으로 24레벨, 퀄리티 20%, 보조 5홈입니다. 종양은 범위 집중, 가스와 절망은 지속시간 연장 II 유지. 태동하는 희망 · 돌 · 도끼의 추락을 사용 중입니다. 출혈 맵과 통과의례는 <a href="field.html#charms">실전 수첩</a>에서 비교하세요.</p>'
+    return panel('bow','다음 투자 · 낮은 역치와 분광기',body,anchor='old-plan94') + '<details><summary>이전 기록 · 격노 전환과 보조젬 비교</summary>' + rage_archive() + '</details>'
 
 
 def passive_path():
     cohort = 'https://poe.ninja/poe2/builds/conquerorsofwraeclast'
     query = '?class=Acolyte+of+Chayula&skills=Poisonburst+Arrow%2CToxic+Growth&items=Voltaxic+Rift%2CCoward%27s+Legacy&spiritgems=Eternal+Rage&min-level=95&sort=dps'
-    body = '<h3 id="passive98">트리 01 → 04 · 94레벨 초기화 순서</h3>'
+    body = '<h3 id="old-passive98">트리 01 → 04 · 94레벨 초기화 순서</h3>'
     body += note('현재 01에서 바로 바꾸는 순서입니다. 02와 03은 독립적인 시험안입니다. 먼저 02로 사냥해 봤다면 01로 돌린 뒤 아래 순서로 진행하세요. 03에서 04는 마지막 1점만 바꿉니다.')
     body += table([['순서', '회수하거나 찍을 노드 · PoB ID', '주의점'],
         ['① 공용 4점 회수', '빠른 손가락 33542 → 32319 → 57615 → 52800', '민첩 48773 유지. 추가 투사체 초과 확률 50%p 상실. 세스케 확정 +1과 갈래 유지'],
@@ -568,9 +600,9 @@ def home():
     dashboard = f'<div class="grid">{vitals()}{shopping()}</div>'
     gear = table([['부위', '장착 옵션', '확인 사항'], *c['equipment']])
     body = f'<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'
-    gems = panel('gem', '닌자 장착 젬 · 격노 적용 후', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#farm-gems','젬 진행 상황'), 'gems')
-    lead = panel('target', '94레벨 · 우물의 심장 장착', '<p><b>닌자 독 폭발 DOT 1.4M</b> · 독 폭발과 종양 모두 21/20 · 원소 저항 76% · 카오스 저항 85%. 먼저 낮은 역치로 사냥을 시험하고, 분광기까지 함께 쓰는 04 트리로 전환합니다.</p><div class="jumps"><a href="#current-shop">거래소</a><a href="#farm-plan">투자 순서</a><a href="#passive98">패시브 변경</a><a href="AllPaths.txt">통합 PoB 코드</a><a href="AllPaths.xml" download>XML ↓</a><a href="#pob94">트리·활 선택</a><a href="#farm-bow">타락 활 비교</a><a href="#farm-jewels">주얼</a><a href="#gems">현재 젬</a><a href="farm.html">파밍 일지</a></div>')
-    return layout('index', lead + dashboard + mapping_plan() + next_points() + panel('gear', '닌자 장비 · 격노 적용 후', body, more('trade.html','거래소'), 'equipment') + gems)
+    gems = panel('gem', '닌자 장착 젬 · 96레벨', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#farm-gems','젬 진행 상황'), 'gems')
+    lead = panel('target', '96레벨 · 격노 미트와 마난 룬 장착', '<p><b>닌자 독 폭발 DOT 2.3M</b> · 이중 타락 3홈 전도성 균열, 낮은 역치와 분광기 +2 적용 완료. 혼백 창은 유지하고 장화와 투구로 생존을 보강합니다.</p><div class="jumps"><a href="#current-shop">거래소</a><a href="#farm-plan">6딥 방어구 비교</a><a href="Live-96.txt">통합 PoB 코드</a><a href="Live-96.xml" download>XML ↓</a><a href="#passive98">97~98레벨</a><a href="#farm-jewels">다음 주얼</a><a href="#equipment">장착 장비</a><a href="#gems">현재 젬</a><a href="farm.html">파밍 일지</a></div>')
+    return layout('index', lead + dashboard + mapping_plan() + panel('gear', '닌자 장비 · 96레벨', body, more('trade.html','거래소'), 'equipment') + gems)
 
 
 def trade_panel(group):
@@ -587,7 +619,7 @@ def estimator():
     raw = ','.join(map(str, c['uncapped'][:3]))
     labels = ''.join(f'<span class="{key}">{name} <b></b></span>' for key, name in RESISTS[:3])
     calc = f'''<form id="calculator" data-base="{raw}" data-cap="{c["cap"]}" hidden>
-    <p>새 장비에서 얻는 저항과 잃는 저항의 차이를 입력하세요. 예를 들어 번개 26% 장갑을 빼면 −26입니다.</p>
+    <p>새 장비에서 얻는 저항과 잃는 저항의 차이를 입력하세요. 예를 들어 번개 32% 장갑을 빼면 −32입니다.</p>
     <div class="fields">{"".join(f'<label>{name} 변화 (%p)<input type="number" name="{key}" value="0" step="1"></label>' for key, name in RESISTS[:3])}</div>
     <div class="calc-bottom"><output aria-live="polite">{labels}</output><button type="reset">초기화</button></div>
     </form>'''
@@ -649,7 +681,7 @@ def build_comparison():
         content = ''.join(f'<p>{inline(line.removeprefix("- "))}</p>'
                           for line in text.splitlines() if line)
         options += f'<details><summary>{e(heading)}</summary>{content}</details>'
-    body = mapping_plan() + progression() + upgrades()
+    body = mapping_plan() + '<details><summary>이전 기록 · 격노와 저주 대응</summary>' + progression() + upgrades() + '</details>'
     body += '<details><summary>12월 17일 · 이전 장비 가정과 격노 실험</summary>' + million_plan() + '</details>'
     body += '<details><summary>12월 16일 · 극한타격 적용 전 비교</summary>' + lowlife_plan() + '</details>'
     body += '<details><summary>교체 전 기록 · 당시 장비 기준 견적과 젬, 전도성 균열과 원죄 비교</summary>' + coward_plan() + budget_plan() + gem_plan() + rift_plan() + '</details>'
