@@ -162,3 +162,48 @@ if (wayTool) {
   wayTool.addEventListener('input', renderWaystones)
   renderWaystones()
 }
+
+const doPlan = document.querySelector('#do-plan')
+if (doPlan) {
+  const storageKey = 'poe2.chayula.doedre.v1'
+  const fields = [...doPlan.querySelectorAll('input, select')]
+  const result = doPlan.querySelector('output')
+  const status = doPlan.querySelector('[role=status]')
+  const amount = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2})
+  const storageWarning = () => {
+    status.textContent = '브라우저 저장소를 사용할 수 없어 현재 화면에서만 변경됩니다.'
+  }
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey)) || {}
+    for (const field of fields) {
+      if (field.type === 'checkbox') field.checked = saved[field.name] === true
+      else if (typeof saved[field.name] === 'string') field.value = saved[field.name]
+    }
+  } catch {
+    storageWarning()
+  }
+
+  function updatePlan() {
+    const data = Object.fromEntries(fields.map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value]))
+    const {funds, jewel, flower, helmet, jewelBought, flowerBought} = data
+    if (fields.some(f => !f.value || !f.validity.valid)) {
+      result.textContent = '자본과 가격을 0 이상으로 입력하세요.'
+      return
+    }
+    const spent = (jewelBought ? +jewel : 0) + (flowerBought ? +flower : 0)
+    const total = +jewel + +flower + +helmet
+    const left = Math.round((funds - total) * 100) / 100
+    const report = left < 0 ? '예산 초과' : left < 30 ? '예비비 부족' : '예비비 확보'
+    result.textContent = '구매 완료 ' + amount.format(spent) + '딥 · 구매 예정 ' +
+      amount.format(total - spent) + '딥 · 예상 잔액 ' + amount.format(left) + '딥 · ' + report
+    result.classList.toggle('tight', left < 30)
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(data))
+    } catch {
+      storageWarning()
+    }
+  }
+  doPlan.querySelectorAll('[hidden]').forEach(el => { el.hidden = false })
+  doPlan.addEventListener('input', updatePlan)
+  updatePlan()
+}

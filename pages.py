@@ -7,7 +7,7 @@ from icons import icon
 from season import character as c, external, inline
 
 NAV = {'index': '캐릭터', 'trade': '거래소', 'builds': '빌드 비교',
-       'field': '실전 수첩', 'farm': '파밍 일지', 'history': '변경 기록'}
+       'doedre': '빠구리 전환 수첩', 'field': '실전 수첩', 'farm': '파밍 일지', 'history': '변경 기록'}
 RESISTS = [('fire', '화염'), ('ice', '냉기'), ('bolt', '번개'), ('chaos', '카오스')]
 GROUPS = {g['id']: g for g in s.trades}
 

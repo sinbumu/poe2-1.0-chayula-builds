@@ -1,6 +1,6 @@
 # 몽탱이월드 · PoE 2 시즌 노트
 
-[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [실전 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/field.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
+[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [빠구리 전환 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/doedre.html) · [실전 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/field.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
 
 PoE 2 1.0.0 · Conquerors of Wraeclast 일반 거래 리그. 장비와 젬, 전직, 빌드 선택, 파밍 실험을 한 시즌 동안 기록하는 개인용 공개 사이트입니다. 닌자와 거래소 데이터는 확인한 시점의 값입니다. 시세나 프로필을 자동 수집하지 않습니다.
 
@@ -13,6 +13,10 @@ PoE 2 1.0.0 · Conquerors of Wraeclast 일반 거래 리그. 장비와 젬, 전�
 5. 파밍 화면에서 복사한 JSON을 프로젝트 대화로 전달하면 `runs`에 추가할 수 있습니다. 입력값은 브라우저에 저장되지 않습니다. 이 사이트에서는 GitHub로 직접 전송하지 않습니다. 비어 있는 선택 항목은 `null`로 두고 미측정과 실제 0을 구분합니다.
 
 지도 준비와 정리까지 포함한 총 소요 시간을 분으로 적습니다. 회수는 획득 화폐와 판매 완료 금액, 투입은 지도와 소모품 비용입니다. 같은 시점의 엑잘 기준으로 환산합니다. 시간당 순수익은 `(회수 − 투입) × 60 ÷ 총 소요 분`입니다. 고가 단발 드롭과 미판매품은 비고에 분리합니다.
+
+## 빠구리 전환 수첩
+
+[거래소 검색 링크](notes/doedre.json)와 [장비 가격 및 전환 계획](doedre.py)을 함께 갱신합니다. 구매 체크와 예산은 해당 브라우저에만 저장합니다. 실제 장비 변경은 캐릭터를 확인한 뒤 따로 반영합니다.
 
 ## 이관 자료
 
