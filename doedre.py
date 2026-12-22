@@ -7,7 +7,8 @@ from pages import external, layout, more, note, panel, table
 from season import ROOT
 
 URLS = json.loads((ROOT / 'notes/doedre.json').read_text(encoding='utf-8'))
-ORDER = ('jewel', 'flower', 'arcana', 'wand', 'shield', 'plus3', 'plus4', 'plus5')
+ORDER = ('entropy', 'aegis', 'flower', 'jewel', 'arcana', 'wand', 'shield', 'plus3', 'plus4', 'plus5')
+PRICES = {'jewel': 19, 'flower': 18}
 
 
 def search_links():
@@ -24,8 +25,9 @@ def search_links():
     return links
 
 
-def purchase(key, title, price, target, advice):
-    link = external(URLS[key], '거래소 검색 ↗', 'do-search')
+def purchase(key, title, target, advice, searches):
+    price = PRICES[key]
+    link = ' '.join(external(URLS[k], label + ' ↗', 'do-search') for k, label in searches)
     return f"""<article class="do-item">
       <div class="do-title"><h3>{title}</h3><b>{price}딥</b></div>
       <strong>{target}</strong><p>{advice}</p>
@@ -35,19 +37,21 @@ def purchase(key, title, price, target, advice):
 
 
 def shopping():
-    jewel = purchase('jewel', '창백한 군주의 요구', 18,
-                     'Moderate Bewitchment + Lesser Aegis',
-                     '검색은 Moderate Bewitchment만 고정한다. ES 속성 장비가 3부위라면 Aegis, 카오스 저항이 부족하면 Lesser Entropy를 고른다. 두 조합 모두 18딥에 확인했다. 한 개만 구매한다.')
-    flower = purchase('flower', '화염꽃 · 태양의 목걸이', 19,
+    jewel = purchase('jewel', '창백한 군주의 요구',
+                     'Moderate Bewitchment + Lesser Entropy 또는 Lesser Aegis',
+                     '두 조합 모두 18딥 매물은 사라졌다. 카오스 저항이 필요하면 Entropy 미타락 19딥 2건, 다음은 20딥 3건이다. ES를 우선하면 Aegis는 타락 22딥(냉기 저항 +10%), 미타락 25딥부터다. 급하지 않으면 Aegis 18딥 이하를 기다린다. 둘 중 하나만 산다.',
+                     [('entropy', 'Entropy 검색'), ('aegis', 'Aegis 검색')])
+    flower = purchase('flower', '화염꽃 · 태양의 목걸이',
                       '미타락 · 화염 스킬 +5 · 20딥 이하',
-                      '정신력 10 이상, 마나 재생 35% 이상을 우선한다. 확인한 19딥 매물은 정신력 14, 마나 재생 35%, 희귀도 15%였다. 절망으로 바로 전환하면 건너뛴다.')
+                      '정신력 10 이상, 마나 재생 35% 이상을 우선한다. 18딥에 정신력 12, 마나 재생 38%, 희귀도 15% 매물을 확인했다. 절망으로 바로 전환하면 건너뛴다.',
+                      [('flower', '화염꽃 검색')])
     body = f"""<div id="do-plan">
       <div class="do-items">{jewel}{flower}</div>
       <div class="do-budget" hidden>
         <div class="fields">
           <label>구매 전 자본 (딥)<input name="funds" type="number" value="80" min="0" step="any"></label>
-          <label>군주 주얼 (딥)<input name="jewel" type="number" value="18" min="0" step="any"></label>
-          <label>화염꽃 (딥)<input name="flower" type="number" value="19" min="0" step="any"></label>
+          <label>군주 주얼 (딥)<input name="jewel" type="number" value="{PRICES['jewel']}" min="0" step="any"></label>
+          <label>화염꽃 (딥)<input name="flower" type="number" value="{PRICES['flower']}" min="0" step="any"></label>
           <label>최정점 견적<select name="helmet">
             <option value="0">보류</option><option value="21">+3 · 21딥</option>
             <option value="40">+4 · 40딥</option><option value="105">+5 · 105딥</option>
@@ -55,6 +59,7 @@ def shopping():
         </div>
         <output aria-live="polite"></output>
         <p>보류하는 품목은 0을 입력한다. 구매 완료를 체크하면 입력한 금액을 지출로 옮긴다. 무기·방패·젬·저항 보완과 파밍에 30딥 이상을 남긴다.</p>
+        <button type="button" class="do-search" data-quote>미구매 품목에 위 가격 적용</button>
         <small role="status">구매 체크와 예산은 이 브라우저에만 저장된다.</small>
       </div>
     </div>"""
@@ -67,7 +72,7 @@ def guide():
 
     affinity = table([
         ('주얼 옵션', '장비 속성', '활성화 효과'),
-        ('Moderate Bewitchment', '저주', '1부위 마나 소모 효율 +12% · 2부위 시전 속도 +12% · 3부위 적 모든 저항 −5% · 4부위 저주 강도 +12% · 5부위 추가 저주 1개'),
+        (link('jewel', 'Moderate Bewitchment 전체'), '저주', '보조 옵션 무관 시 타락 11딥부터. 1부위 마나 소모 효율 +12% · 2부위 시전 속도 +12% · 3부위 적 모든 저항 −5% · 4부위 저주 강도 +12% · 5부위 추가 저주 1개'),
         ('Lesser Aegis', '에너지 보호막', '1부위 최대 ES 12% 증가 · 2부위 최대 ES +50 · 3부위 재충전 시작 8% 가속'),
         ('Lesser Entropy', '카오스', '1부위 카오스 저항 +11% · 2부위 최대 카오스 저항 +1% · 3부위 ES 재충전 시작 8% 가속'),
         (link('arcana', 'Arcana + Bewitchment'), '시전·저주', '40딥 매물은 Lesser Arcana + Moderate Bewitchment 두 줄이다. 절망 공략의 세 줄 조합과 구분한다.'),
@@ -103,4 +108,4 @@ def guide():
     refs = '<div class="jumps">' + ''.join(external(url, name + ' ↗') for url, name in sources) + '</div>'
     return layout('doedre', shopping() + panel('star', '군주 주얼 활성화 조건', affinity)
                   + panel('gear', '전환 직전 장비 검색', gear) + panel('target', '독활에서 절망까지', route, anchor='route')
-                  + refs, '독활 → 원소 약화 39~40레벨 → 절망 40레벨 · 2026.12.22 저녁 거래소 기준')
+                  + refs, '독활 → 원소 약화 39~40레벨 → 절망 40레벨 · 주얼과 화염꽃은 2026.12.22 20시 30분 카카오 거래소 기준')

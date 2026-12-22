@@ -205,5 +205,12 @@ if (doPlan) {
   }
   doPlan.querySelectorAll('[hidden]').forEach(el => { el.hidden = false })
   doPlan.addEventListener('input', updatePlan)
+  doPlan.querySelector('[data-quote]')?.addEventListener('click', () => {
+    for (const name of ['jewel', 'flower']) {
+      const price = doPlan.querySelector('[name="' + name + '"]')
+      if (!doPlan.querySelector('[name="' + name + 'Bought"]').checked) price.value = price.defaultValue
+    }
+    updatePlan()
+  })
   updatePlan()
 }
