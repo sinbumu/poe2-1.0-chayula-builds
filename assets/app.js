@@ -166,6 +166,7 @@ if (wayTool) {
 const doPlan = document.querySelector('#do-plan')
 if (doPlan) {
   const storageKey = 'poe2.chayula.doedre.v1'
+  const record = doPlan.dataset.record
   const fields = [...doPlan.querySelectorAll('input, select')]
   const result = doPlan.querySelector('output')
   const status = doPlan.querySelector('[role=status]')
@@ -176,6 +177,8 @@ if (doPlan) {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey)) || {}
     for (const field of fields) {
+      if (field.disabled || field.readOnly) continue
+      if (saved.record !== record && field.name !== 'funds') continue
       if (field.type === 'checkbox') field.checked = saved[field.name] === true
       else if (typeof saved[field.name] === 'string') field.value = saved[field.name]
     }
@@ -186,7 +189,7 @@ if (doPlan) {
   function updatePlan() {
     const data = Object.fromEntries(fields.map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value]))
     const {funds, jewel, flower, helmet, jewelBought, flowerBought} = data
-    if (fields.some(f => !f.value || !f.validity.valid)) {
+    if (fields.some(f => !f.validity.valid || (!f.value && f.name !== 'funds'))) {
       result.textContent = '자본과 가격을 0 이상으로 입력하세요.'
       return
     }
@@ -195,22 +198,16 @@ if (doPlan) {
     const left = Math.round((funds - total) * 100) / 100
     const report = left < 0 ? '예산 초과' : left < 30 ? '예비비 부족' : '예비비 확보'
     result.textContent = '구매 완료 ' + amount.format(spent) + '딥 · 구매 예정 ' +
-      amount.format(total - spent) + '딥 · 예상 잔액 ' + amount.format(left) + '딥 · ' + report
-    result.classList.toggle('tight', left < 30)
+      amount.format(total - spent) + '딥 · ' +
+      (funds ? '예상 잔액 ' + amount.format(left) + '딥 · ' + report : '구매 전 자본을 입력하면 잔액이 표시됩니다.')
+    result.classList.toggle('tight', !!funds && left < 30)
     try {
-      localStorage.setItem(storageKey, JSON.stringify(data))
+      localStorage.setItem(storageKey, JSON.stringify({...data, record}))
     } catch {
       storageWarning()
     }
   }
   doPlan.querySelectorAll('[hidden]').forEach(el => { el.hidden = false })
   doPlan.addEventListener('input', updatePlan)
-  doPlan.querySelector('[data-quote]')?.addEventListener('click', () => {
-    for (const name of ['jewel', 'flower']) {
-      const price = doPlan.querySelector('[name="' + name + '"]')
-      if (!doPlan.querySelector('[name="' + name + 'Bought"]').checked) price.value = price.defaultValue
-    }
-    updatePlan()
-  })
   updatePlan()
 }

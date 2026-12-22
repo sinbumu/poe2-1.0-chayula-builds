@@ -7,8 +7,8 @@ from pages import external, layout, more, note, panel, table
 from season import ROOT
 
 URLS = json.loads((ROOT / 'notes/doedre.json').read_text(encoding='utf-8'))
-ORDER = ('entropy', 'aegis', 'flower', 'jewel', 'arcana', 'wand', 'shield', 'plus3', 'plus4', 'plus5')
-PRICES = {'jewel': 19, 'flower': 18}
+ORDER = ('flower', 'entropy', 'aegis', 'jewel', 'arcana', 'wand', 'shield', 'plus3', 'plus4', 'plus5')
+FLOWER_PAID = 22
 
 
 def search_links():
@@ -25,51 +25,58 @@ def search_links():
     return links
 
 
-def purchase(key, title, target, advice, searches):
-    price = PRICES[key]
+def purchase(key, title, status, target, advice, searches, bought=False):
     link = ' '.join(external(URLS[k], label + ' ↗', 'do-search') for k, label in searches)
+    checked = ' checked disabled' if bought else ''
     return f"""<article class="do-item">
-      <div class="do-title"><h3>{title}</h3><b>{price}딥</b></div>
+      <div class="do-title"><h3>{title}</h3><b>{status}</b></div>
       <strong>{target}</strong><p>{advice}</p>
       <div class="do-actions">{link}
-      <label hidden><input type="checkbox" name="{key}Bought" aria-label="{title} 구매 완료"> 구매 완료</label></div>
+      <label hidden><input type="checkbox" name="{key}Bought" aria-label="{title} 구매 완료"{checked}> 구매 완료</label></div>
     </article>"""
 
 
 def shopping():
-    jewel = purchase('jewel', '창백한 군주의 요구',
+    jewel = purchase('jewel', '창백한 군주의 요구', '관망',
                      'Moderate Bewitchment + Lesser Entropy 또는 Lesser Aegis',
-                     '두 조합 모두 18딥 매물은 사라졌다. 카오스 저항이 필요하면 Entropy 미타락 19딥 2건, 다음은 20딥 3건이다. ES를 우선하면 Aegis는 타락 22딥(냉기 저항 +10%), 미타락 25딥부터다. 급하지 않으면 Aegis 18딥 이하를 기다린다. 둘 중 하나만 산다.',
+                     '지난 최저가는 Entropy 미타락 19딥, Aegis 타락 22딥·미타락 25딥이었다. 18딥 이하가 다시 보이면 카오스 저항과 ES 속성 장비 수를 따져 한 개만 검토한다.',
                      [('entropy', 'Entropy 검색'), ('aegis', 'Aegis 검색')])
-    flower = purchase('flower', '화염꽃 · 태양의 목걸이',
-                      '미타락 · 화염 스킬 +5 · 20딥 이하',
-                      '정신력 10 이상, 마나 재생 35% 이상을 우선한다. 18딥에 정신력 12, 마나 재생 38%, 희귀도 15% 매물을 확인했다. 절망으로 바로 전환하면 건너뛴다.',
-                      [('flower', '화염꽃 검색')])
-    body = f"""<div id="do-plan">
-      <div class="do-items">{jewel}{flower}</div>
+    flower = purchase('flower', '화염꽃 · 태양의 목걸이', f'보유 · {FLOWER_PAID}딥',
+                      '모든 화염 스킬 +5 · 정신력 +13 · 마나 재생 40% 증가',
+                      '화염 퀄리티 25% · 희귀도 11% 증가 · 적 점화 시 받는 화염 피해 125 · 아이템 레벨 80 · 요구 레벨 52. 원소 약화 전환용으로 보관하고 다음 구매 후보에서 제외한다.',
+                      [('flower', '시세 참고')], bought=True)
+    body = f"""<div id="do-plan" data-record="flower-20261222">
+      <div class="do-items">{flower}{jewel}</div>
       <div class="do-budget" hidden>
         <div class="fields">
-          <label>구매 전 자본 (딥)<input name="funds" type="number" value="80" min="0" step="any"></label>
-          <label>군주 주얼 (딥)<input name="jewel" type="number" value="{PRICES['jewel']}" min="0" step="any"></label>
-          <label>화염꽃 (딥)<input name="flower" type="number" value="{PRICES['flower']}" min="0" step="any"></label>
+          <label>구매 전 자본 (딥)<input name="funds" type="number" placeholder="예시 80" min="0" step="any"></label>
+          <label>군주 주얼 견적 (딥)<input name="jewel" type="number" value="0" min="0" step="any"></label>
+          <label>화염꽃 실구매가 (딥)<input name="flower" type="number" value="{FLOWER_PAID}" readonly></label>
           <label>최정점 견적<select name="helmet">
             <option value="0">보류</option><option value="21">+3 · 21딥</option>
             <option value="40">+4 · 40딥</option><option value="105">+5 · 105딥</option>
           </select></label>
         </div>
         <output aria-live="polite"></output>
-        <p>보류하는 품목은 0을 입력한다. 구매 완료를 체크하면 입력한 금액을 지출로 옮긴다. 무기·방패·젬·저항 보완과 파밍에 30딥 이상을 남긴다.</p>
-        <button type="button" class="do-search" data-quote>미구매 품목에 위 가격 적용</button>
-        <small role="status">구매 체크와 예산은 이 브라우저에만 저장된다.</small>
+        <p>세 품목만 계산한다. 구매 전 자본에는 현재 보유액과 이미 쓴 금액을 더해 입력한다. 관망 중인 주얼은 0딥으로 두고, 나중에 구입하면 실구매가를 입력하고 체크한다.</p>
+        <small role="status">주얼 체크와 견적은 이 브라우저에만 저장된다.</small>
       </div>
     </div>"""
-    return panel('gem', '먼저 살 두 품목', body, more('#route', '전환 순서'))
+    return panel('gem', '독활로 파밍하며 전환 자금 모으기', body, more('#watch', '다음 매물 점검'))
 
 
 def guide():
     def link(key, title):
         return f'[{title} ↗]({URLS[key]})'
 
+    watch = table([
+        ('구매 후보', '다음 조사에서 비교할 항목'),
+        ('군주 주얼 · 최정점', '저주 조합별 미타락과 타락 가격, 최정점 +3·+4·+5의 카오스 저항과 ES를 비교한다. 같은 옵션의 두 번째로 싼 매물과 전체 수량도 확인한다.'),
+        ('원소 약화 39~40', '저주난자와 태양분열자 2홈, 룬·영혼핵, 끝없는 눈보라, 처치 시 회복 주얼을 합산한다. 화염꽃은 보유분을 쓴다.'),
+        ('절망 40', '무기 +7, 희귀 집중구 +1, 목걸이 +4~5, 분광기 +1~2, 어둠의 등장 조합으로 목표 레벨까지 남은 비용을 비교한다.'),
+        ('젬과 방어구', '도이드리의 파멸 등 보조젬과 바람의 괴성을 확인한다. 희귀 ES 갑옷·장갑·반지·허리띠는 최종 저항과 능력치가 정해진 뒤 맞춘다.'),
+    ])
+    watch += note('매물 확인을 요청할 때마다 카카오 거래소에서 미구매 품목을 다시 비교한다. 두 전환 경로의 공통 장비는 한 번만 계산한다. 좋은 매물이 없으면 독활로 계속 파밍한다.')
     affinity = table([
         ('주얼 옵션', '장비 속성', '활성화 효과'),
         (link('jewel', 'Moderate Bewitchment 전체'), '저주', '보조 옵션 무관 시 타락 11딥부터. 1부위 마나 소모 효율 +12% · 2부위 시전 속도 +12% · 3부위 적 모든 저항 −5% · 4부위 저주 강도 +12% · 5부위 추가 저주 1개'),
@@ -89,7 +96,7 @@ def guide():
     gear += note('최정점 세 검색은 1홈 이상, 회피 87 이상, ES 30 이상이다. 투구는 한 단계만 선택한다. 반지·허리띠·희귀 ES 갑옷은 남는 저항과 장비 속성에 맞춰 마지막에 산다.')
     route = table([
         ('단계', '목표', '확인할 내용'),
-        ('01 · 독활 유지', '50~80딥', '50딥이면 군주 주얼 한 개, 70~80딥이면 화염꽃까지 준비한다. 기존 우물의 심장과 절망 젬을 보관한다.'),
+        ('01 · 독활 유지', '수백 딥 모으기', '화염꽃만 확보했다. 군주 주얼은 관망하고 우물의 심장과 절망 젬은 보관한다. 전환 전 장비와 젬 총액을 다시 계산한다.'),
         ('02 · 원소 약화', '39~40레벨', '젬 20 + 저주난자 4 + 보강재 2 + 화염꽃 5 + 태양분열자 4 + 끝없는 눈보라 1 = 36. 최정점 +3 또는 +4를 더하고 암울한 결과 레벨을 확인한다.'),
         ('03 · 방어 보강', 'ES 7,000 이상', '바람의 괴성으로 추가 저주를 확보한다. 원소 저항 상한과 카오스 저항 85%를 맞춘 뒤 신성 모독과 시간의 사슬을 검토한다.'),
         ('04 · 절망', '40레벨', '젬 20 + 무기 7 + 최정점 5 + 목걸이 5 + 집중구 1 + 어둠의 등장 1 + 분광기 1. 목걸이 +4와 분광기 +2의 총액도 비교한다.'),
@@ -106,6 +113,7 @@ def guide():
         ('https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&allskills=Doedre%27s+Undoing&sort=dps', '닌자 차율라'),
     ]
     refs = '<div class="jumps">' + ''.join(external(url, name + ' ↗') for url, name in sources) + '</div>'
-    return layout('doedre', shopping() + panel('star', '군주 주얼 활성화 조건', affinity)
+    return layout('doedre', shopping() + panel('target', '다음 매물 점검', watch, more('#route', '전환 순서'), anchor='watch')
+                  + panel('star', '군주 주얼 활성화 조건', affinity)
                   + panel('gear', '전환 직전 장비 검색', gear) + panel('target', '독활에서 절망까지', route, anchor='route')
-                  + refs, '독활 → 원소 약화 39~40레벨 → 절망 40레벨 · 주얼과 화염꽃은 2026.12.22 20시 30분 카카오 거래소 기준')
+                  + refs, '독활 → 원소 약화 39~40레벨 → 절망 40레벨 · 2026.12.22 화염꽃 구매 · 군주 주얼 시세는 당일 20시 30분 기준')
