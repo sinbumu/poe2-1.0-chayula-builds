@@ -1,0 +1,626 @@
+<PathOfBuilding2>
+	<Build ascendClassName="Acolyte of Chayula" characterLevelAutoMode="false" className="Monk" level="96" mainSocketGroup="4" targetVersion="0_1" viewMode="TREE" />
+	<Config activeConfigSet="1">
+		<ConfigSet id="1" title="Pinnacle | 10 Withered | affinity simulated">
+			<Input boolean="true" name="DisableEHPGainOnBlock" />
+			<Input name="multiplierNearbyEnemies" number="1" />
+			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1" />
+			<Input name="multiplierWitheredStackCount" number="10" />
+			<Input name="enemyIsBoss" string="Pinnacle" />
+			<Input name="enemyChaosResist" number="-5" />
+			<CustomModifierBlock enabled="true" title="32671 - simulated">Curse Skills have 12% increased Mana Cost Efficiency
+Curse Skills have 12% increased Cast Speed
+12% increased maximum Energy Shield
++50 to maximum Energy Shield
+8% faster start of Energy Shield Recharge</CustomModifierBlock>
+		</ConfigSet>
+		<ConfigSet id="2" title="Pinnacle | 10 Withered | native only">
+			<Input boolean="true" name="DisableEHPGainOnBlock" />
+			<Input name="multiplierNearbyEnemies" number="1" />
+			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1" />
+			<Input name="multiplierWitheredStackCount" number="10" />
+			<Input name="enemyIsBoss" string="Pinnacle" />
+		</ConfigSet>
+		<ConfigSet id="3" title="Pinnacle | 5 Withered | affinity simulated">
+			<Input boolean="true" name="DisableEHPGainOnBlock" />
+			<Input name="multiplierNearbyEnemies" number="1" />
+			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1" />
+			<Input name="multiplierWitheredStackCount" number="5" />
+			<Input name="enemyIsBoss" string="Pinnacle" />
+			<Input name="enemyChaosResist" number="-5" />
+			<CustomModifierBlock enabled="true" title="32671 - simulated">Curse Skills have 12% increased Mana Cost Efficiency
+Curse Skills have 12% increased Cast Speed
+12% increased maximum Energy Shield
++50 to maximum Energy Shield
+8% faster start of Energy Shield Recharge</CustomModifierBlock>
+		</ConfigSet>
+		<ConfigSet id="4" title="Pinnacle | 0 Withered | affinity simulated">
+			<Input boolean="true" name="DisableEHPGainOnBlock" />
+			<Input name="multiplierNearbyEnemies" number="1" />
+			<Input name="multiplierNearbyRareOrUniqueEnemies" number="1" />
+			<Input name="multiplierWitheredStackCount" number="0" />
+			<Input name="enemyIsBoss" string="Pinnacle" />
+			<Input name="enemyChaosResist" number="-5" />
+			<CustomModifierBlock enabled="true" title="32671 - simulated">Curse Skills have 12% increased Mana Cost Efficiency
+Curse Skills have 12% increased Cast Speed
+12% increased maximum Energy Shield
++50 to maximum Energy Shield
+8% faster start of Energy Shield Recharge</CustomModifierBlock>
+		</ConfigSet>
+	</Config>
+	<Items activeItemSet="1" showStatDifferences="true" weaponSet="1">
+		<Item id="26">
+Rarity: UNIQUE
+Windscream
+Feathered Sandals
+Item Level: 79
+Energy Shield: 96
+Quality: 20
+Sockets: S
+Rune: Perfect Storm Rune
+LevelReq: 33
+Implicits: 2
+{enchant}{rune}+22% to Lightning Resistance
+{enchant}+24% to Cold Resistance
+19% increased Movement Speed
+96% increased Energy Shield
++14 to Intelligence
+Curse Skills have 18% increased Cast Speed
+Curses have no Activation Delay
+Whispers of Doom
+Corrupted
+</Item>
+		<Item id="25">
+Rarity: UNIQUE
+Sunsplinter
+Array Buckler
+Item Level: 72
+Evasion: 452
+Quality: 0
+Sockets: S S
+Rune: Soul Core of Ticaba
+Rune: Soul Core of Zantipi
+LevelReq: 59
+Implicits: 3
+{enchant}{rune}Hits against you have 50% reduced Critical Damage Bonus
+{enchant}{rune}Convert 40% of Requirements to Intelligence
+Grants Skill: Parry
+235% increased Evasion Rating
++1 to Level of all Fire Skills
++2 to Level of all Cold Skills
++1 to Level of all Lightning Skills
++1% to Maximum Fire Resistance
++3% to Maximum Cold Resistance
++2% to Maximum Lightning Resistance
+Corrupted
+</Item>
+		<Item id="24">
+Rarity: UNIQUE
+Windscream
+Feathered Sandals
+Item Level: 79
+Energy Shield: 96
+Quality: 20
+Sockets: S
+LevelReq: 33
+Implicits: 1
+{enchant}+24% to Cold Resistance
+19% increased Movement Speed
+96% increased Energy Shield
++14 to Intelligence
+Curse Skills have 18% increased Cast Speed
+Curses have no Activation Delay
+Whispers of Doom
+Corrupted
+</Item>
+		<Item id="23">
+Rarity: UNIQUE
+Doedre's Tenure
+Stitched Gloves
+Item Level: 80
+Energy Shield: 55
+Quality: 14
+LevelReq: 16
+Implicits: 0
++30 to maximum Energy Shield
+100% increased Spell Damage
++15 to Intelligence
+Spells have +0.1 seconds to Total Cast Time
+</Item>
+		<Item id="22">
+Rarity: UNIQUE
+Fireflower
+Solar Amulet
+Item Level: 80
+Catalyst: Xoph's
+CatalystQuality: 25
+LevelReq: 52
+Implicits: 1
++13 to Spirit
+11% increased Rarity of Items found
+{tags:elemental,fire,gem}+4 to Level of all Fire Skills
+40% increased Mana Regeneration Rate
+{tags:elemental_damage,damage,elemental,fire}Take 100 Fire Damage when you Ignite an Enemy
+</Item>
+		<Item id="21">
+Rarity: UNIQUE
+Cursecarver
+Acrid Wand
+Item Level: 80
+Quality: 0
+Sockets: S S
+LevelReq: 33
+Implicits: 1
+Grants Skill: Level 18 Decompose
+44% more Spell Damage
+{tags:caster_speed,caster,speed}18% increased Cast Speed
+{tags:resource,life}Lose 10 Life per enemy killed
+{tags:resource,mana}45% increased Mana Regeneration Rate
+{tags:curse}+4 to Level of Elemental Weakness Skills
+Corrupted
+</Item>
+		<Item id="1">
+Rarity: UNIQUE
+Pale Sovereign's Demand
+Diamond
+Item Level: 82
+LevelReq: 0
+Limited to: 1
+Implicits: 0
+Grants Lesser Aegis Affinity
+Grants Moderate Bewitchment Affinity
+</Item>
+		<Item id="4">
+Rarity: MAGIC
+Lustrous Stone Charm of the Foliage
+Crafted: true
+Prefix: {range:0.565}CharmGuardWhileActive5
+Suffix: {range:0.5}FlaskFillChargesPerMinute1
+Item Level: 80
+Quality: 0
+LevelReq: 48
+Implicits: 1
+Used when you become Stunned
+{suffix}Gains 0.15 Charges per Second
+{tags:charm}{prefix}{range:0.564706}Also grants (265-350) Guard
+</Item>
+		<Item id="2">
+Rarity: UNIQUE
+Heart of the Well
+Diamond
+Item Level: 82
+Limited to: 1
+LevelReq: 0
+Implicits: 0
+{desecrated}Gain 12% of Damage as Extra Chaos Damage
+{desecrated}Damaging Ailments deal Damage 3% faster
+{desecrated}Recover 2% of maximum Life on Kill
+{desecrated}53% increased Energy Shield from Equipped Body Armour
+</Item>
+		<Item id="3">
+Rarity: RARE
+Heavenly Spark
+Sapphire
+Item Level: 80
+LevelReq: 0
+Implicits: 0
+14% increased maximum Energy Shield
+Add 11% of maximum Energy Shield to your Stun Threshold
+9% increased Duration of Damaging Ailments on Enemies
+9% increased Withered Magnitude
+</Item>
+		<Item id="5">
+Rarity: RARE
+Chimeric Coat
+Vile Robe
+Item Level: 81
+Energy Shield: 1056
+Quality: 23
+Sockets: S S S
+LevelReq: 65
+Implicits: 1
+{enchant}{rune}56% increased Armour, Evasion and Energy Shield
++118 to maximum Energy Shield
+141% increased Energy Shield
++37% to Fire Resistance
++31% to Cold Resistance
+Regenerate 29.6 Life per second
+Corrupted
+</Item>
+		<Item id="6">
+Rarity: UNIQUE
+Cursecarver
+Acrid Wand
+Item Level: 80
+Quality: 0
+Sockets: S S
+Rune: Hedgewitch Assandra's Rune of Wisdom
+Rune: Jiquani's Soul Core of Malediction
+LevelReq: 33
+Implicits: 4
+{enchant}{rune}+1 to Level of all Spell Skills
+{enchant}{rune}+1 to Level of all Curse Skills
+{enchant}{rune}Bonded: Archon recovery period expires 30% faster
+Grants Skill: Level 18 Decompose
+44% more Spell Damage
+{tags:caster_speed,caster,speed}18% increased Cast Speed
+{tags:resource,life}Lose 10 Life per enemy killed
+{tags:resource,mana}45% increased Mana Regeneration Rate
+{tags:curse}+4 to Level of Elemental Weakness Skills
+Corrupted
+</Item>
+		<Item id="7">
+Rarity: MAGIC
+Concentrated Ultimate Mana Flask of the Perpetual
+Crafted: true
+Prefix: {range:0.75}FlaskIncreasedRecoveryAmount6
+Suffix: {range:0.857}FlaskChargesAddedIncreasePercent5__
+Item Level: 65
+Quality: 11
+LevelReq: 60
+Implicits: 0
+{tags:flask}{prefix}{range:0.75}(66-70)% increased Amount Recovered
+{tags:flask}{suffix}{range:0.857143}(55-62)% increased Charges gained
+</Item>
+		<Item id="8">
+Rarity: UNIQUE
+Fireflower
+Solar Amulet
+Item Level: 80
+Catalyst: Xoph's
+CatalystQuality: 25
+LevelReq: 52
+Implicits: 2
+{enchant}Allocates Endless Blizzard
++13 to Spirit
+11% increased Rarity of Items found
+{tags:elemental,fire,gem}+4 to Level of all Fire Skills
+40% increased Mana Regeneration Rate
+{tags:elemental_damage,damage,elemental,fire}Take 100 Fire Damage when you Ignite an Enemy
+</Item>
+		<Item id="9">
+Rarity: UNIQUE
+Doedre's Tenure
+Stitched Gloves
+Item Level: 80
+Energy Shield: 55
+Quality: 14
+Sockets: S
+Rune: Fenumus' Rune of Draining
+LevelReq: 16
+Implicits: 1
+{enchant}{rune}20% increased Withered Magnitude
++30 to maximum Energy Shield
+100% increased Spell Damage
++15 to Intelligence
+Spells have +0.1 seconds to Total Cast Time
+</Item>
+		<Item id="10">
+Rarity: UNIQUE
+The Vertex
+Tribal Mask
+Item Level: 81
+Evasion: 243
+Energy Shield: 84
+Quality: 0
+Sockets: S
+LevelReq: 50
+Implicits: 1
+{enchant}{rune}15% increased Cost Efficiency
+Has no Attribute Requirements
+179% increased Evasion and Energy Shield
++17% to Chaos Resistance
+Skill Gems have no Attribute Requirements
+{tags:curse}+4 to Level of all Curse Skills
+Corrupted
+</Item>
+		<Item id="11">
+Rarity: RARE
+Onslaught Finger
+Prismatic Ring
+Item Level: 83
+LevelReq: 65
+Implicits: 1
++8% to all Elemental Resistances
+Adds 11 to 16 Physical Damage to Attacks
+35% increased Chaos Damage
++182 to Evasion Rating
++44% to Fire Resistance
++37% to Cold Resistance
+68% increased Mana Regeneration Rate
+</Item>
+		<Item id="12">
+Rarity: MAGIC
+Cautious Ultimate Life Flask of the Chemist
+Crafted: true
+Prefix: {range:1}FlaskIncreasedRecoveryOnLowLife5
+Suffix: {range:0.5}FlaskChargesUsed6
+Item Level: 83
+Quality: 20
+LevelReq: 66
+Implicits: 0
+{tags:flask}{prefix}{range:1}(91-100)% more Recovery if used while on Low Life
+{tags:flask}{suffix}{range:0.5}(30-32)% reduced Charges per use
+</Item>
+		<Item id="13">
+Rarity: UNIQUE
+Nascent Hope
+Thawing Charm
+Item Level: 80
+Quality: 0
+LevelReq: 12
+Implicits: 1
+Used when you become Frozen
+{tags:flask}{range:1}(20-25)% Chance to gain a charge when you kill an enemy
+{tags:charm}Energy Shield Recharge starts on use
+</Item>
+		<Item id="14">
+Rarity: UNIQUE
+The Fall of the Axe
+Silver Charm
+Item Level: 80
+Quality: 0
+LevelReq: 10
+Implicits: 1
+Used when you are affected by a Slow
+{tags:charm}Grants Onslaught during effect
+</Item>
+		<Item id="15">
+Rarity: UNIQUE
+Sunsplinter
+Array Buckler
+Item Level: 72
+Evasion: 452
+Quality: 0
+Sockets: S S
+LevelReq: 59
+Implicits: 3
+{enchant}{rune}Hits against you have 50% reduced Critical Damage Bonus
+{enchant}{rune}+22% to Lightning Resistance
+Grants Skill: Parry
+235% increased Evasion Rating
++1 to Level of all Fire Skills
++2 to Level of all Cold Skills
++1 to Level of all Lightning Skills
++1% to Maximum Fire Resistance
++3% to Maximum Cold Resistance
++2% to Maximum Lightning Resistance
+Corrupted
+</Item>
+		<Item id="16">
+Rarity: RARE
+Onslaught Bind
+Mail Belt
+Item Level: 82
+Charm Slots: 2
+LevelReq: 60
+Implicits: 2
+12% reduced Flask Charges used
+Has 2 Charm Slots
++95 to maximum Mana
+39% increased Life Recovery from Flasks
++48% to Lightning Resistance
++28% to Chaos Resistance
++43% to Fire Resistance
+</Item>
+		<Item id="17">
+Rarity: RARE
+Dread Turn
+Prismatic Ring
+Item Level: 82
+LevelReq: 63
+Implicits: 1
++10% to all Elemental Resistances
+38% increased Cold Damage
+36% increased Chaos Damage
++133 to maximum Life
++35% to Cold Resistance
++40% to Lightning Resistance
+66% increased Mana Regeneration Rate
+</Item>
+		<Item id="18">
+Rarity: UNIQUE
+Windscream
+Feathered Sandals
+Item Level: 79
+Energy Shield: 96
+Quality: 20
+Sockets: S
+Rune: Farrul's Rune of the Chase
+LevelReq: 33
+Implicits: 2
+{enchant}{rune}5% increased Movement Speed
+{enchant}+24% to Cold Resistance
+19% increased Movement Speed
+96% increased Energy Shield
++14 to Intelligence
+Curse Skills have 18% increased Cast Speed
+Curses have no Activation Delay
+Whispers of Doom
+Corrupted
+</Item>
+		<ItemSet id="1" title="01 | EW 40 | Ready + runes + anoint" weaponSet="1">
+			<Slot itemId="6" itemPbURL="" name="Weapon 1" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+			<Slot itemId="15" itemPbURL="" name="Weapon 2" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+			<Slot itemId="10" itemPbURL="" name="Helmet" />
+			<Slot itemId="5" itemPbURL="" name="Body Armour" />
+			<Slot itemId="9" itemPbURL="" name="Gloves" />
+			<Slot itemId="18" itemPbURL="" name="Boots" />
+			<Slot itemId="8" itemPbURL="" name="Amulet" />
+			<Slot itemId="11" itemPbURL="" name="Ring 1" />
+			<Slot itemId="17" itemPbURL="" name="Ring 2" />
+			<Slot itemId="0" itemPbURL="" name="Ring 3" />
+			<Slot itemId="16" itemPbURL="" name="Belt" />
+			<Slot active="false" itemId="13" itemPbURL="" name="Charm 1" />
+			<Slot active="false" itemId="4" itemPbURL="" name="Charm 2" />
+			<Slot active="false" itemId="14" itemPbURL="" name="Charm 3" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 4" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 5" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 6" />
+			<Slot active="false" itemId="12" itemPbURL="" name="Flask 1" />
+			<Slot active="false" itemId="7" itemPbURL="" name="Flask 2" />
+			<Slot itemId="0" itemPbURL="" name="Arm 1" />
+			<Slot itemId="0" itemPbURL="" name="Arm 2" />
+			<Slot itemId="0" itemPbURL="" name="Leg 1" />
+			<Slot itemId="0" itemPbURL="" name="Leg 2" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+			<SocketIdURL itemPbURL="" name="Jewel 32671" nodeId="32671" />
+			<SocketIdURL itemPbURL="" name="Jewel 36130" nodeId="36130" />
+			<SocketIdURL itemPbURL="" name="Jewel 47055" nodeId="47055" />
+			<RuneSlot runeName="None" slotName="Helmet Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+			<RuneSlot runeName="None" slotName="Gloves Rune #1" />
+			<RuneSlot runeName="None" slotName="Boots Rune #1" />
+		</ItemSet>
+		<ItemSet id="2" title="02 | EW 37 | Before +2 wand and +1 anoint" weaponSet="1">
+			<Slot itemId="21" itemPbURL="" name="Weapon 1" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+			<Slot itemId="15" itemPbURL="" name="Weapon 2" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+			<Slot itemId="10" itemPbURL="" name="Helmet" />
+			<Slot itemId="5" itemPbURL="" name="Body Armour" />
+			<Slot itemId="23" itemPbURL="" name="Gloves" />
+			<Slot itemId="24" itemPbURL="" name="Boots" />
+			<Slot itemId="22" itemPbURL="" name="Amulet" />
+			<Slot itemId="11" itemPbURL="" name="Ring 1" />
+			<Slot itemId="17" itemPbURL="" name="Ring 2" />
+			<Slot itemId="0" itemPbURL="" name="Ring 3" />
+			<Slot itemId="16" itemPbURL="" name="Belt" />
+			<Slot active="false" itemId="13" itemPbURL="" name="Charm 1" />
+			<Slot active="false" itemId="4" itemPbURL="" name="Charm 2" />
+			<Slot active="false" itemId="14" itemPbURL="" name="Charm 3" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 4" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 5" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 6" />
+			<Slot active="false" itemId="12" itemPbURL="" name="Flask 1" />
+			<Slot active="false" itemId="7" itemPbURL="" name="Flask 2" />
+			<Slot itemId="0" itemPbURL="" name="Arm 1" />
+			<Slot itemId="0" itemPbURL="" name="Arm 2" />
+			<Slot itemId="0" itemPbURL="" name="Leg 1" />
+			<Slot itemId="0" itemPbURL="" name="Leg 2" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+			<SocketIdURL itemPbURL="" name="Jewel 32671" nodeId="32671" />
+			<SocketIdURL itemPbURL="" name="Jewel 36130" nodeId="36130" />
+			<SocketIdURL itemPbURL="" name="Jewel 47055" nodeId="47055" />
+			<RuneSlot runeName="None" slotName="Helmet Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+			<RuneSlot runeName="None" slotName="Gloves Rune #1" />
+			<RuneSlot runeName="None" slotName="Boots Rune #1" />
+		</ItemSet>
+		<ItemSet id="3" title="03 | EW 40 | Zantipi + Perfect Storm | Tree 02" weaponSet="1">
+			<Slot itemId="6" itemPbURL="" name="Weapon 1" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 1 Set 3" />
+			<Slot itemId="25" itemPbURL="" name="Weapon 2" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Swap" />
+			<Slot itemId="0" itemPbURL="" name="Weapon 2 Set 3" />
+			<Slot itemId="10" itemPbURL="" name="Helmet" />
+			<Slot itemId="5" itemPbURL="" name="Body Armour" />
+			<Slot itemId="9" itemPbURL="" name="Gloves" />
+			<Slot itemId="26" itemPbURL="" name="Boots" />
+			<Slot itemId="8" itemPbURL="" name="Amulet" />
+			<Slot itemId="11" itemPbURL="" name="Ring 1" />
+			<Slot itemId="17" itemPbURL="" name="Ring 2" />
+			<Slot itemId="0" itemPbURL="" name="Ring 3" />
+			<Slot itemId="16" itemPbURL="" name="Belt" />
+			<Slot active="false" itemId="13" itemPbURL="" name="Charm 1" />
+			<Slot active="false" itemId="4" itemPbURL="" name="Charm 2" />
+			<Slot active="false" itemId="14" itemPbURL="" name="Charm 3" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 4" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 5" />
+			<Slot active="false" itemId="0" itemPbURL="" name="Charm 6" />
+			<Slot active="false" itemId="12" itemPbURL="" name="Flask 1" />
+			<Slot active="false" itemId="7" itemPbURL="" name="Flask 2" />
+			<Slot itemId="0" itemPbURL="" name="Arm 1" />
+			<Slot itemId="0" itemPbURL="" name="Arm 2" />
+			<Slot itemId="0" itemPbURL="" name="Leg 1" />
+			<Slot itemId="0" itemPbURL="" name="Leg 2" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 1" />
+			<Slot itemId="0" itemPbURL="" name="Prospero's Coin 2" />
+			<SocketIdURL itemPbURL="" name="Jewel 32671" nodeId="32671" />
+			<SocketIdURL itemPbURL="" name="Jewel 36130" nodeId="36130" />
+			<SocketIdURL itemPbURL="" name="Jewel 47055" nodeId="47055" />
+			<RuneSlot runeName="None" slotName="Helmet Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #1" />
+			<RuneSlot runeName="None" slotName="Body Armour Rune #2" />
+			<RuneSlot runeName="None" slotName="Gloves Rune #1" />
+			<RuneSlot runeName="None" slotName="Boots Rune #1" />
+		</ItemSet>
+	</Items>
+	<Notes>96 | 2026-12-23. Purchased gear, not an equipped character snapshot.
+Items 01: planned with the two wand augments, Endless Blizzard on the previously owned Fireflower, glove socket + Draining rune and optional movement rune. Gloves at current 14 quality.
+Items 02: as copied, no wand/glove/boot augments or amulet anoint assumed. Both use the target tree, Despair and full support links.
+EW 20/23 + Vertex 4 + Cursecarver 4 + shield 4 + Fireflower 5 + wand augments 2 + anoint 1 = 40.
+Jewels: 32671 Sovereign, 36130 Sapphire, 47055 Heart of the Well. Config 1/3/4 simulate Aegis 3 + Bewitchment 3, including -5 enemy chaos res for a cursed enemy. Use Config 2 when PoB natively supports affinity. No extra stacks from purple flames.
+Belt resistances are final values. Chest augment values combined. No bonded effects assumed. No flask or charm effects. 2 charm slots plus Act 2 reward.
+PoB may not simulate every timing or campaign effect. Keep the bow saved separately.
+Tree 01 with Items 01 or 02: bought shield, no change to defence augments. Tree 02 with Items 03 only: change six Dexterity nodes to Intelligence after adding Perfect Storm to boots and replacing lightning resistance on shield with Zantipi. No passive points saved.</Notes>
+	<Skills activeSkillSet="1" defaultGemLevel="normalMaximum" defaultGemQuality="nil" showLegacyGems="false" showSupportGemTypes="ALL" sortGemsByDPS="true" sortGemsByDPSField="CombinedDPS">
+		<SkillSet id="1" title="EW 40 | Despair 27">
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true" source="Tree:50098">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemAscendancyIntoTheBreach" level="20" nameSpec="Into the Breach" quality="0" skillId="IntoTheBreachPlayer" variantId="IntoTheBreach" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemInterludeTwo" level="1" nameSpec="Remnant Resonance" quality="0" skillId="SupportInterludePlayerTwo" variantId="RemnantPotencySupportTwo" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDissipateTwo" level="1" nameSpec="Harmonic Remnants II" quality="0" skillId="SupportFleetingRemnantsPlayerTwo" variantId="FleetingRemnantsSupportTwo" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemAdditionalRemnantTwo" level="1" nameSpec="Abundant Remnants II" quality="0" skillId="SupportAdditionalRemnantTwoPlayer" variantId="AdditionalRemnantTwoSupport" />
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="nil" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="false" slot="Weapon 1" source="Item:6:Cursecarver, Acrid Wand">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemCorpseCloud" level="18" nameSpec="Decompose" quality="0" skillId="CorpseCloudPlayer" variantId="CorpseCloud" />
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="nil" mainActiveSkillCalcs="nil" set1="true" set2="false" set3="false" slot="Weapon 2" source="Default Attack">
+				<Gem corruptLevel="0" corrupted="false" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemParry" level="20" nameSpec="Parry" quality="0" skillId="ParryPlayer" variantId="Parry" />
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="2" mainActiveSkillCalcs="2" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="true" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SkillGemElementalWeakness" level="20" nameSpec="Elemental Weakness" quality="23" skillId="ElementalWeaknessPlayer" variantId="ElementalWeakness" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemDoedresUndoing" level="1" nameSpec="Doedre's Undoing" quality="0" skillId="SupportDoedresUndoingPlayer" variantId="DoedresUndoingSupport" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemImpendingDoomTwo" level="1" nameSpec="Imminent Doom" quality="0" skillId="SupportImpendingDoomTwoPlayer" variantId="ImpendingDoomTwoSupport" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" level="1" nameSpec="Efficiency II" quality="0" skillId="SupportEfficiencyPlayerTwo" variantId="EfficiencySupportTwo" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemSpellCascade" level="1" nameSpec="Spell Cascade" quality="0" skillId="SupportSpellCascadePlayer" variantId="SpellCascadeSupport" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemWitheringTouch" level="1" nameSpec="Withering Touch" quality="0" skillId="SupportWitheringTouchPlayer" variantId="WitheringTouchSupport" />
+			</Skill>
+			<Skill enabled="true" includeInFullDPS="nil" label="" mainActiveSkill="1" mainActiveSkillCalcs="1" set1="true" set2="true" set3="true">
+				<Gem corruptLevel="0" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SkillGemDespair" level="19" nameSpec="Despair" quality="20" skillId="DespairPlayer" variantId="Despair" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemInspirationTwo" level="1" nameSpec="Efficiency II" quality="0" skillId="SupportEfficiencyPlayerTwo" variantId="EfficiencySupportTwo" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gem/SupportGemRitualisticCurse" level="1" nameSpec="Ritualistic Curse" quality="0" skillId="SupportRitualisticCursePlayer" variantId="RitualisticCurseSupport" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemHeightenedCurse" level="1" nameSpec="Heightened Curse" quality="0" skillId="SupportCurseEffectPlayer" variantId="CurseEffectSupport" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemPersistenceTwo" level="1" nameSpec="Prolonged Duration II" quality="0" skillId="ProlongedDurationSupportPlayerTwo" variantId="ProlongedDurationSupportTwo" />
+				<Gem corruptLevel="nil" corrupted="nil" count="1" enableGlobal1="true" enableGlobal2="true" enabled="true" gemId="Metadata/Items/Gems/SupportGemChaosMastery" level="1" nameSpec="Chaos Mastery" quality="0" skillId="SupportChaosMasteryPlayer" variantId="ChaosMasterySupport" />
+			</Skill>
+		</SkillSet>
+	</Skills>
+	<Tree activeSpec="1">
+		<Spec ascendClassId="3" ascendancyInternalId="Monk3" classId="10" classInternalId="10" masteryEffects="" nodes="74,116,517,1347,1506,2254,3215,3251,3463,3492,3781,4059,4328,4925,5186,6715,6800,7855,8540,8569,8616,8908,9642,9654,10131,10382,11604,11672,11771,12367,12419,13711,13909,14231,14354,14446,14543,14666,14725,14793,15885,15975,17366,17386,18913,18970,19112,19355,19359,19779,20782,21336,22219,22820,24165,24475,25557,26762,26885,28229,29361,29408,30562,30762,31037,31765,31888,31950,32438,32545,32671,34233,34300,34473,34570,34866,35095,35380,36130,36358,39037,39987,40985,41029,41372,41886,42339,42999,43281,44373,44683,45230,46034,46213,46554,46819,47055,47177,47344,47359,47614,47976,48030,48198,48343,48736,49123,49220,49308,49512,50098,50485,50755,51934,52191,52245,52395,52660,52980,54425,54883,55149,55625,56045,56063,57710,57724,58022,58329,59451,59538,59759,59775,60974,61027,61196,61403,61559,61963,62230,62436,62984,63074,63891,64768" secondaryAscendClassId="nil" treeVersion="1_0" title="01 | Current shield | 6 STR 10 DEX 16 INT">
+			<Sockets>
+				<Socket itemId="3" nodeId="36130" />
+				<Socket itemId="2" nodeId="47055" />
+				<Socket itemId="1" nodeId="32671" />
+			</Sockets>
+			<Overrides>
+				<VariantOverride effectId="48096" nodeId="3781" />
+				<VariantOverride effectId="664" nodeId="52395" />
+				<AttributeOverride dexNodes="3251,4059,10131,14446,46554,47976,48736,59538,61403,61196" intNodes="3463,4328,8616,11672,14543,15885,24165,25557,39037,41029,46034,46819,47177,49512,57710,31765" strNodes="8569,10382,11604,31950,56045,58329" />
+			</Overrides>
+		</Spec>
+		<Spec ascendClassId="3" ascendancyInternalId="Monk3" classId="10" classInternalId="10" masteryEffects="" nodes="74,116,517,1347,1506,2254,3215,3251,3463,3492,3781,4059,4328,4925,5186,6715,6800,7855,8540,8569,8616,8908,9642,9654,10131,10382,11604,11672,11771,12367,12419,13711,13909,14231,14354,14446,14543,14666,14725,14793,15885,15975,17366,17386,18913,18970,19112,19355,19359,19779,20782,21336,22219,22820,24165,24475,25557,26762,26885,28229,29361,29408,30562,30762,31037,31765,31888,31950,32438,32545,32671,34233,34300,34473,34570,34866,35095,35380,36130,36358,39037,39987,40985,41029,41372,41886,42339,42999,43281,44373,44683,45230,46034,46213,46554,46819,47055,47177,47344,47359,47614,47976,48030,48198,48343,48736,49123,49220,49308,49512,50098,50485,50755,51934,52191,52245,52395,52660,52980,54425,54883,55149,55625,56045,56063,57710,57724,58022,58329,59451,59538,59759,59775,60974,61027,61196,61403,61559,61963,62230,62436,62984,63074,63891,64768" secondaryAscendClassId="nil" treeVersion="1_0" title="02 | Zantipi only | 6 STR 4 DEX 22 INT">
+			<Sockets>
+				<Socket itemId="3" nodeId="36130" />
+				<Socket itemId="2" nodeId="47055" />
+				<Socket itemId="1" nodeId="32671" />
+			</Sockets>
+			<Overrides>
+				<VariantOverride effectId="48096" nodeId="3781" />
+				<VariantOverride effectId="664" nodeId="52395" />
+				<AttributeOverride dexNodes="3251,4059,10131,14446" intNodes="3463,4328,8616,11672,14543,15885,24165,25557,39037,41029,46034,46819,47177,49512,57710,31765,46554,47976,48736,59538,61403,61196" strNodes="8569,10382,11604,31950,56045,58329" />
+			</Overrides>
+		</Spec>
+	</Tree>
+</PathOfBuilding2>

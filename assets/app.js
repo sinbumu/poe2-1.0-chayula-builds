@@ -163,53 +163,27 @@ if (wayTool) {
   renderWaystones()
 }
 
-const doPlan = document.querySelector('#do-plan')
-if (doPlan) {
-  const storageKey = 'poe2.chayula.doedre.v2'
-  const record = doPlan.dataset.record
-  const fields = [...doPlan.querySelectorAll('input, select')]
-  const result = doPlan.querySelector('output')
-  const status = doPlan.querySelector('[role=status]')
-  const amount = new Intl.NumberFormat('ko-KR', {maximumFractionDigits: 2})
-  const storageWarning = () => {
-    status.textContent = '브라우저 저장소를 사용할 수 없어 현재 화면에서만 변경됩니다.'
+const transition = document.querySelector('#do-ready')
+if (transition) {
+  const key = 'doedre-ready-96-v1'
+  const steps = [...transition.querySelectorAll('input[type=checkbox]')]
+  const status = transition.querySelector('[role=status]')
+  function updateSteps() {
+    const done = steps.filter(step => step.checked).map(step => step.name)
+    status.textContent = done.length + ' / ' + steps.length + ' 완료 · '
+    try {
+      localStorage.setItem(key, JSON.stringify(done))
+      status.textContent += '이 브라우저에 저장됨'
+    } catch {
+      status.textContent += '현재 화면에서만 표시됨'
+    }
   }
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey)) || {}
-    for (const field of fields) {
-      if (field.disabled || field.readOnly) continue
-      if (saved.record !== record && field.name !== 'funds') continue
-      if (field.type === 'checkbox') field.checked = saved[field.name] === true
-      else if (typeof saved[field.name] === 'string') field.value = saved[field.name]
-    }
+    const saved = JSON.parse(localStorage.getItem(key) || '[]')
+    for (const step of steps) step.checked = Array.isArray(saved) && saved.includes(step.name)
   } catch {
-    storageWarning()
+    status.textContent = '저장된 상태를 읽을 수 없습니다.'
   }
-
-  function updatePlan() {
-    const data = Object.fromEntries(fields.map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value]))
-    if (fields.some(f => !f.validity.valid)) {
-      result.textContent = '자본과 가격을 0 이상으로 입력하세요.'
-      return
-    }
-    const prices = Object.entries(data).filter(([, value]) => typeof value === 'string')
-    const paid = prices.reduce((sum, [key, price]) => data[key + 'Bought'] ? sum + Number(price) : sum, 0)
-    const {funds, jewel, extra, oil, ...items} = Object.fromEntries(prices)
-    const first = Object.values(items).reduce((total, value) => total + Number(value), 0)
-    const second = first + Number(oil)
-    const total = second + Number(jewel) + Number(extra)
-    const left = Math.round((Number(funds) - total) * 100) / 100
-    result.textContent = '1차 ' + amount.format(first) + '딥 · 2차 누적 ' + amount.format(second) +
-      '딥 · 선택품과 여유분 포함 ' + amount.format(total) + '딥 · 구매 완료 ' + amount.format(paid) + '딥 · ' +
-      (left < 0 ? '예산 초과 ' : '잔액 ') + amount.format(Math.abs(left)) + '딥'
-    result.classList.toggle('tight', left < 30)
-    try {
-      localStorage.setItem(storageKey, JSON.stringify({...data, record}))
-    } catch {
-      storageWarning()
-    }
-  }
-  doPlan.querySelectorAll('[hidden]').forEach(el => { el.hidden = false })
-  doPlan.addEventListener('input', updatePlan)
-  updatePlan()
+  transition.addEventListener('change', updateSteps)
+  updateSteps()
 }
