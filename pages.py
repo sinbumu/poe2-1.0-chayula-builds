@@ -71,7 +71,7 @@ def layout(slug, content, subtitle='', *, level=None):
 <meta name="description" content="{name}의 PoE 2 시즌 노트 · {e(c['build'])} 빌드, 장비 검색과 파밍 일지">
 <title>{title} · {name} | PoE 2 시즌 노트</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css"><script src="app.js?v=20261222-2" defer></script>
+<link rel="stylesheet" href="style.css"><script src="app.js?v=20261223-1" defer></script>
 </head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap topline">

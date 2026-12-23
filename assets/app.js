@@ -165,7 +165,7 @@ if (wayTool) {
 
 const doPlan = document.querySelector('#do-plan')
 if (doPlan) {
-  const storageKey = 'poe2.chayula.doedre.v1'
+  const storageKey = 'poe2.chayula.doedre.v2'
   const record = doPlan.dataset.record
   const fields = [...doPlan.querySelectorAll('input, select')]
   const result = doPlan.querySelector('output')
@@ -188,19 +188,21 @@ if (doPlan) {
 
   function updatePlan() {
     const data = Object.fromEntries(fields.map(f => [f.name, f.type === 'checkbox' ? f.checked : f.value]))
-    const {funds, jewel, flower, helmet, jewelBought, flowerBought} = data
-    if (fields.some(f => !f.validity.valid || (!f.value && f.name !== 'funds'))) {
+    if (fields.some(f => !f.validity.valid)) {
       result.textContent = '자본과 가격을 0 이상으로 입력하세요.'
       return
     }
-    const spent = (jewelBought ? +jewel : 0) + (flowerBought ? +flower : 0)
-    const total = +jewel + +flower + +helmet
-    const left = Math.round((funds - total) * 100) / 100
-    const report = left < 0 ? '예산 초과' : left < 30 ? '예비비 부족' : '예비비 확보'
-    result.textContent = '구매 완료 ' + amount.format(spent) + '딥 · 구매 예정 ' +
-      amount.format(total - spent) + '딥 · ' +
-      (funds ? '예상 잔액 ' + amount.format(left) + '딥 · ' + report : '구매 전 자본을 입력하면 잔액이 표시됩니다.')
-    result.classList.toggle('tight', !!funds && left < 30)
+    const prices = Object.entries(data).filter(([, value]) => typeof value === 'string')
+    const paid = prices.reduce((sum, [key, price]) => data[key + 'Bought'] ? sum + Number(price) : sum, 0)
+    const {funds, jewel, extra, oil, ...items} = Object.fromEntries(prices)
+    const first = Object.values(items).reduce((total, value) => total + Number(value), 0)
+    const second = first + Number(oil)
+    const total = second + Number(jewel) + Number(extra)
+    const left = Math.round((Number(funds) - total) * 100) / 100
+    result.textContent = '1차 ' + amount.format(first) + '딥 · 2차 누적 ' + amount.format(second) +
+      '딥 · 선택품과 여유분 포함 ' + amount.format(total) + '딥 · 구매 완료 ' + amount.format(paid) + '딥 · ' +
+      (left < 0 ? '예산 초과 ' : '잔액 ') + amount.format(Math.abs(left)) + '딥'
+    result.classList.toggle('tight', left < 30)
     try {
       localStorage.setItem(storageKey, JSON.stringify({...data, record}))
     } catch {

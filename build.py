@@ -23,6 +23,9 @@ ASSETS.update(f'{name}.{ext}' for name in (
 ) for ext in ('xml', 'txt'))
 
 
+ASSETS.update({'EW40-96.xml', 'EW40-96.txt'})
+
+
 class Page(HTMLParser):
     def __init__(self, content):
         super().__init__()
