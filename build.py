@@ -24,6 +24,7 @@ ASSETS.update(f'{name}.{ext}' for name in (
 
 
 ASSETS.update({'EW40-96.xml', 'EW40-96.txt', 'EW40-Ready-96.xml', 'EW40-Ready-96.txt', 'EW40-Tree.svg'})
+ASSETS.update({'EW40-Swap-96.xml', 'EW40-Swap-96.txt', 'EW40-Swap-Tree.svg'})
 
 
 class Page(HTMLParser):

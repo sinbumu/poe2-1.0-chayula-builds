@@ -31,5 +31,12 @@
   "currency": "https://poe.ninja/poe2/economy/conquerorsofwraeclast/currency",
   "ninja": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&allskills=Doedre%27s+Undoing&items=Sunsplinter%2CCursecarver%2CFireflower%2CThe+Vertex%2CHeart+of+the+Well&min-level=96&max-level=96&sort=dps",
   "ref1": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/ka_stefanos-2504/malynamanana",
-  "ref2": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/BlackDeathBE-0559/BDConquerorsMonk"
+  "ref2": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/BlackDeathBE-0559/BDConquerorsMonk",
+  "bene": "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYq9mTfhzdQFSjpKJZUFYP7yhrdzZrza0qDwalMDUBhkDNCU6GqYgsS8FKBwWmZOSWoRSCK2NrYWALHW2aVuAAAA",
+  "ard": "https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast/H4sIAAAAAAACCqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1VHKS8xNBYq9mdryeumW15MbXs_d82buDIXXa3a8mTZRSUeppLIAJP96w8o3s3ZAhRWAvLc9K4CyINOBhkdXw9Ql5qUAhdMyc0pSiyASmSlA4dSKgpzM5MwSPZCGeEMDAxMDQ0NjAyOg2rLEnNJUkPtyM4GOM7GorY2tjUUyoloptbA0syA3Na8kHkkQiVlUmpcaX5yfnJ1aUgw3yLAWBACBsdbUAAEAAA",
+  "frogBase": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&allskills=Doedre%27s+Undoing&items=Sunsplinter%2CCursecarver%2CFireflower%2CThe+Vertex&sort=dps",
+  "frogMove": "https://poe.ninja/poe2/builds/conquerorsofwraeclast?class=Acolyte+of+Chayula&allskills=Doedre%27s+Undoing&items=Sunsplinter%2CCursecarver%2CFireflower%2CThe+Vertex&skills=Tear+Through+Reality&sort=dps",
+  "build0": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/%EB%9D%BC%EB%95%8C%EB%8A%94%EB%A7%90%EC%9D%B4%EC%97%AC-4062/%ED%8F%AC%EB%A0%88%EB%B2%84%EB%AA%BD%EC%BF%A0",
+  "build1": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/%ED%9B%88-2238/%EC%95%84%EB%9D%BC%EB%AF%B8%EC%8A%A4",
+  "build2": "https://poe.ninja/poe2/builds/conquerorsofwraeclast/character/%ED%8E%A9%EC%8B%9C%EC%A0%9C%EB%A1%9C%EC%8A%88%EA%B0%80%EB%9D%BC%EC%9E%84-8267/PEPSIMONKK"
 }
