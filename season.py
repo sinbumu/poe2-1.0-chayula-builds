@@ -23,6 +23,7 @@ def read(name):
 
 
 character = read('current')
+bow = read('bow')
 journal = read('journal')
 trades = read('trades')
 
@@ -180,7 +181,7 @@ def decode(url, max_level):
 def searches(group):
     for label, ref in group['searches']:
         url = original[ref - 1] if isinstance(ref, int) and ref > 0 else ref
-        limit = group.get('maxLevel', character['level'])
+        limit = group.get('maxLevel', bow['level'])
         kind, detail = decode(url, limit)
         if not kind.endswith(('룬','영혼 핵','우상')):
             query = json.loads(parse_qs(urlsplit(url).query)['q'][0])['query']

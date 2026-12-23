@@ -340,3 +340,10 @@ output b {margin-left: 5px}
   nav a:nth-child(-n+2) {grid-column:span 3}
   nav a:nth-child(3) {grid-column:span 4}
 }
+
+#rings select {font:inherit;color:var(--text);background:#22222c;border:1px solid #494453;padding:9px;border-radius:8px;max-width:100%;margin:12px 14px 6px 0}
+#rings output {color:#92e7bc;padding:12px 0;white-space:pre-wrap;font-variant-numeric:tabular-nums}
+#rings output.shortfall {color:#ffad91}
+#rings input:disabled {opacity:.4}
+#rings button {padding:8px 14px}
+#rings input[type=checkbox] {display:inline-block; width:16px; height:16px; margin:0 4px; vertical-align:middle; accent-color:var(--accent)}

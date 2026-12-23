@@ -206,7 +206,7 @@ def guide():
             ('https://poe2db.tw/us/Pale_Sovereigns_Demand', '군주 주얼'),
             ('https://gall.dcinside.com/mgallery/board/view/?id=poe2&no=491678&exception_mode=recommend&page=1', '절망 40 공략'),
             ('https://claude.ai/artifact/2k1JtL99pttEHTVHbx2Yii#budget', '냥현이 가이드')]
-    return layout('doedre', panel('gem', '원소 약화 40 · 파밍 중', intro, more('#upgrades', '다음 장비'))
+    return layout('transition', panel('gem', '원소 약화 40 · 파밍 중', intro, more('#upgrades', '다음 장비'))
                   + panel('gear', '다음 장비 · 마법봉 우선', upgrades, more('#pob', 'PoB 비교'), anchor='upgrades')
                   + panel('target', '97~100레벨 · 패기와 에너지 보호막', growth, anchor='growth')
                   + panel('star', 'PoB 비교 방법', pob, more('EW40-Farm-96-100.txt', '코드 열기'), anchor='pob')

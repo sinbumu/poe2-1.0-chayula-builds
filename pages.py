@@ -4,10 +4,10 @@ from html import escape as e
 
 import season as s
 from icons import icon
-from season import character as c, external, inline
+from season import bow as c, external, inline
 
 NAV = {'index': '캐릭터', 'trade': '거래소', 'builds': '빌드 비교',
-       'doedre': '빠구리 전환 수첩', 'field': '실전 수첩', 'farm': '파밍 일지', 'history': '변경 기록'}
+       'field': '실전 수첩', 'farm': '파밍 일지', 'history': '변경 기록'}
 RESISTS = [('fire', '화염'), ('ice', '냉기'), ('bolt', '번개'), ('chaos', '카오스')]
 GROUPS = {g['id']: g for g in s.trades}
 
@@ -43,9 +43,25 @@ def loot(group):
     return f'<span aria-hidden="true" class="loot {e(group["icon"])}"></span>'
 
 
+def archive_menu():
+    return panel('book', '이전 빌드 보관함', '<div class="jumps">' + ''.join(
+        f'<a href="{slug}.html">{label}</a>' for slug, label in [
+            ('bow-index', '독활 캐릭터'), ('bow-trade', '독활 거래소'), ('bow-builds', '독활 비교와 PoB'),
+            ('bow-field', '독활 실전 수첩'), ('transition', '빠구리 전환 기록')]) + '</div>')
+
+
 def layout(slug, content, subtitle='', *, level=None):
+    archive = slug.startswith('bow-') or slug == 'transition'
+    c = s.bow if slug.startswith('bow-') else s.character
     name = e(c['name'])
-    title = NAV[slug]
+    title = '전환 당시 기록' if slug == 'transition' else NAV[slug.removeprefix('bow-')]
+    if archive:
+        title = ('독활 · ' if slug.startswith('bow-') else '빠구리 · ') + title
+        if slug.startswith('bow-'):
+            for key in ('index', 'trade', 'field', 'builds'):
+                content = content.replace(f'href="{key}.html', f'href="bow-{key}.html')
+        subtitle = '이전 세팅의 기록입니다. 현재 추천은 캐릭터 탭에서 확인하세요.'
+        content = archive_menu() + content
     menu = []
     for page, label in NAV.items():
         active = ' aria-current="page"' if page == slug else ''
@@ -71,7 +87,7 @@ def layout(slug, content, subtitle='', *, level=None):
 <meta name="description" content="{name}의 PoE 2 시즌 노트 · {e(c['build'])} 빌드, 장비 검색과 파밍 일지">
 <title>{title} · {name} | PoE 2 시즌 노트</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css"><script src="app.js?v=20261224-1" defer></script>
+<link rel="stylesheet" href="style.css?v=20261224-2"><script src="app.js?v=20261224-2" defer></script>
 </head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap topline">
@@ -602,7 +618,7 @@ def home():
     body = f'<p>{e(c["plan"])}</p>{note(c["tip"])}{gear}'
     gems = panel('gem', '닌자 장착 젬 · 96레벨', table([['스킬', '기록 당시 연결', '사용법'], *c['gems']]), more('#farm-gems','젬 진행 상황'), 'gems')
     lead = panel('target', '96레벨 · 격노 미트와 마난 룬 장착', '<p><b>닌자 독 폭발 DOT 2.3M</b> · 이중 타락 3홈 전도성 균열, 낮은 역치와 분광기 +2 적용 완료. 혼백 창은 유지하고 장화와 투구로 생존을 보강합니다.</p><div class="jumps"><a href="#current-shop">거래소</a><a href="#farm-plan">6딥 방어구 비교</a><a href="Live-96.txt">통합 PoB 코드</a><a href="Live-96.xml" download>XML ↓</a><a href="#passive98">97~98레벨</a><a href="#farm-jewels">다음 주얼</a><a href="#equipment">장착 장비</a><a href="#gems">현재 젬</a><a href="farm.html">파밍 일지</a></div>')
-    return layout('index', lead + dashboard + mapping_plan() + panel('gear', '닌자 장비 · 96레벨', body, more('trade.html','거래소'), 'equipment') + gems)
+    return layout('bow-index', lead + dashboard + mapping_plan() + panel('gear', '닌자 장비 · 96레벨', body, more('trade.html','거래소'), 'equipment') + gems)
 
 
 def trade_panel(group):
@@ -670,7 +686,7 @@ def trade():
     body += ''.join(trade_panel(g) for g in s.trades if g['id'] not in active)
     body += bow_craft() + '</details>'
     body += f'<div class="guide">{more("history.html#old-trade","Lv. 60 과거 거래 검색")}</div>'
-    return layout('trade', body, '정복자 일반 리그 · 즉시 구입 · 낮은 가격순')
+    return layout('bow-trade', body, '정복자 일반 리그 · 즉시 구입 · 낮은 가격순')
 
 
 def build_comparison():
@@ -687,7 +703,7 @@ def build_comparison():
     body += '<details><summary>교체 전 기록 · 당시 장비 기준 견적과 젬, 전도성 균열과 원죄 비교</summary>' + coward_plan() + budget_plan() + gem_plan() + rift_plan() + '</details>'
     body += panel('book', '시즌 초 세 빌드', note('2026년 12월 13일 초기 조사입니다. 능력치와 시세는 당시 기준입니다.') +
                   f'<p>{inline(s.builds.splitlines()[2])}</p>' + table(s.comparisons) + options)
-    return layout('builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
+    return layout('bow-builds', body, '현재 독활의 다음 투자와 시즌 초 빌드 비교를 함께 봅니다.')
 
 
 def history():
@@ -696,7 +712,7 @@ def history():
         when = '2026.12.13' if date == '12/13' else date
         timeline += f'''<li><small>{e(when)} KST</small><div><h3>{e(stage)}</h3>
             <p>{e(change)}</p><p>{e(reason)}</p></div></li>'''
-    body = panel('date', '시즌 변경 내역', f'<ol class="timeline">{timeline}</ol>')
+    body = archive_menu() + panel('date', '시즌 변경 내역', f'<ol class="timeline">{timeline}</ol>')
     now = [f'{c[k]:,}' for k in ('life', 'es')] + [f'{c["evasion"]:,}']
     now += [' / '.join(str(min(c['chaosCap'] if i == 3 else c['cap'], n)) for i, n in enumerate(c['uncapped'])) + '%',
             f"{c['str']} / {c['dex']} / {c['int']}", f"{c['mana']} / {c['spirit']}"]

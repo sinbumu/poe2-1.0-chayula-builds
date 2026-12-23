@@ -49,10 +49,11 @@ def market_url(query):
     return 'https://poe.kakaogames.com/trade2/search/poe2/Conquerors%20of%20Wraeclast?q=' + quote(data)
 
 
-def waystones():
+def waystones(*, curse=False):
+    mods = MODS if not curse else MODS[:7] + [('저주 효과', '저주 효과 변화'), ('출혈', '출혈')]
     boxes = ''.join(f'<label><input type="checkbox" value="{word}"{" checked" if i < 3 else ""}>{title}</label>'
-                    for i, (word, title) in enumerate(MODS))
-    base = '|'.join(word for word, _ in MODS[:3])
+                    for i, (word, title) in enumerate(mods))
+    base = '|'.join(word for word, _ in mods[:3])
     body = f"""
     <p>식별한 한글 경로석 탭에서 Ctrl+F로 검색하세요. 기본 설정에서는 <strong>밝게 뜬 경로석을 빼세요.</strong></p>
     <div id="waystone-tool">
@@ -80,7 +81,11 @@ def waystones():
     <p><strong>일반 파밍</strong> · 최대 저항 75%가 68%가 되면 동일 원소 피해를 28% 더 받습니다. 관통과 겹치면 특히 위험합니다. ‘보호막 회복’은 생명력·ES 동시 감폭만 잡고 재사용 대기시간 감폭은 통과시킵니다.</p>
     <p><strong>레벨업</strong> · 감전 지대, 치명타 피해, 추가 투사체, 정확도까지 보수적으로 거릅니다. 회피가 뚫릴 때의 연속 피격을 줄이는 선택입니다. 마나가 자주 바닥나면 플라스크 항목도 켜세요. 지혈을 빼면 프리셋을 고른 후 출혈을 추가하세요.</p>
     """
-    body += note('저주 효과 감소 100% 유지 기준으로 지역 저주는 기본 통과. 몬스터에게 적용되는 저주 효과 감폭은 절망을 약화시킵니다. 미식별 옵션과 서판 효과는 별도로 확인하세요.')
+    if curse:
+        body = body.split('<p><strong>일반 파밍')[0].replace('레벨업 + 충전 감소', '레벨업 + 저주')
+        body += note('저주 효과가 바뀌는 지도와 마나·ES 회복 감폭을 확인한다. 라비앙가를 쓰는 동안에는 충전량 감소보다 회복 감폭을 우선한다. 검색 문구는 부분 일치이므로 서판과 미식별 속성도 직접 확인한다.')
+    else:
+        body += note('저주 효과 감소 100% 유지 기준으로 지역 저주는 기본 통과. 몬스터에게 적용되는 저주 효과 감폭은 절망을 약화시킵니다. 미식별 옵션과 서판 효과는 별도로 확인하세요.')
     return panel('map', '경로석 정규식', body, external('https://poe2db.tw/kr/Waystones', '한글 속성 ↗'), 'maps')
 
 
@@ -197,4 +202,4 @@ def charms():
 
 def guide():
     jumps = """<div class="jumps"><a href="#maps">경로석 필터</a><a href="#charms">호신부 · 통과의례</a><a href="#gems">보조 젬 5홈</a><a href="#flasks">플라스크 거래</a></div>"""
-    return layout('field', jumps + waystones() + charms() + gems() + flasks(), '전도성 균열 · 겁쟁이의 유물 · 격노 독활의 맵핑과 보스 준비', level=94)
+    return layout('bow-field', jumps + waystones() + charms() + gems() + flasks(), '전도성 균열 · 겁쟁이의 유물 · 격노 독활의 맵핑과 보스 준비', level=94)

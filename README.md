@@ -1,6 +1,6 @@
 # 몽탱이월드 · PoE 2 시즌 노트
 
-[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [빠구리 전환 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/doedre.html) · [실전 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/field.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
+[캐릭터](https://sinbumu.github.io/poe2-1.0-chayula-builds/) · [거래소](https://sinbumu.github.io/poe2-1.0-chayula-builds/trade.html) · [빌드 비교](https://sinbumu.github.io/poe2-1.0-chayula-builds/builds.html) · [실전 수첩](https://sinbumu.github.io/poe2-1.0-chayula-builds/field.html) · [파밍 일지](https://sinbumu.github.io/poe2-1.0-chayula-builds/farm.html) · [변경 기록](https://sinbumu.github.io/poe2-1.0-chayula-builds/history.html)
 
 PoE 2 1.0.0 · Conquerors of Wraeclast 일반 거래 리그. 장비와 젬, 전직, 빌드 선택, 파밍 실험을 한 시즌 동안 기록하는 개인용 공개 사이트입니다. 닌자와 거래소 데이터는 확인한 시점의 값입니다. 시세나 프로필을 자동 수집하지 않습니다.
 
@@ -8,7 +8,7 @@ PoE 2 1.0.0 · Conquerors of Wraeclast 일반 거래 리그. 장비와 젬, 전�
 
 1. KST 기준 날짜와 레벨, 진행 구간, 전직 포인트, 남은 화폐와 불편한 점을 확인합니다. 프로필 반영이 늦으면 최신 게임 화면이나 새 PoB를 우선합니다. 사냥터의 주력 세트 저항과 정신력을 확인하고 지역 페널티를 두 번 적용하지 않습니다.
 2. [현재 상태](notes/current.json)에서 장착 장비와 능력치, 다음 행동을 갱신합니다. `uncapped` 순서는 화염, 냉기, 번개, 카오스입니다. 상한 적용 전 값이 추정치라면 출처와 유의점을 기록합니다. 첫 화면과 계산기는 이 값을 공유합니다. `ascendancy`는 배정한 전직 점수, `available`은 획득한 전체 점수입니다. `gems`에는 현재 연결과 사용법을 기록합니다.
-3. [거래 검색](notes/trades.json)의 그룹별 첫 검색이 첫 화면 추천입니다. `priorities` 배열은 그룹 ID를 교체 순서대로 나열합니다. 검색은 [표시 이름, 원문 번호 또는 전체 URL] 형식입니다. 번호는 [원문](notes/season.md)의 61레벨 카카오 링크 1~13이며 투구 룬 2개도 포함합니다. 새 검색은 해당 위치에 카카오 거래소의 전체 `?q=` URL을 한 번만 입력합니다. 장비의 요구 레벨 상한은 현재 레벨을 사용합니다. 나중에 쓸 장비는 해당 그룹의 `maxLevel`에 상한을 따로 지정하고 실제 매물과 환율을 다시 확인합니다. 조건 표시는 URL에서 생성되며 새 옵션 ID는 `season.py`의 `STAT_NAMES`에 추가합니다.
+3. [주력 반지 검색](notes/rings.json)과 [부위별 검색](notes/doedre.json)은 카카오 거래소에서 확인한 조건입니다. 변경 시 chayula.py의 가격, 비교표, 반지 기폭제 적용 전후 수치와 PoB를 함께 대조합니다. 독활 데이터는 notes/bow.json과 notes/trades.json에서 보관합니다. 기존 doedre.html은 캐릭터로 연결됩니다.
 4. [일지](notes/journal.json)에서 `changes`에 날짜·진행·변경 전후·판단 이유를 담은 객체를 시간순으로 추가합니다. 키는 `date` (YYYY-MM-DD), `stage`, `change`, `reason`입니다. 전직이나 빌드 전환 때는 예산, 반복 조작, 맵핑, 희귀 몬스터와 보스 처리 시간도 함께 비교합니다.
 5. 파밍 화면에서 복사한 JSON을 프로젝트 대화로 전달하면 `runs`에 추가할 수 있습니다. 입력값은 브라우저에 저장되지 않습니다. 이 사이트에서는 GitHub로 직접 전송하지 않습니다. 비어 있는 선택 항목은 `null`로 두고 미측정과 실제 0을 구분합니다.
 

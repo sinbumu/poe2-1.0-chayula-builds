@@ -1,5 +1,6 @@
 """Small line icons, drawn on a 24px grid."""
 PATHS = {
+    'mana': 'M12 2C9 7 5 10 5 15a7 7 0 0 0 14 0c0-5-4-8-7-13zM8 15a4 4 0 0 0 4 4',
     'quiver': 'M10 8l7 4-6 10-7-4zM8 11l7 4M12 9l4-7m-1 9 5-7m-4-2-3 1m3-1 1 3m3-1-3 1m3-1 1 3',
     'out': 'M5 19 19 5M6 5h13v13',
     'next': 'm9 5 7 7-7 7',

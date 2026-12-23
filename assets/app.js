@@ -187,3 +187,40 @@ if (transition) {
   transition.addEventListener('change', updateSteps)
   updateSteps()
 }
+
+const rings = document.querySelector('#rings')
+if (rings) {
+  const presets = JSON.parse(rings.dataset.presets)
+  const base = rings.dataset.base.split(',').map(Number)
+  const caps = rings.dataset.caps.split(',').map(Number)
+  const choice = rings.querySelector('select')
+  const reflect = rings.querySelector('[type=checkbox]')
+  const fields = [...rings.querySelectorAll('input[type=number]')]
+  const result = rings.querySelector('output')
+  function calculateRings() {
+    const values = fields.map(e => e.valueAsNumber)
+    fields.slice(3).forEach(e => { e.disabled = reflect.checked })
+    if (!rings.checkValidity()) {
+      result.textContent = '각 반지의 저항을 정수로 입력하세요.'
+      return
+    }
+    const totals = base.map((n,i) => n + values[i] + values[i + (reflect.checked ? 0 : 3)])
+    result.textContent = totals.map((n,i) => {
+      const diff = n - caps[i]
+      return ['화염','냉기','번개'][i] + ' ' + n + '% · ' + (diff < 0 ? -diff+'%p 부족' : diff+'%p 여유')
+    }).join('  /  ')
+    result.classList.toggle('shortfall', totals.some((v,i) => v < caps[i]))
+  }
+  function chooseRings() {
+    const [,a,b] = presets[Number(choice.value)]
+    fields.forEach((e,i) => {e.value = [...a,...b][i]})
+    reflect.checked = choice.value === '5' || choice.value === '6'
+    calculateRings()
+  }
+  choice.addEventListener('change',chooseRings)
+  rings.addEventListener('input',calculateRings)
+  rings.addEventListener('reset',() => requestAnimationFrame(chooseRings))
+  rings.addEventListener('submit',ev => ev.preventDefault())
+  rings.hidden = false
+  chooseRings()
+}
