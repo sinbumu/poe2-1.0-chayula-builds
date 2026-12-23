@@ -165,7 +165,7 @@ if (wayTool) {
 
 const transition = document.querySelector('#do-ready')
 if (transition) {
-  const key = 'doedre-ready-96-v1'
+  const key = 'doedre-farm-96-v2'
   const steps = [...transition.querySelectorAll('input[type=checkbox]')]
   const status = transition.querySelector('[role=status]')
   function updateSteps() {
