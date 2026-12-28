@@ -35,7 +35,9 @@ ASSETS.update({'EW40-Swap-96.xml', 'EW40-Swap-96.txt', 'EW40-Swap-Tree.svg'})
 ASSETS.update({chayula.POB + '.xml', chayula.POB + '.txt'})
 
 
-ASSETS.update({despair.POB + '.xml', despair.POB + '.txt', 'Despair40-Tree.svg'})
+ASSETS.update({'Despair40-97.xml', 'Despair40-97.txt', 'Despair40-Tree.svg'})
+ASSETS.update({despair.POB + '.xml', despair.POB + '.txt'})
+ASSETS.update(f'Despair-Route-{i}.svg' for i in range(1, 5))
 
 
 def check_despair():
@@ -43,18 +45,38 @@ def check_despair():
     raw = (assets / (despair.POB + '.xml')).read_bytes()
     assert zlib.decompress(base64.urlsafe_b64decode((assets / (despair.POB + '.txt')).read_bytes())) == raw
     root = ElementTree.fromstring(raw)
-    ElementTree.parse(assets / 'Despair40-Tree.svg')
+    for i in range(1, 5):
+        ElementTree.parse(assets / f'Despair-Route-{i}.svg')
     assert root.find('Build').get('level') == '97'
-    final, old = root.findall('Tree/Spec')
-    nodes = lambda spec: set(map(int, spec.find('WeaponSet1').get('nodes').split(',')))
-    assert nodes(old) - nodes(final) == {34473,54883,57724,52191}
-    assert nodes(final) - nodes(old) == {9069,63668,53975,33254}
-    assert final.find('WeaponSet2').attrib == old.find('WeaponSet2').attrib
-    assert len(root.findall('Items/ItemSet')) == 1
-    for skillset, corruption, support in zip(root.findall('Skills/SkillSet'), ('1','0'), ('Imminent Doom','Chaos Mastery'), strict=True):
-        group = skillset[2]
+    assert root.find('Tree').get('activeSpec') == '1'
+    assert root.find('Items').get('activeItemSet') == root.find('Skills').get('activeSkillSet') == '2'
+    final, minimal, boss, old = root.findall('Tree/Spec')
+
+    def nodes(spec):
+        return set(map(int, spec.get('nodes').split(',')))
+
+    assert nodes(old) - nodes(final) == {34473, 54883, 57724, 52191, 37974}
+    assert nodes(final) - nodes(old) == {44628, 20820, 40166, 32399, 22613}
+    assert nodes(final.find('WeaponSet1')) == (nodes(old.find('WeaponSet1')) -
+        {34473, 54883, 57724, 52191}) | {12367, 36358, 19112, 3492}
+    for spec in (final, minimal, boss):
+        assert spec.find('WeaponSet2').attrib == old.find('WeaponSet2').attrib
+        assert 52191 not in nodes(spec) and len(nodes(spec)) == len(nodes(old))
+    assert nodes(final.find('WeaponSet1')).isdisjoint({44628, 20820, 40166, 32399, 22613})
+    sockets = {n.get('nodeId'): n.get('itemId') for n in final.find('Sockets')}
+    assert sockets == {'32671':'2', '36130':'1', '47055':'3', '22613':'23'}
+    jewel = root.find("Items/Item[@id='23']").text
+    assert all(mod in jewel for mod in ('18% increased maximum Energy Shield', '9% increased Withered Magnitude', 'Add 12%'))
+    helm = root.find("Items/ItemSet[@id='2']/Slot[@name='Helmet']").get('itemId')
+    text = root.find(f"Items/Item[@id='{helm}']").text
+    assert all(mod in text for mod in ('+5 to Level of all Curse Skills', 'Skill Gems have no Attribute Requirements',
+                                       '+1% to maximum Cold Resistance', 'Enemies you Curse take 6% increased Damage'))
+    for skillset, corruption in zip(root.findall('Skills/SkillSet'), ('1','0'), strict=True):
+        group = skillset[int(root.find('Build').get('mainSocketGroup')) - 1]
         assert group[0].get('corruptLevel') == corruption
-        assert [g.get('nameSpec') for g in group] == ['Despair', "Doedre's Undoing", support, 'Overabundance II', 'Spell Cascade', 'Withering Touch']
+        assert group.get('set1') == 'true' and group.get('set2') == 'false'
+        assert [g.get('nameSpec') for g in group] == ['Despair', "Doedre's Undoing", 'Imminent Doom', 'Overabundance II', 'Spell Cascade', 'Withering Touch']
+    assert set(despair.SEARCH) == set(despair.ORDER)
     for key, url in despair.SEARCH.items():
         q = json.loads(gzip.decompress(base64.urlsafe_b64decode(url.split('/')[-1]+'===')))
         assert q['status']['option'] == 'securable'

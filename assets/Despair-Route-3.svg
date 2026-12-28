@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif" font-size="16" viewBox="0 0 400 320" role="img" aria-label="패시브 연결 순서 3">
+<rect width="400" height="320" fill="#101829"/>
+<path d="M269.4 288.5L135.2 318.3" stroke="#344058" stroke-width="3"/>
+<path d="M269.4 288.5L403.7 318.3" stroke="#344058" stroke-width="3"/>
+<path d="M130.6 157.2L269.4 132.8" stroke="#ffa887" stroke-width="3"/>
+<path d="M130.6 157.2L135.2 318.3" stroke="#344058" stroke-width="3"/>
+<path d="M408.3 157.2L269.4 132.8" stroke="#344058" stroke-width="3"/>
+<path d="M408.3 157.2L403.7 318.3" stroke="#344058" stroke-width="3"/>
+<circle cx="-24.3" cy="265.4" r="6" fill="#445067"/>
+<circle cx="135.2" cy="318.3" r="6" fill="#445067"/>
+<circle cx="403.7" cy="318.3" r="6" fill="#445067"/>
+<circle cx="269.4" cy="288.5" r="6" fill="#445067"/>
+<circle cx="-81.0" cy="-10.3" r="6" fill="#445067"/>
+<circle cx="408.3" cy="157.2" r="6" fill="#445067"/>
+<g transform="translate(269.4,132.8)" text-anchor="middle">
+<circle r="17" fill="#c6bbff"/>
+<text y="6" font-weight="bold">●</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">62230</text>
+</g>
+<g transform="translate(130.6,157.2)" text-anchor="middle">
+<circle r="17" fill="#ffa887"/>
+<text y="6" font-weight="bold">1</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">37974</text>
+</g>
+</svg>

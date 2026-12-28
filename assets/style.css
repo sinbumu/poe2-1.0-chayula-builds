@@ -369,3 +369,10 @@ output b {margin-left: 5px}
   .panel .head,.classline {flex-wrap:wrap}
   .panel .head h2 {min-width:0}
 }
+
+.farm-steps {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:16px;margin:20px 0}
+.farm-steps article {padding:16px;border:1px solid #393946;border-radius:12px;background:#181822}
+.farm-steps h3 {margin:0 0 14px;font-size:18px;color:#eeeaf8}
+.farm-steps img {display:block;width:100%;height:auto;border-radius:8px}
+.farm-steps b {display:block;margin-top:14px;color:#92e5ce;font:600 14px/1.65 ui-monospace,monospace}
+.farm-steps p {margin:8px 0 0;color:#c8c6d3}
