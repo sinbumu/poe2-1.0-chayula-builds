@@ -347,3 +347,25 @@ output b {margin-left: 5px}
 #rings input:disabled {opacity:.4}
 #rings button {padding:8px 14px}
 #rings input[type=checkbox] {display:inline-block; width:16px; height:16px; margin:0 4px; vertical-align:middle; accent-color:var(--accent)}
+
+.budget40 {display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 14px}
+.budget40 > div {padding:13px 19px;background:#22222c;border-radius:10px}
+.budget40 b {display:block;font-size:25px;color:#f5f1fc}
+.budget40 > div:last-child b {color:#8ce5cb}
+.budget40 span {font-size:14px;color:#c2bfce}
+.planlinks a[href$=".txt"], .planlinks a[download] {color:#e4caff;background:#392951;border-color:#6a5286}
+.routes40 {display:block;width:100%;height:auto;margin:18px auto}
+.formula {color:#e3d3f8;font-weight:600}
+@media(min-width:681px) {
+  :is(#shop,#tree,#check,#runes,#gems) td:first-child {width:21%}
+  :is(#shop,#tree,#check,#runes,#gems) td:nth-child(2) {width:25%}
+}
+@media(max-width:680px) {
+  .budget40 {gap:6px;margin:16px 0 12px}
+  .budget40 > div {padding:9px}
+  .budget40 b {font-size:20px}
+  .budget40 span {font-size:12px}
+  .planlinks a {padding:6px 10px;font-size:13px}
+  .panel .head,.classline {flex-wrap:wrap}
+  .panel .head h2 {min-width:0}
+}

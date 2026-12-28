@@ -53,6 +53,8 @@ def archive_menu():
 def layout(slug, content, subtitle='', *, level=None):
     archive = slug.startswith('bow-') or slug == 'transition'
     c = s.bow if slug.startswith('bow-') else s.character
+    if slug == 'index':
+        c = dict(c, level=97, date='2026-12-28', build='빠구리 · 절망 40 전환 계획', act='도이드리의 파멸 · 무기 Ⅰ / Ⅱ')
     name = e(c['name'])
     title = '전환 당시 기록' if slug == 'transition' else NAV[slug.removeprefix('bow-')]
     if archive:
@@ -87,7 +89,7 @@ def layout(slug, content, subtitle='', *, level=None):
 <meta name="description" content="{name}의 PoE 2 시즌 노트 · {e(c['build'])} 빌드, 장비 검색과 파밍 일지">
 <title>{title} · {name} | PoE 2 시즌 노트</title>
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=20261224-2"><script src="app.js?v=20261224-2" defer></script>
+<link rel="stylesheet" href="style.css?v=20261228-1"><script src="app.js?v=20261224-2" defer></script>
 </head><body>
 <a class="skip" href="#main">본문 바로가기</a>
 <header><div class="wrap topline">

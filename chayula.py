@@ -5,6 +5,7 @@ from pages import layout, panel, table, more, note, icon, RESISTS
 from season import character as c, external, read
 from doedre import URLS, ORDER
 from field import waystones
+import despair
 
 RINGS = read('rings')
 URL = {**URLS, **RINGS}
@@ -36,41 +37,7 @@ def pob():
 
 
 def home():
-    metrics = [('life','생명력',c['life']), ('es','보호막',c['es']), ('mana','마나',c['mana'])]
-    stats = '<div class="primary">' + ''.join(f'<div><span>{icon(k)}{label}</span><b>{v:,}</b></div>' for k,label,v in metrics) + '</div>'
-    stats += '<div class="attr">' + ''.join(f'<span>{title} <b>{c[k]}</b></span>' for k,title in [('str','힘'),('dex','민첩'),('int','지능')]) + '<span>회피 <b>20%</b></span></div>'
-    stats += '<div class="res-title"><h3>주력 세트 저항</h3><small>상한 적용 후</small></div>'
-    for (key,label),val,cap in zip(RESISTS,c['uncapped'],c['caps']):
-        stats += f'<div class="res {key}"><span>{icon(key)}{label}</span><div class="track"><i style="width:{min(val/cap,1)*100}%"></i></div><b>{min(val,cap)}%</b></div>'
-    stats += '<p>상한 전 추정 92 / 95 / 78 / 122% · 번개 여유 1%p</p>'
-    stats += more('trade.html#estimate','반지 저항 계산기')
-    picks = '<p class="focus">보유 약 120딥 · 권장 지출 약 5.3딥</p>'
-    for k,tag,title,price,desc in [
-        ('health','ring','증오의 매듭','4딥','맹공 손가락 교체 · 생명력 +139, 마나 재생 64%'),
-        ('rightCast','topaz','으스스한 장악','17딥 · 선택','경악의 회전 대체 · 시전 15%, 마나 유지력 감소'),
-        ('kalandra','ring','칼란드라의 손길','52딥 · 보류','희귀 원본 별도 · 복제 전에 저항과 재생을 확인')]:
-        picks += f'<a class="pick" href="{URL[k]}" target="_blank" rel="noopener noreferrer"><span class="loot {tag}"></span><div><h3>{title}<small>{price}</small></h3><p>{desc}</p></div><span class="go">{icon("out")}</span></a>'
-    picks += '<a class="cta" href="builds.html#rings">반지별 피해와 생존 비교 →</a>'
-    lead = f"""<div class="jumps">{pob()}<a href="trade.html">반지 검색</a><a href="builds.html#tree">97~100 패시브</a>
-    <a href="#equipment">착용 장비</a><a href="field.html#gems">스킬과 키</a><a href="farm.html">파밍 기록</a></div>
-    <p>천공인 직공과 2홈 도이드리의 임기 적용 완료. 닌자 암울한 결과 370만 → <strong>{c['damage']}</strong>.
-    저주 친화는 2단계로 내려갔다. 원소 약화 40으로 파밍하고 절망 40은 장기 목표로 둔다.</p>"""
-    body = panel('target','원소 약화 40 · 희귀 마법봉',lead,external(URL['myNinja'],'닌자 ↗'))
-    body += '<div class="grid">' + panel('chart','96레벨 · 실착',stats) + panel('gear','다음 투자',picks,more('trade.html','전체 검색'),style='shopping') + '</div>'
-    body += panel('star','다음 세 단계',table([
-        ('시점','할 일','기준'),
-        ('지금','생명력 없는 A만 교체한 뒤 두 반지에 차율라 기폭제 20퀄','생명력 1,492 → 약 1,638. 마나 재생 143.5 → 142.1. 주문·카오스 피해는 절망 주력에도 유효하다.'),
-        ('97레벨','47614에서 패기 3688 한 점','최근 4초 내 발동 시 한 발 약 +5.1%. 98~99레벨은 최대 ES 15%씩 두 곳.'),
-        ('파밍 후','시전 동작이 여전히 답답하면 B 교체 시험','저주 한 번에 넘어가면 기존 B 유지. 절망 40 전환 전까지 나머지 자금 보관.'),
-    ]),more('builds.html','PoB 비교'))
-    body += panel('gear','착용 장비 · 교체 전 기준',table([('부위','옵션','체크할 점'),*c['equipment']]),anchor='equipment')
-    body += panel('gem','주얼 · 보강재',table([
-        ('위치','이름','현재 효과'),
-        ('32671','창백한 군주의 요구','방어 친화 3단계 가정 · 저주 2단계 확인. 저주 마나 소모 효율과 시전 속도 각 12%, 적 저항 −5% 제외.'),
-        ('36130','영혼 반짝임','ES 14% · 위축 8% · 기절 한계 10% · 처치 마나 2%. 마나 848에서 약 17 회복.'),
-        ('47055','우물의 심장','추가 카오스 12% · 갑옷 ES 53% · 처치 생명력 2%.'),
-    ]),more('field.html','실전 수첩'))
-    return layout('index',body)
+    return despair.home()
 
 
 def calculator():
@@ -94,7 +61,7 @@ def trade():
         (link('kalandra','칼란드라의 손길'),'52딥 · 원본 별도','반대쪽 반지를 투영한다. 아래 원본 1개와 조합한다. 원본에만 기폭제를 쓴다.'),
         (link('copy','복제용 · 공격'),'불안의 손가락 61딥','루비 반지 주문 29 · 카오스 34 · 저항 42/39/49. 마나 재생과 생명력이 모두 없다.'),
         (link('defcopy','복제용 · 생존'),'크라켄의 장악 20딥','루비 반지 생명력 132 · 카오스 32 · 마나 재생 67 · 저항 24/37/36. 한 발 피해는 기존 두 개 퀄작보다 낮다.'),
-    ]),more('builds.html#rings','성능 비교'),anchor='shop')
+    ]),more('builds.html#rings','성능 비교'),anchor='old-shop')
     body += note('가격은 12/24 새벽 조회 기준이며 판매되면 이름이 보이지 않을 수 있다. 수치는 필터 하한과 다르므로 직접 대조한다. A만 교체할 때 필요한 최소 화/냉/번은 36/28/7, B만 교체하면 0/28/49, 두 칸 복제 원본은 23/37/29다.')
     body += panel('chart','반지 저항 계산기',calculator(),anchor='estimate')
     body += panel('gem','기폭제 · 화폐 교환소',table([
@@ -107,12 +74,13 @@ def trade():
     names = ['최정점','원소 약화','저주난자','태양분열자 · 지능 전환','갑옷','우물의 심장','허리띠','냉기 반지','저항 반지','장화','장갑','위축 주얼','효율 투구','21 젬','무기','처치 회복','군주 방어','군주 대안','화염꽃']
     old += '<details><summary>전환 당시 부위별 검색</summary>'+buttons(zip(ORDER[:19],names,strict=True))+'</details>'
     old += '<details><summary>장기 목표 · 절망 40</summary>'+buttons(zip(ORDER[19:],['최정점 +5','절망 21','카오스 +4 주문 +1 마법봉','집중구','목걸이 +4','절망 분광기'],strict=True))+'</details>'
-    return layout('trade',body + panel('star','예비 장비와 장기 목표',old,anchor='later'),'보유 120딥 · 맹공 손가락부터 교체 · 저항과 마나 확인 후 퀄리티 적용')
+    archive = '<details><summary>12/24 원소 약화 · 과거 반지 비교와 계산기</summary>' + body + panel('star','예비 장비와 당시 목표',old,anchor='later') + '</details>'
+    return layout('trade', despair.shopping() + archive, '절망 40 · 장비 3개와 젬 1개, 제작용 저주난자', level=97)
 
 
 
 def compare():
-    body = panel('compare','반지 교체별 피해와 생존',f'<div class="jumps">{pob()}<a href="trade.html">거래소 검색</a><a href="#tree">레벨별 트리</a></div>' + table([
+    body = panel('compare','반지 교체별 피해와 생존',f'<div class="jumps">{pob()}<a href="trade.html">거래소 검색</a><a href="#old-tree">레벨별 트리</a></div>' + table([
         ('PoB Items · 퀄 포함 비용','한 발 / 현재 대비','생명력 / 초당 마나 재생','PoB DPS'),
         ('01 실착 · 0딥','49.53만','1,492 / 143.5','317.0만'),
         ('02 기존 둘 차율라 · 1.33딥','50.41만 / +1.8%','1,492 / 143.5','322.6만'),
@@ -145,22 +113,15 @@ def compare():
         ('98 → 99 생존 권장','62230 옆 37974 → 2254 옆 15408','최대 ES 15%씩. 두 점 합산 로컬 ES 약 +403.'),
         ('99 공격 대안','생존 두 점 대신 24165 → 9069 → 63668','발동 주문 피해 14%씩. 패기 포함 한 발 53.82만.'),
         ('100 균형','패기 + 생존 두 점 + 9069','한 발 52.94만. 무기별 분기와 능력치는 유지.'),
-    ])+'<a href="EW40-Swap-Tree.svg" target="_blank" rel="noopener"><img src="EW40-Swap-Tree.svg" alt="96레벨 세트별 분기와 주얼 위치" style="display:block;width:100%;max-width:820px;margin:16px auto"></a>',external('https://poe2db.tw/kr/Dynamism','패기 ↗'),anchor='tree')
-    body += panel('book','절망 40 · 추후 전환',note('현재는 절망 27을 보조 저주로 유지한다. 절망 주력 표본 7명은 모두 사건의 지평선을 뺐다. 카오스 스킬을 쓸 때마다 생명력과 ES를 각각 3% 잃기 때문이다. 국수 효과의 모든 능력치 +13과 방패 민첩 83까지 재검토한 뒤 전환한다.'),more('trade.html#later','장기 검색'))
-    return layout('builds',body,'원소 약화 40 · 장비 세트 12개 · 트리 6개 · 저주 친화 2단계')
+    ])+'<a href="EW40-Swap-Tree.svg" target="_blank" rel="noopener"><img src="EW40-Swap-Tree.svg" alt="96레벨 세트별 분기와 주얼 위치" style="display:block;width:100%;max-width:820px;margin:16px auto"></a>',external('https://poe2db.tw/kr/Dynamism','패기 ↗'),anchor='old-tree')
+    archive = '<details><summary>12/24 원소 약화 · 반지 비교와 예전 PoB</summary>' + body + '</details>'
+    return layout('builds', panel('book','97레벨 PoB','<div class="jumps"><a href="Despair40-97.txt" target="_blank" rel="noopener">PoB 코드 ↗</a><a href="Despair40-97.xml" download>XML ↓</a></div>') + despair.checks() + despair.tree() + archive,
+                  '절망 40 · 젬 구성 2종 · 전환 전후 트리', level=97)
 
 
 def field_notes():
-    body = panel('gem','저주와 이동기',table([('추천 키 · 무기 세트','주력','보조젬'),*c['gems']]),more('builds.html#tree','패시브'),anchor='gems')
-    body += panel('target','지도와 보스',table([
-        ('상황','순서','확인'),
-        ('일반 무리','진행 방향에 원소 약화 한 번 → 바로 이동','지대 최대 2개. 적을 뒤로 두고 다음 무리로 넘어간다.'),
-        ('희귀 · 보스','절망 한 번 → 원소 약화 두 번 → 회피','사건의 지평선 때문에 절망을 난사하지 않는다. 보라색 화염을 모으고 위축을 유지한다.'),
-        ('이동','현실 찢기 후 우클릭으로 Ⅰ 복귀','세트 Ⅱ에서는 태양분열자의 최대 저항과 치명타 방어가 빠진다. 재사용 약 1.85초.'),
-        ('마나','처치 시 2% 회복 · 라비앙가 20퀄','회복량 감소 71%, 지속 적용이라 직접 사용 불가. 보스에서 마르면 수동 마나 플라스크를 별도로 시험한다.'),
-        ('호신부 · 생명력','동결 · 기절 · 은 호신부 유지','기존 낮은 생명력 회복 증폭은 상시 적용되지 않는다. 직접 생명력 플라스크를 쓴다.'),
-    ]),external('https://poe2db.tw/kr/Doedres_Undoing','두꺼비 효과 ↗'))
-    return layout('field',body + waystones(curse=True),'원소 약화 한 번 후 이동 · 단단한 적에게 절망 추가')
+    return layout('field', despair.gems() + waystones(curse=True),
+                  '세트 Ⅰ 절망 · 세트 Ⅱ 현실 찢기 · 균열 속으로 공통', level=97)
 
 
 def redirect():

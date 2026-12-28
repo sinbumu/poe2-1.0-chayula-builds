@@ -9,6 +9,7 @@ from farm import farm
 import field
 import doedre
 import chayula
+import despair
 import base64, zlib, gzip, json
 from xml.etree import ElementTree
 
@@ -32,6 +33,34 @@ ASSETS.update({'EW40-Swap-96.xml', 'EW40-Swap-96.txt', 'EW40-Swap-Tree.svg'})
 
 
 ASSETS.update({chayula.POB + '.xml', chayula.POB + '.txt'})
+
+
+ASSETS.update({despair.POB + '.xml', despair.POB + '.txt', 'Despair40-Tree.svg'})
+
+
+def check_despair():
+    assets = s.ROOT / 'assets'
+    raw = (assets / (despair.POB + '.xml')).read_bytes()
+    assert zlib.decompress(base64.urlsafe_b64decode((assets / (despair.POB + '.txt')).read_bytes())) == raw
+    root = ElementTree.fromstring(raw)
+    ElementTree.parse(assets / 'Despair40-Tree.svg')
+    assert root.find('Build').get('level') == '97'
+    final, old = root.findall('Tree/Spec')
+    nodes = lambda spec: set(map(int, spec.find('WeaponSet1').get('nodes').split(',')))
+    assert nodes(old) - nodes(final) == {34473,54883,57724,52191}
+    assert nodes(final) - nodes(old) == {9069,63668,53975,33254}
+    assert final.find('WeaponSet2').attrib == old.find('WeaponSet2').attrib
+    assert len(root.findall('Items/ItemSet')) == 1
+    for skillset, corruption, support in zip(root.findall('Skills/SkillSet'), ('1','0'), ('Imminent Doom','Chaos Mastery'), strict=True):
+        group = skillset[2]
+        assert group[0].get('corruptLevel') == corruption
+        assert [g.get('nameSpec') for g in group] == ['Despair', "Doedre's Undoing", support, 'Overabundance II', 'Spell Cascade', 'Withering Touch']
+    for key, url in despair.SEARCH.items():
+        q = json.loads(gzip.decompress(base64.urlsafe_b64decode(url.split('/')[-1]+'===')))
+        assert q['status']['option'] == 'securable'
+        if key.startswith('gem'):
+            gems = q['filters']['misc_filters']['filters']
+            assert gems['gem_sockets']['min'] == 5 and gems['gem_level']['min'] == int(key[3:])
 
 
 def check_rings():
@@ -90,8 +119,9 @@ def check(documents):
     for key in s.bow['priorities']:
         count = 3
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
-    for name, expected in [('index.html', [chayula.URL[k] for k in ('health','rightCast','kalandra')]),
-                           ('trade.html', [chayula.URL[k] for k in chayula.SHOP]),
+    plan = [despair.SEARCH[k] for k in despair.ORDER]
+    for name, expected in [('index.html', plan),
+                           ('trade.html', plan + [chayula.URL[k] for k in chayula.SHOP]),
                            ('bow-index.html', featured),
                            ('transition.html', doedre.search_links()),
                            ('bow-trade.html', market + [url for g in s.trades for _, url, _ in s.searches(g)]),
@@ -106,6 +136,7 @@ def check(documents):
 def main():
     s.check_sources()
     check_rings()
+    check_despair()
     docs = {'index.html': chayula.home(), 'trade.html': chayula.trade(),
             'builds.html': chayula.compare(), 'field.html': chayula.field_notes(),
             'farm.html': farm(s.journal['runs']), 'history.html': pages.history(),
