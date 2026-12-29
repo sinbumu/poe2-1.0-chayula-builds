@@ -37,6 +37,8 @@ ASSETS.update({chayula.POB + '.xml', chayula.POB + '.txt'})
 
 ASSETS.update({'Despair40-97.xml', 'Despair40-97.txt', 'Despair40-Tree.svg'})
 ASSETS.update({despair.POB + '.xml', despair.POB + '.txt'})
+ASSETS.update({'Despair-Farm-97.xml', 'Despair-Farm-97.txt'})
+ASSETS.update(f'Despair-Swap-{i}.svg' for i in range(1, 6))
 ASSETS.update(f'Despair-Route-{i}.svg' for i in range(1, 5))
 
 
@@ -44,6 +46,39 @@ def check_despair():
     assets = s.ROOT / 'assets'
     raw = (assets / (despair.POB + '.xml')).read_bytes()
     assert zlib.decompress(base64.urlsafe_b64decode((assets / (despair.POB + '.txt')).read_bytes())) == raw
+    root = ElementTree.fromstring(raw)
+    assert root.find('Tree').get('activeSpec') == '3'
+    assert root.find('Build').get('level') == '97'
+    before, zone, final = root.findall('Tree/Spec')
+
+    def allocated(spec, tag):
+        return set(map(int, spec.find(tag).get('nodes').split(',')))
+
+    first = allocated(before, 'WeaponSet1')
+    second = allocated(before, 'WeaponSet2')
+    assert len(first) == len(second) == 10
+    moved = {8540, 45230, 28229, 50485}
+    extra = {13537, 49455, 15408, 34006}
+    assert moved | {22219, 47614, 3688} <= allocated(before, '.') - first - second
+    for spec in (zone, final):
+        if spec is final:
+            moved.update({22219, 47614, 3688})
+            extra.update({17367, 12761, 12249})
+        assert allocated(spec, 'WeaponSet1') == first | moved
+        assert allocated(spec, 'WeaponSet2') == second | extra
+        assert allocated(spec, '.') == allocated(before, '.') | extra
+        assert not extra & allocated(before, '.')
+        assert [x.attrib for x in spec.find('Sockets')] == [x.attrib for x in before.find('Sockets')]
+    for slot, gem, active in [('1', 'Despair', 'true'), ('2', 'Tear Through Reality', 'false')]:
+        group = next(g for g in root.findall('Skills/SkillSet/Skill') if g[0].get('nameSpec') == gem)
+        assert group.get('set' + slot) == 'true' and group.get('set1') == active
+        assert group.get('set1') != group.get('set2')
+    for i in range(1, 6):
+        ElementTree.parse(assets / f'Despair-Swap-{i}.svg')
+
+    # Preserve the previous farming plan and its checks for existing links.
+    raw = (assets / 'Despair-Farm-97.xml').read_bytes()
+    assert zlib.decompress(base64.urlsafe_b64decode((assets / 'Despair-Farm-97.txt').read_bytes())) == raw
     root = ElementTree.fromstring(raw)
     for i in range(1, 5):
         ElementTree.parse(assets / f'Despair-Route-{i}.svg')
@@ -142,7 +177,7 @@ def check(documents):
         count = 3
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     plan = [despair.SEARCH[k] for k in despair.ORDER]
-    for name, expected in [('index.html', plan),
+    for name, expected in [('index.html', []),
                            ('trade.html', plan + [chayula.URL[k] for k in chayula.SHOP]),
                            ('bow-index.html', featured),
                            ('transition.html', doedre.search_links()),

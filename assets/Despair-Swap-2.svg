@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif" font-size="16" viewBox="0 0 400 320" role="img" aria-label="패시브 연결 순서 2">
+<rect width="400" height="320" fill="#101829"/>
+<path d="M205.2 136.2L123.9 73.8" stroke="#84e8d5" stroke-width="3"/>
+<path d="M205.2 136.2L276.1 216.2" stroke="#84e8d5" stroke-width="3"/>
+<path d="M276.1 216.2L256.9 329.4" stroke="#344058" stroke-width="3"/>
+<path d="M-96.6 288.3L-80.5 348.5" stroke="#344058" stroke-width="3"/>
+<path d="M23.9 51.7L123.9 73.8" stroke="#344058" stroke-width="3"/>
+<path d="M23.9 -67.6L-89.8 -31.7" stroke="#344058" stroke-width="3"/>
+<path d="M23.9 -67.6L137.6 -31.7" stroke="#344058" stroke-width="3"/>
+<path d="M23.9 408.8L-80.5 348.5" stroke="#344058" stroke-width="3"/>
+<path d="M23.9 408.8L128.2 348.5" stroke="#344058" stroke-width="3"/>
+<path d="M144.4 288.3L128.2 348.5" stroke="#344058" stroke-width="3"/>
+<path d="M144.4 288.3L276.1 216.2" stroke="#344058" stroke-width="3"/>
+<path d="M-76.1 73.8L23.9 51.7" stroke="#344058" stroke-width="3"/>
+<path d="M487.5 333.5L367.0 411.3" stroke="#344058" stroke-width="3"/>
+<path d="M137.6 -31.7L276.1 216.2" stroke="#344058" stroke-width="3"/>
+<circle cx="23.9" cy="288.3" r="6" fill="#445067"/>
+<circle cx="367.0" cy="411.3" r="6" fill="#445067"/>
+<circle cx="-96.6" cy="288.3" r="6" fill="#445067"/>
+<circle cx="-89.8" cy="-31.7" r="6" fill="#445067"/>
+<circle cx="23.9" cy="51.7" r="6" fill="#445067"/>
+<circle cx="23.9" cy="-67.6" r="6" fill="#445067"/>
+<circle cx="256.9" cy="329.4" r="6" fill="#445067"/>
+<circle cx="-80.5" cy="348.5" r="6" fill="#445067"/>
+<circle cx="23.9" cy="408.8" r="6" fill="#445067"/>
+<circle cx="144.4" cy="288.3" r="6" fill="#445067"/>
+<circle cx="-76.1" cy="73.8" r="6" fill="#445067"/>
+<circle cx="487.5" cy="333.5" r="6" fill="#445067"/>
+<circle cx="137.6" cy="-31.7" r="6" fill="#445067"/>
+<circle cx="480.2" cy="0.2" r="6" fill="#445067"/>
+<circle cx="128.2" cy="348.5" r="6" fill="#445067"/>
+<g transform="translate(276.1,216.2)" text-anchor="middle">
+<circle r="17" fill="#c6bbff"/>
+<text y="6" font-weight="bold">●</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">54521</text>
+</g>
+<g transform="translate(205.2,136.2)" text-anchor="middle">
+<circle r="17" fill="#84e8d5"/>
+<text y="6" font-weight="bold">1</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">13537</text>
+</g>
+<g transform="translate(123.9,73.8)" text-anchor="middle">
+<circle r="17" fill="#84e8d5"/>
+<text y="6" font-weight="bold">2</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">49455</text>
+</g>
+</svg>

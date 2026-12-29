@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" font-family="Malgun Gothic, sans-serif" font-size="16" viewBox="0 0 400 320" role="img" aria-label="패시브 연결 순서 5">
+<rect width="400" height="320" fill="#101829"/>
+<path d="M453.7 85.0L445.6 169.4" stroke="#344058" stroke-width="3"/>
+<path d="M453.7 85.0L465.6 17.5" stroke="#344058" stroke-width="3"/>
+<path d="M129.8 255.0L223.3 201.0" stroke="#84e8d5" stroke-width="3"/>
+<path d="M129.8 255.0L223.3 309.0" stroke="#344058" stroke-width="3"/>
+<path d="M269.9 -104.3L207.6 -104.3" stroke="#344058" stroke-width="3"/>
+<path d="M256.5 143.4L256.5 366.6" stroke="#344058" stroke-width="3"/>
+<path d="M256.5 143.4L63.2 255.0" stroke="#344058" stroke-width="3"/>
+<path d="M269.9 -42.0L207.6 -104.3" stroke="#344058" stroke-width="3"/>
+<path d="M-43.7 138.1L-43.2 215.9" stroke="#344058" stroke-width="3"/>
+<path d="M47.3 -67.8L70.1 17.4" stroke="#344058" stroke-width="3"/>
+<path d="M223.3 201.0L256.5 143.4" stroke="#84e8d5" stroke-width="3"/>
+<path d="M-43.7 75.0L-43.7 138.1" stroke="#344058" stroke-width="3"/>
+<path d="M-43.7 75.0L-106.0 106.5" stroke="#344058" stroke-width="3"/>
+<path d="M-43.7 75.0L18.6 106.5" stroke="#344058" stroke-width="3"/>
+<path d="M332.2 -104.3L269.9 -42.0" stroke="#344058" stroke-width="3"/>
+<path d="M332.2 -104.3L269.9 -104.3" stroke="#344058" stroke-width="3"/>
+<path d="M256.5 366.6L63.2 255.0" stroke="#344058" stroke-width="3"/>
+<path d="M132.4 -90.6L47.3 -67.8" stroke="#344058" stroke-width="3"/>
+<path d="M163.6 -36.6L132.4 -90.6" stroke="#344058" stroke-width="3"/>
+<path d="M-43.2 215.9L63.2 255.0" stroke="#344058" stroke-width="3"/>
+<path d="M270.2 35.0L256.5 143.4" stroke="#84e8d5" stroke-width="3"/>
+<path d="M270.2 35.0L269.9 -42.0" stroke="#344058" stroke-width="3"/>
+<path d="M270.2 35.0L-43.2 215.9" stroke="#344058" stroke-width="3"/>
+<path d="M270.2 35.0L163.6 -36.6" stroke="#344058" stroke-width="3"/>
+<path d="M270.2 35.0L132.4 17.4" stroke="#344058" stroke-width="3"/>
+<path d="M70.1 17.4L132.4 17.4" stroke="#344058" stroke-width="3"/>
+<path d="M-43.7 9.9L18.6 106.5" stroke="#344058" stroke-width="3"/>
+<path d="M-43.7 9.9L-106.0 106.5" stroke="#344058" stroke-width="3"/>
+<path d="M480.5 225.6L445.6 169.4" stroke="#344058" stroke-width="3"/>
+<circle cx="453.7" cy="85.0" r="6" fill="#445067"/>
+<circle cx="-105.4" cy="-38.4" r="6" fill="#445067"/>
+<circle cx="207.6" cy="-104.3" r="6" fill="#445067"/>
+<circle cx="269.9" cy="-104.3" r="6" fill="#445067"/>
+<circle cx="269.9" cy="-42.0" r="6" fill="#445067"/>
+<circle cx="-43.7" cy="138.1" r="6" fill="#445067"/>
+<circle cx="-44.9" cy="74.6" r="6" fill="#445067"/>
+<circle cx="192.1" cy="255.0" r="6" fill="#445067"/>
+<circle cx="101.3" cy="-36.6" r="6" fill="#445067"/>
+<circle cx="47.3" cy="-67.8" r="6" fill="#445067"/>
+<circle cx="63.2" cy="255.0" r="6" fill="#445067"/>
+<circle cx="445.6" cy="169.4" r="6" fill="#445067"/>
+<circle cx="-43.7" cy="75.0" r="6" fill="#445067"/>
+<circle cx="132.4" cy="17.4" r="6" fill="#445067"/>
+<circle cx="332.2" cy="-104.3" r="6" fill="#445067"/>
+<circle cx="223.3" cy="309.0" r="6" fill="#445067"/>
+<circle cx="256.5" cy="366.6" r="6" fill="#445067"/>
+<circle cx="511.1" cy="121.1" r="6" fill="#445067"/>
+<circle cx="-106.0" cy="106.5" r="6" fill="#445067"/>
+<circle cx="132.4" cy="-90.6" r="6" fill="#445067"/>
+<circle cx="18.6" cy="106.5" r="6" fill="#445067"/>
+<circle cx="163.6" cy="-36.6" r="6" fill="#445067"/>
+<circle cx="-43.2" cy="215.9" r="6" fill="#445067"/>
+<circle cx="70.1" cy="17.4" r="6" fill="#445067"/>
+<circle cx="-43.7" cy="9.9" r="6" fill="#445067"/>
+<circle cx="465.6" cy="17.5" r="6" fill="#445067"/>
+<circle cx="480.5" cy="225.6" r="6" fill="#445067"/>
+<g transform="translate(270.2,35.0)" text-anchor="middle">
+<circle r="17" fill="#c6bbff"/>
+<text y="6" font-weight="bold">●</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">11604</text>
+</g>
+<g transform="translate(256.5,143.4)" text-anchor="middle">
+<circle r="17" fill="#84e8d5"/>
+<text y="6" font-weight="bold">1</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">17367</text>
+</g>
+<g transform="translate(223.3,201.0)" text-anchor="middle">
+<circle r="17" fill="#84e8d5"/>
+<text y="6" font-weight="bold">2</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">12761</text>
+</g>
+<g transform="translate(129.8,255.0)" text-anchor="middle">
+<circle r="17" fill="#84e8d5"/>
+<text y="6" font-weight="bold">3</text>
+<text y="38" stroke="#101829" stroke-width="5" paint-order="stroke" fill="white">12249</text>
+</g>
+</svg>

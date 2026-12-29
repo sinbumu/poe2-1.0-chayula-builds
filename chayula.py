@@ -75,7 +75,7 @@ def trade():
     old += '<details><summary>전환 당시 부위별 검색</summary>'+buttons(zip(ORDER[:19],names,strict=True))+'</details>'
     old += '<details><summary>장기 목표 · 절망 40</summary>'+buttons(zip(ORDER[19:],['최정점 +5','절망 21','카오스 +4 주문 +1 마법봉','집중구','목걸이 +4','절망 분광기'],strict=True))+'</details>'
     archive = '<details><summary>12/24 원소 약화 · 과거 반지 비교와 계산기</summary>' + body + panel('star','예비 장비와 당시 목표',old,anchor='later') + '</details>'
-    return layout('trade', despair.shopping() + archive, '절망 40 · 최정점과 네 번째 주얼', level=97)
+    return layout('trade', despair.priorities() + despair.shopping() + archive, '절망 40 · 다음 장비와 구매 기록', level=97)
 
 
 
