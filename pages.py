@@ -53,8 +53,8 @@ def archive_menu():
 def layout(slug, content, subtitle='', *, level=None):
     archive = slug.startswith('bow-') or slug == 'transition'
     c = s.bow if slug.startswith('bow-') else s.character
-    if slug == 'index':
-        c = dict(c, level=97, date='2026-12-29', build='빠구리 · 절망 40 원버튼 파밍', act='도이드리의 파멸 · 무기 Ⅰ / Ⅱ')
+    if not archive:
+        c = dict(c, level=98, date='2027-01-03', build='빠구리 · 절망 40 원버튼 파밍', act='도이드리의 파멸 · 무기 Ⅰ / Ⅱ')
     name = e(c['name'])
     title = '전환 당시 기록' if slug == 'transition' else NAV[slug.removeprefix('bow-')]
     if archive:

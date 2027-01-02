@@ -37,6 +37,7 @@ ASSETS.update({chayula.POB + '.xml', chayula.POB + '.txt'})
 
 ASSETS.update({'Despair40-97.xml', 'Despair40-97.txt', 'Despair40-Tree.svg'})
 ASSETS.update({despair.POB + '.xml', despair.POB + '.txt'})
+ASSETS.update({'Despair-Swap-97.xml', 'Despair-Swap-97.txt'})
 ASSETS.update({'Despair-Farm-97.xml', 'Despair-Farm-97.txt'})
 ASSETS.update(f'Despair-Swap-{i}.svg' for i in range(1, 6))
 ASSETS.update(f'Despair-Route-{i}.svg' for i in range(1, 5))
@@ -46,6 +47,24 @@ def check_despair():
     assets = s.ROOT / 'assets'
     raw = (assets / (despair.POB + '.xml')).read_bytes()
     assert zlib.decompress(base64.urlsafe_b64decode((assets / (despair.POB + '.txt')).read_bytes())) == raw
+    root = ElementTree.fromstring(raw)
+    assert root.find('Build').get('level') == '98'
+    assert root.find('Tree').get('activeSpec') == '2'
+    base, target = root.findall('Tree/Spec')
+    def nodes(x):
+        return set(map(int, x.get('nodes').split(',')))
+    assert nodes(target) - nodes(base) == {37974} and nodes(base) < nodes(target)
+    for tag in ('WeaponSet1', 'WeaponSet2'):
+        assert nodes(base.find(tag)) == nodes(target.find(tag))
+        assert len(nodes(base.find(tag))) == 17 and 37974 not in nodes(base.find(tag))
+    assert len(root.findall('Items/ItemSet')) == 5
+    assert 'Spirit Of The Serpent' in raw.decode()
+    assert 'Unique ID:' not in raw.decode()
+    for group in root.findall('Skills/SkillSet/Skill'):
+        if group[0].get('nameSpec') == 'Despair':
+            assert group.get('set1') == 'true' and group.get('set2') == 'false'
+    raw = (assets / 'Despair-Swap-97.xml').read_bytes()
+    assert zlib.decompress(base64.urlsafe_b64decode((assets / 'Despair-Swap-97.txt').read_bytes())) == raw
     root = ElementTree.fromstring(raw)
     assert root.find('Tree').get('activeSpec') == '3'
     assert root.find('Build').get('level') == '97'
@@ -177,7 +196,7 @@ def check(documents):
         count = 3
         featured.extend(url for _, url, _ in list(s.searches(pages.GROUPS[key]))[:count])
     plan = [despair.SEARCH[k] for k in despair.ORDER]
-    for name, expected in [('index.html', []),
+    for name, expected in [('index.html', plan),
                            ('trade.html', plan + [chayula.URL[k] for k in chayula.SHOP]),
                            ('bow-index.html', featured),
                            ('transition.html', doedre.search_links()),
